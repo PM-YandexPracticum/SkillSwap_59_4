@@ -10,6 +10,17 @@
   --color-border: #e5e7eb;
   --color-error: #ef4444;
   --color-success: #22c55e;
+  --color-text-main: #253017;
+  --color-bg-card: #fff;
+  --color-border-input: #69735d;
+  --color-text-input: #69735d;
+  --color-link: #508826;
+  --color-text-caption: #69735d;
+  --color-bg-skills-primary: #f7e7f2;
+  --color-bg-skills-secondary: #e7f2f6;
+  --color-bg-skills-ternary: #e9f7e7;
+  --color-bg-skills-quaternary: #ebe5c5;
+  --color-bg-skills-quinary: #e8ecf7;
 
   /* Spacing */
   --space-xs: 4px;
@@ -18,9 +29,16 @@
   --space-lg: 24px;
   --space-xl: 32px;
   --space-2xl: 48px;
+  --btn-padding-y: 12px;
+  --btn-padding-x: 24px;
 
   /* Typography */
-  --font-sans: system-ui, -apple-system, sans-serif;
+  --font-family-base: 'Roboto', 'Open Sans', system-ui, -apple-system, sans-serif;
+  --font-family-heading: 'Jost', 'Open Sans', system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-family-base);
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
   --font-size-sm: 0.875rem;
   --font-size-base: 1rem;
   --font-size-lg: 1.125rem;
