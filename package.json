@@ -49,16 +49,16 @@
     "vite": "^6.0.5",
     "vite-plugin-svgr": "^4.3.0",
     "vitest": "^2.1.8"
-    },
+  },
   "lint-staged": {
-  "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}": [
-     "prettier --write",
-    "eslint"
-   ],
+    "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}": [
+      "prettier --write",
+      "eslint"
+    ],
     "*.{css,scss}": [
-     "prettier --write",
-     "stylelint"
-   ],
-   "!(*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,css,scss})": "prettier --write --ignore-unknown"
+      "prettier --write",
+      "stylelint"
+    ],
+    "!(*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,css,scss})": "prettier --write --ignore-unknown"
   }
 }
