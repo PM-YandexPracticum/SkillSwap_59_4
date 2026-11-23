@@ -1,1 +1,6 @@
-export type { SwapRequest, RequestStatus } from '@/shared/types'
+export type {
+  Notification,
+  NotificationType,
+  RequestStatus,
+  SwapRequest,
+} from '@/shared/types'
