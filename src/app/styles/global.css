@@ -1,5 +1,8 @@
 /* ─── CSS Custom Properties ─────────────────────────────── */
 :root {
+  /* width-desktop */
+  --width-desktop: 1440px;
+
   /* Colors */
   --color-primary: #6366f1;
   --color-primary-hover: #4f46e5;
@@ -31,6 +34,7 @@
   --space-2xl: 48px;
   --btn-padding-y: 12px;
   --btn-padding-x: 24px;
+  --main-padding-inline: 36px;
 
   /* Typography */
   --font-family-base: 'Roboto', 'Open Sans', system-ui, -apple-system, sans-serif;
