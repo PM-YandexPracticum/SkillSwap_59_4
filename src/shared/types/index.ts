@@ -1,44 +1,75 @@
-// ─── Skill ───────────────────────────────────────────────
-export type SkillType = 'teach' | 'learn'
+export type Gender = 'male' | 'female' | 'unspecified'
+
+export interface Subcategory {
+  id: string
+  categoryId: string
+  name: string
+}
+
+export interface Category {
+  id: string
+  name: string
+  subcategories: Subcategory[]
+}
+
+export interface City {
+  id: string
+  name: string
+}
+
+export interface User {
+  id: string
+  email: string
+  password: string
+  name: string
+  avatarUrl: string | null
+  birthDate: string
+  gender: Gender
+  cityId: string
+  description: string
+  interestIds: string[]
+  favoriteUserIds: string[]
+  likesCount: number
+  createdAt: string
+}
 
 export interface Skill {
   id: string
-  title: string
-  description: string
-  type: SkillType
-  category: string
-  tags: string[]
-  imageUrl: string | null
   authorId: string
+  title: string
+  categoryId: string
+  subcategoryId: string
+  description: string
+  imageUrls: string[]
   createdAt: string
 }
 
-// ─── User ────────────────────────────────────────────────
-export interface User {
-  id: string
-  name: string
-  email: string
-  avatarUrl: string | null
-  createdAt: string
-}
-
-// ─── Request ─────────────────────────────────────────────
 export type RequestStatus = 'pending' | 'accepted' | 'rejected' | 'inProgress' | 'done'
 
 export interface SwapRequest {
   id: string
-  skillId: string
   fromUserId: string
   toUserId: string
+  offeredSkillId: string
+  requestedSkillId: string
   status: RequestStatus
   createdAt: string
   updatedAt: string
 }
 
-// ─── Auth ────────────────────────────────────────────────
-export interface AuthUser {
+export type NotificationType = 'swapProposed'
+
+export interface Notification {
   id: string
-  name: string
-  email: string
+  userId: string
+  type: NotificationType
+  message: string
+  skillId: string
+  swapRequestId: string
+  isRead: boolean
+  createdAt: string
+}
+
+export type AuthUser = Pick<User, 'id' | 'name' | 'email' | 'avatarUrl'> & {
   token: string
 }
