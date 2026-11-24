@@ -1,26 +1,46 @@
+@import url('./fonts.css');
+
 /* ─── CSS Custom Properties ─────────────────────────────── */
+
 :root {
+  /* width-desktop */
+  max-width: 1440px;
+
   /* Colors */
-  --color-primary: #6366f1;
-  --color-primary-hover: #4f46e5;
+  --color-primary: #abd27a;
+  --color-primary-hover: #deebc5;
   --color-bg: #fff;
   --color-bg-secondary: #f9fafb;
-  --color-text: #111827;
-  --color-text-secondary: #6b7280;
-  --color-border: #e5e7eb;
-  --color-error: #ef4444;
-  --color-success: #22c55e;
+  --color-text: #253017;
+  --color-text-secondary: #69735d;
+  --color-border: #abd27a;
+  --color-border-input: #69735d;
+  --color-error: #bf3920;
+  --color-border-error: #bf3920;
+  --color-link: #508826;
+  --color-bg-skills-primary: #f7e7f2;
+  --color-bg-skills-secondary: #e7f2f6;
+  --color-bg-skills-tertiary: #e9f7e7;
+  --color-bg-skills-quaternary: #ebe5c5;
+  --color-bg-skills-quinary: #e8ecf7;
+  --colar-bg-button-swype: #e4e8df;
 
   /* Spacing */
-  --space-xs: 4px;
-  --space-sm: 8px;
-  --space-md: 16px;
-  --space-lg: 24px;
-  --space-xl: 32px;
-  --space-2xl: 48px;
+  --space-2xs: 12px;
+  --space-xs: 16px;
+  --space-sm: 20x;
+  --space-md: 24px;
+  --space-lg: 32px;
+  --space-xl: 36px;
+  --space-2xl: 40px;
 
   /* Typography */
-  --font-sans: system-ui, -apple-system, sans-serif;
+  --font-family-base: 'Roboto', 'Open Sans', system-ui, -apple-system, sans-serif;
+  --font-family-heading: 'Jost', 'Open Sans', system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-family-base);
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
   --font-size-sm: 0.875rem;
   --font-size-base: 1rem;
   --font-size-lg: 1.125rem;
@@ -28,23 +48,29 @@
   --font-size-2xl: 1.5rem;
 
   /* Borders */
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
+  --radius-sm: 12px; /* Радиус блока, кнопки и карточки */
+  --radius-md: 20px; /* Радиус плашки с навыком */
+  --radius-lg: 100px; /* Радиус аватарки */
 
   /* Shadows */
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 5%);
-  --shadow-md: 0 4px 6px rgb(0 0 0 / 7%);
+  --backdrop-filter: blur(4px); /* Размытие фона за модалкой */
+
 }
 
-/* Тёмная тема — добавить поддержку через data-theme="dark" */
-[data-theme='dark'] {
-  --color-bg: #0f172a;
-  --color-bg-secondary: #1e293b;
-  --color-text: #f1f5f9;
-  --color-text-secondary: #94a3b8;
-  --color-border: #334155;
+button:focus-visible,
+input:focus-visible {
+  outline: none; 
+  box-shadow: 0 0 0 3px #abd27a;
 }
+
+button:hover { 
+  border: 3px solid #69735d;
+}
+
+input:hover {
+  border: 3px solid #abd27a;
+}
+
 
 /* ─── Reset ──────────────────────────────────────────────── */
 *,
@@ -53,6 +79,16 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-family-heading);
+  font-weight: var(--font-weight-medium);
 }
 
 body {
