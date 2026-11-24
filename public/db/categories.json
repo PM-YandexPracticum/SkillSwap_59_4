@@ -1,0 +1,84 @@
+[
+  {
+    "id": "category-1",
+    "name": "Бизнес и карьера",
+    "subcategories": [
+      { "id": "subcategory-1", "categoryId": "category-1", "name": "Управление командой" },
+      { "id": "subcategory-2", "categoryId": "category-1", "name": "Маркетинг и реклама" },
+      { "id": "subcategory-3", "categoryId": "category-1", "name": "Продажи и переговоры" },
+      { "id": "subcategory-4", "categoryId": "category-1", "name": "Личный бренд" },
+      { "id": "subcategory-5", "categoryId": "category-1", "name": "Резюме и собеседование" },
+      { "id": "subcategory-6", "categoryId": "category-1", "name": "Тайм-менеджмент" },
+      { "id": "subcategory-7", "categoryId": "category-1", "name": "Проектное управление" },
+      { "id": "subcategory-8", "categoryId": "category-1", "name": "Предпринимательство" }
+    ]
+  },
+  {
+    "id": "category-2",
+    "name": "Творчество и искусство",
+    "subcategories": [
+      { "id": "subcategory-9", "categoryId": "category-2", "name": "Рисование и иллюстрация" },
+      { "id": "subcategory-10", "categoryId": "category-2", "name": "Фотография" },
+      { "id": "subcategory-11", "categoryId": "category-2", "name": "Видеомонтаж" },
+      { "id": "subcategory-12", "categoryId": "category-2", "name": "Музыка и звук" },
+      { "id": "subcategory-13", "categoryId": "category-2", "name": "Актёрское мастерство" },
+      { "id": "subcategory-14", "categoryId": "category-2", "name": "Креативное письмо" },
+      { "id": "subcategory-15", "categoryId": "category-2", "name": "Арт-терапия" },
+      { "id": "subcategory-16", "categoryId": "category-2", "name": "Декор и DIY" }
+    ]
+  },
+  {
+    "id": "category-3",
+    "name": "Иностранные языки",
+    "subcategories": [
+      { "id": "subcategory-17", "categoryId": "category-3", "name": "Английский" },
+      { "id": "subcategory-18", "categoryId": "category-3", "name": "Французский" },
+      { "id": "subcategory-19", "categoryId": "category-3", "name": "Испанский" },
+      { "id": "subcategory-20", "categoryId": "category-3", "name": "Немецкий" },
+      { "id": "subcategory-21", "categoryId": "category-3", "name": "Китайский" },
+      { "id": "subcategory-22", "categoryId": "category-3", "name": "Японский" },
+      {
+        "id": "subcategory-23",
+        "categoryId": "category-3",
+        "name": "Подготовка к экзаменам (IELTS, TOEFL)"
+      }
+    ]
+  },
+  {
+    "id": "category-4",
+    "name": "Образование и развитие",
+    "subcategories": [
+      { "id": "subcategory-24", "categoryId": "category-4", "name": "Личностное развитие" },
+      { "id": "subcategory-25", "categoryId": "category-4", "name": "Навыки обучения" },
+      { "id": "subcategory-26", "categoryId": "category-4", "name": "Когнитивные техники" },
+      { "id": "subcategory-27", "categoryId": "category-4", "name": "Скорочтение" },
+      { "id": "subcategory-28", "categoryId": "category-4", "name": "Навыки преподавания" },
+      { "id": "subcategory-29", "categoryId": "category-4", "name": "Коучинг" }
+    ]
+  },
+  {
+    "id": "category-5",
+    "name": "Здоровье и лайфстайл",
+    "subcategories": [
+      { "id": "subcategory-30", "categoryId": "category-5", "name": "Йога и медитация" },
+      { "id": "subcategory-31", "categoryId": "category-5", "name": "Питание и ЗОЖ" },
+      { "id": "subcategory-32", "categoryId": "category-5", "name": "Ментальное здоровье" },
+      { "id": "subcategory-33", "categoryId": "category-5", "name": "Осознанность" },
+      { "id": "subcategory-34", "categoryId": "category-5", "name": "Физические тренировки" },
+      { "id": "subcategory-35", "categoryId": "category-5", "name": "Сон и восстановление" },
+      { "id": "subcategory-36", "categoryId": "category-5", "name": "Баланс жизни и работы" }
+    ]
+  },
+  {
+    "id": "category-6",
+    "name": "Дом и уют",
+    "subcategories": [
+      { "id": "subcategory-37", "categoryId": "category-6", "name": "Уборка и организация" },
+      { "id": "subcategory-38", "categoryId": "category-6", "name": "Домашние финансы" },
+      { "id": "subcategory-39", "categoryId": "category-6", "name": "Приготовление еды" },
+      { "id": "subcategory-40", "categoryId": "category-6", "name": "Домашние растения" },
+      { "id": "subcategory-41", "categoryId": "category-6", "name": "Ремонт" },
+      { "id": "subcategory-42", "categoryId": "category-6", "name": "Хранение вещей" }
+    ]
+  }
+]
