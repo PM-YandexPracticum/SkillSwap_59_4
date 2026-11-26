@@ -4,7 +4,7 @@
 
 :root {
   /* width-desktop */
-  max-width: 1440px;
+  --width-desktop: 1440px;
 
   /* Colors */
   --color-primary: #abd27a;
