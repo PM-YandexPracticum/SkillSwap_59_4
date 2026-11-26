@@ -4,8 +4,7 @@
 
 :root {
   /* width-desktop */
-  max-width: 1440px;
-  margin-inline: auto;
+  --width-desktop: 1440px;
 
   /* Colors */
   --color-primary: #abd27a;
@@ -55,21 +54,23 @@
 
   /* Shadows */
   --backdrop-filter: blur(4px); /* Размытие фона за модалкой */
+
 }
 
 button:focus-visible,
 input:focus-visible {
-  outline: none;
+  outline: none; 
   box-shadow: 0 0 0 3px #abd27a;
 }
 
-button:hover {
+button:hover { 
   border: 3px solid #69735d;
 }
 
 input:hover {
   border: 3px solid #abd27a;
 }
+
 
 /* ─── Reset ──────────────────────────────────────────────── */
 *,
