@@ -1,1 +1,838 @@
-[]
+[
+  {
+    "id": "user-01",
+    "email": "carrie.bradshaw@skillswap.com",
+    "password": "Swap01pass!",
+    "name": "Кэрри",
+    "avatarUrl": "/images/avatars/carrie.jpg",
+    "birthDate": "1988-10-10",
+    "gender": "female",
+    "cityId": "8",
+    "description": "Пишу о любви, отношениях и жизни в большом городе. Могу превратить даже самое неудачное свидание в колонку, которую будут обсуждать все подруги. Ищу баланс между личной жизнью, работой и очередной парой туфель.",
+    "interestIds": [
+      "6",
+      "17",
+      "39"
+    ],
+    "favoriteUserIds": [],
+    "likesCount": 51,
+    "createdAt": "2026-10-20T11:00:00Z"
+  },
+  {
+    "id": "user-02",
+    "email": "john.preston@skillswap.com",
+    "password": "Swap02pass!",
+    "name": "Джон",
+    "avatarUrl": "/images/avatars/john.jpg",
+    "birthDate": "1971-04-12",
+    "gender": "male",
+    "cityId": "15",
+    "description": "Предприниматель. Люблю хорошие рестораны, дорогие костюмы и красивые жесты. Умею сказать три слова за весь вечер, но заставить человека думать о них следующие три месяца. Не люблю торопиться с решениями.",
+    "interestIds": [
+      "30",
+      "27",
+      "42"
+    ],
+    "favoriteUserIds": [],
+    "likesCount": 52,
+    "createdAt": "2026-08-30T00:00:00Z"
+  },
+  {
+    "id": "user-03",
+    "email": "bree.vandekamp@skillswap.com",
+    "password": "Swap03pass!",
+    "name": "Бри",
+    "avatarUrl": "/images/avatars/bree.jpg",
+    "birthDate": "1983-09-18",
+    "gender": "female",
+    "cityId": "22",
+    "description": "Люблю порядок, красивые интерьеры и домашнюю выпечку. Могу приготовить идеальный ужин, даже если гости пришли без предупреждения. Уверена, что практически любую проблему можно решить за красиво сервированным столом.",
+    "interestIds": [
+      "38",
+      "30",
+      "6"
+    ],
+    "favoriteUserIds": [],
+    "likesCount": 110,
+    "createdAt": "2026-08-13T00:00:00Z"
+  },
+  {
+    "id": "user-04",
+    "email": "tony.soprano@skillswap.com",
+    "password": "Swap04pass!",
+    "name": "Тони",
+    "avatarUrl": "/images/avatars/tony.jpg",
+    "birthDate": "1979-08-24",
+    "gender": "male",
+    "cityId": "4",
+    "description": "Руководитель с большим опытом управления людьми. Умею находить общий язык даже с самой непростой командой, хотя последнее слово обычно остаётся за мной. Люблю семейные ужины и стараюсь меньше думать о работе.",
+    "interestIds": [
+      "38",
+      "36",
+      "42"
+    ],
+    "favoriteUserIds": [],
+    "likesCount": 139,
+    "createdAt": "2026-09-06T16:00:00Z"
+  },
+  {
+    "id": "user-05",
+    "email": "geralt.rivia@skillswap.com",
+    "password": "Swap05pass!",
+    "name": "Геральт",
+    "avatarUrl": "/images/avatars/geralt.jpg",
+    "birthDate": "1936-05-05",
+    "gender": "male",
+    "cityId": "11",
+    "description": "Предпочитаю работать самостоятельно, не люблю лишние разговоры и ценю качественный отдых. Умею сохранять невозмутимость, даже когда вокруг снова кто-то просит спасти мир. Ищу новые занятия и интересные маршруты.",
+    "interestIds": [
+      "14",
+      "18",
+      "39"
+    ],
+    "favoriteUserIds": [],
+    "likesCount": 14,
+    "createdAt": "2026-09-06T02:00:00Z"
+  },
+  {
+    "id": "user-06",
+    "email": "yennifer.vengerberg@skillswap.com",
+    "password": "Swap06pass!",
+    "name": "Йеннифэр",
+    "avatarUrl": "/images/avatars/yennifer.jpg",
+    "birthDate": "1926-06-11",
+    "gender": "female",
+    "cityId": "18",
+    "description": "Амбициозная, целеустремлённая и привыкшая рассчитывать только на себя. Умею добиваться желаемого, даже если сама вселенная против моих планов. Люблю красивые вещи, интересных людей и полный контроль над ситуацией.",
+    "interestIds": [
+      "1",
+      "27",
+      "36"
+    ],
+    "favoriteUserIds": [],
+    "likesCount": 32,
+    "createdAt": "2026-10-16T03:00:00Z"
+  },
+  {
+    "id": "user-07",
+    "email": "jessie.pinkman@skillswap.com",
+    "password": "Swap07pass!",
+    "name": "Джесси",
+    "avatarUrl": "/images/avatars/jessie.jpg",
+    "birthDate": "2000-09-24",
+    "gender": "male",
+    "cityId": "25",
+    "description": "Люблю музыку, творчество и нестандартные решения. Могу превратить гараж, старую аппаратуру и хорошую идею в настоящий музыкальный проект. Иногда принимаю спонтанные решения, зато со мной точно не бывает скучно.",
+    "interestIds": [
+      "30",
+      "17",
+      "23"
+    ],
+    "favoriteUserIds": [],
+    "likesCount": 122,
+    "createdAt": "2026-09-19T14:00:00Z"
+  },
+  {
+    "id": "user-08",
+    "email": "walter.white@skillswap.com",
+    "password": "Swap08pass!",
+    "name": "Уолтер",
+    "avatarUrl": "/images/avatars/walter.jpg",
+    "birthDate": "1976-09-07",
+    "gender": "male",
+    "cityId": "7",
+    "description": "Преподаватель с большим опытом. Люблю точность, логику и сложные формулы. Могу объяснить научные процессы так, что даже самый невнимательный ученик поймёт их с первого раза. Не терплю халатности и предпочитаю идеальный результат.",
+    "interestIds": [
+      "3",
+      "4",
+      "42"
+    ],
+    "favoriteUserIds": [],
+    "likesCount": 10,
+    "createdAt": "2026-08-21T04:00:00Z"
+  },
+  {
+    "id": "user-09",
+    "email": "rick.sanchez@skillswap.com",
+    "password": "Swap09pass!",
+    "name": "Рик",
+    "avatarUrl": "/images/avatars/rick.jpg",
+    "birthDate": "1956-01-26",
+    "gender": "male",
+    "cityId": "14",
+    "description": "Инженер, изобретатель и большой поклонник нестандартных решений. Могу собрать работающий прототип из трёх деталей, двух проводов и полного отсутствия инструкции. Не люблю ограничения, особенно когда дело касается моего режима сна.",
+    "interestIds": [
+      "38",
+      "41",
+      "42"
+    ],
+    "favoriteUserIds": [],
+    "likesCount": 128,
+    "createdAt": "2026-08-18T21:00:00Z"
+  },
+  {
+    "id": "user-10",
+    "email": "morty.smith@skillswap.com",
+    "password": "Swap10pass!",
+    "name": "Морти",
+    "avatarUrl": "/images/avatars/morty.jpg",
+    "birthDate": "2012-06-09",
+    "gender": "male",
+    "cityId": "21",
+    "description": "Обычный парень, который иногда оказывается в совершенно необычных обстоятельствах. Учусь не терять голову, когда всё идёт не по плану. Хочу стать увереннее и наконец перестать переживать из-за каждой мелочи.",
+    "interestIds": [
+      "30",
+      "3",
+      "39"
+    ],
+    "favoriteUserIds": [],
+    "likesCount": 43,
+    "createdAt": "2026-08-16T04:00:00Z"
+  },
+  {
+    "id": "user-11",
+    "email": "blair.waldorf@skillswap.com",
+    "password": "Swap11pass!",
+    "name": "Блэр",
+    "avatarUrl": "/images/avatars/blair.jpg",
+    "birthDate": "2001-11-15",
+    "gender": "female",
+    "cityId": "3",
+    "description": "Ценю амбиции, эстетику и людей с хорошими манерами. Умею управлять репутацией так, чтобы даже слухи работали на меня. Люблю красивые мероприятия, продуманные планы и, конечно, быть на шаг впереди остальных.",
+    "interestIds": [
+      "10",
+      "26",
+      "6"
+    ],
+    "favoriteUserIds": [],
+    "likesCount": 109,
+    "createdAt": "2026-08-20T09:00:00Z"
+  },
+  {
+    "id": "user-12",
+    "email": "saul.goodman@skillswap.com",
+    "password": "Swap12pass!",
+    "name": "Соул",
+    "avatarUrl": "/images/avatars/saul.jpg",
+    "birthDate": "1978-11-12",
+    "gender": "male",
+    "cityId": "10",
+    "description": "Специалист по поиску нестандартных решений. Могу продать идею человеку, который ещё пять минут назад был уверен, что ему ничего не нужно. Люблю сложные задачи, новые знакомства и ситуации, в которых остальные уже опустили руки.",
+    "interestIds": [
+      "4",
+      "27",
+      "1"
+    ],
+    "favoriteUserIds": [],
+    "likesCount": 62,
+    "createdAt": "2026-08-24T21:00:00Z"
+  },
+  {
+    "id": "user-13",
+    "email": "will.byers@skillswap.com",
+    "password": "Swap13pass!",
+    "name": "Уилл",
+    "avatarUrl": "/images/avatars/will.jpg",
+    "birthDate": "2010-03-22",
+    "gender": "male",
+    "cityId": "17",
+    "description": "Творческий человек, люблю рисовать, придумывать истории и проводить время с близкими. Умею передавать целую историю через рисунки и детали, которые остальные часто не замечают. Иногда мне нужно немного времени, чтобы привыкнуть к новым людям.",
+    "interestIds": [
+      "23",
+      "30",
+      "14"
+    ],
+    "favoriteUserIds": [],
+    "likesCount": 104,
+    "createdAt": "2026-11-13T03:00:00Z"
+  },
+  {
+    "id": "user-14",
+    "email": "max.mayfield@skillswap.com",
+    "password": "Swap14pass!",
+    "name": "Макс",
+    "avatarUrl": "/images/avatars/max.jpg",
+    "birthDate": "2010-10-07",
+    "gender": "female",
+    "cityId": "24",
+    "description": "Люблю музыку, скейтбординг и независимость. Предпочитаю действовать, а не долго обсуждать планы. Не очень хорошо переношу советы без запроса, зато всегда готова поддержать тех, кто мне дорог.",
+    "interestIds": [
+      "25",
+      "20",
+      "38"
+    ],
+    "favoriteUserIds": [],
+    "likesCount": 149,
+    "createdAt": "2026-09-09T15:00:00Z"
+  },
+  {
+    "id": "user-15",
+    "email": "kim.possible@skillswap.com",
+    "password": "Swap15pass!",
+    "name": "Ким",
+    "avatarUrl": "/images/avatars/kim.jpg",
+    "birthDate": "2008-05-14",
+    "gender": "female",
+    "cityId": "6",
+    "description": "Активная, организованная и всегда готовая к новым задачам. Могу одновременно спасти ситуацию, закончить проект и успеть на важную встречу. Мой календарь расписан, но для хорошей идеи время найдётся.",
+    "interestIds": [
+      "24",
+      "8",
+      "36"
+    ],
+    "favoriteUserIds": [],
+    "likesCount": 7,
+    "createdAt": "2026-10-05T13:00:00Z"
+  },
+  {
+    "id": "user-16",
+    "email": "gadget.hackwrench@skillswap.com",
+    "password": "Swap16pass!",
+    "name": "Гаечка",
+    "avatarUrl": "/images/avatars/gadget-hackwrench.jpg",
+    "birthDate": "2002-04-05",
+    "gender": "female",
+    "cityId": "13",
+    "description": "Обожаю технику, эксперименты и конструирование. Могу собрать из старых запчастей устройство, которое никто даже не догадался бы придумать. Всегда рада единомышленникам и новым интересным проектам.",
+    "interestIds": [
+      "8",
+      "23",
+      "34"
+    ],
+    "favoriteUserIds": [],
+    "likesCount": 56,
+    "createdAt": "2026-08-11T10:00:00Z"
+  },
+  {
+    "id": "user-17",
+    "email": "billy.butcher@skillswap.com",
+    "password": "Swap17pass!",
+    "name": "Бутчер",
+    "avatarUrl": "/images/avatars/butcher.jpg",
+    "birthDate": "1981-09-16",
+    "gender": "male",
+    "cityId": "20",
+    "description": "Не люблю пустых обещаний и людей, которые слишком много говорят. Умею вести переговоры так, чтобы собеседник быстро понял серьёзность моих намерений. Ценю прямоту, надёжность и хорошее чувство юмора.",
+    "interestIds": [
+      "30",
+      "38",
+      "18"
+    ],
+    "favoriteUserIds": [],
+    "likesCount": 36,
+    "createdAt": "2026-10-11T20:00:00Z"
+  },
+  {
+    "id": "user-18",
+    "email": "rudy.wade@skillswap.com",
+    "password": "Swap18pass!",
+    "name": "Руди",
+    "avatarUrl": "/images/avatars/rudy.jpg",
+    "birthDate": "1999-02-14",
+    "gender": "male",
+    "cityId": "2",
+    "description": "Общительный, немного импульсивный и с отличным чувством юмора. Умею создавать несколько версий себя и использовать каждую по назначению. Люблю знакомиться с новыми людьми и не воспринимаю жизнь слишком серьёзно.",
+    "interestIds": [
+      "30",
+      "6",
+      "38"
+    ],
+    "favoriteUserIds": [],
+    "likesCount": 33,
+    "createdAt": "2026-09-28T04:00:00Z"
+  },
+  {
+    "id": "user-19",
+    "email": "mark.scout@skillswap.com",
+    "password": "Swap19pass!",
+    "name": "Марк",
+    "avatarUrl": "/images/avatars/mark.jpg",
+    "birthDate": "1984-06-14",
+    "gender": "male",
+    "cityId": "9",
+    "description": "Работаю в крупной компании и ценю чёткие рабочие процессы. Умею сохранять профессионализм, даже если совершенно не понимаю, что происходит на работе. Стараюсь разделять личную жизнь и карьеру, хотя пока не всегда понимаю, где проходит эта граница.",
+    "interestIds": [
+      "38",
+      "30",
+      "23"
+    ],
+    "favoriteUserIds": [],
+    "likesCount": 55,
+    "createdAt": "2026-10-15T11:00:00Z"
+  },
+  {
+    "id": "user-20",
+    "email": "rue.bennett@skillswap.com",
+    "password": "Swap20pass!",
+    "name": "Ру",
+    "avatarUrl": "/images/avatars/rue.jpg",
+    "birthDate": "2008-10-14",
+    "gender": "female",
+    "cityId": "16",
+    "description": "Люблю музыку, наблюдать за людьми и записывать мысли, которые приходят в голову поздно ночью. Умею находить точные слова для чувств, которые сложно объяснить даже самой себе. Иногда слишком много думаю, поэтому учусь лучше понимать себя.",
+    "interestIds": [
+      "38",
+      "36",
+      "23"
+    ],
+    "favoriteUserIds": [],
+    "likesCount": 123,
+    "createdAt": "2026-10-14T04:00:00Z"
+  },
+  {
+    "id": "user-21",
+    "email": "maddy.perez@skillswap.com",
+    "password": "Swap21pass!",
+    "name": "Мэдди",
+    "avatarUrl": "/images/avatars/maddy.jpg",
+    "birthDate": "2008-07-31",
+    "gender": "female",
+    "cityId": "23",
+    "description": "Люблю моду, красивые образы и внимание к деталям. Умею выглядеть так, будто у меня всё под контролем, даже когда план пришлось придумать пять минут назад. Считаю, что уверенность — лучший аксессуар.",
+    "interestIds": [
+      "26",
+      "23",
+      "30"
+    ],
+    "favoriteUserIds": [],
+    "likesCount": 99,
+    "createdAt": "2026-10-01T19:00:00Z"
+  },
+  {
+    "id": "user-22",
+    "email": "cooper.interstellar@skillswap.com",
+    "password": "Swap22pass!",
+    "name": "Купер",
+    "avatarUrl": "/images/avatars/cooper.jpg",
+    "birthDate": "1981-03-11",
+    "gender": "male",
+    "cityId": "5",
+    "description": "Инженер и большой поклонник науки. Люблю технику, путешествия и сложные задачи. Умею сохранять курс, даже если до цели несколько световых лет. Считаю, что нет ничего важнее близких людей.",
+    "interestIds": [
+      "13",
+      "23",
+      "42"
+    ],
+    "favoriteUserIds": [],
+    "likesCount": 93,
+    "createdAt": "2026-11-04T10:00:00Z"
+  },
+  {
+    "id": "user-23",
+    "email": "forrest.gump@skillswap.com",
+    "password": "Swap23pass!",
+    "name": "Форрест",
+    "avatarUrl": "/images/avatars/forrest.jpg",
+    "birthDate": "1986-06-06",
+    "gender": "male",
+    "cityId": "12",
+    "description": "Простой человек, который любит бегать, путешествовать и узнавать новое. Могу пробежать через полстраны и случайно стать экспертом практически во всём. Верю, что если делать что-то с душой, обязательно получится.",
+    "interestIds": [
+      "18",
+      "9",
+      "17"
+    ],
+    "favoriteUserIds": [],
+    "likesCount": 138,
+    "createdAt": "2026-10-11T22:00:00Z"
+  },
+  {
+    "id": "user-24",
+    "email": "shrek.ogre@skillswap.com",
+    "password": "Swap24pass!",
+    "name": "Шрэк",
+    "avatarUrl": "/images/avatars/shrek.jpg",
+    "birthDate": "1996-04-22",
+    "gender": "male",
+    "cityId": "19",
+    "description": "Люблю уединение, природу и комфорт собственного дома. Могу обустроить идеальное жильё вдали от шумных соседей и неожиданных гостей. Правда, иногда последние всё равно находят дорогу к моей двери.",
+    "interestIds": [
+      "18",
+      "19",
+      "42"
+    ],
+    "favoriteUserIds": [],
+    "likesCount": 105,
+    "createdAt": "2026-08-26T05:00:00Z"
+  },
+  {
+    "id": "user-25",
+    "email": "jordan.belfort@skillswap.com",
+    "password": "Swap25pass!",
+    "name": "Джордан",
+    "avatarUrl": "/images/avatars/jordan.jpg",
+    "birthDate": "1990-07-09",
+    "gender": "male",
+    "cityId": "1",
+    "description": "Предприниматель, люблю амбициозные цели, энергичные команды и большие проекты. Могу продать ручку человеку, который пришёл купить карандаш. Умею находить общий язык с людьми и убеждать их смотреть на возможности шире.",
+    "interestIds": [
+      "4",
+      "1",
+      "17"
+    ],
+    "favoriteUserIds": [],
+    "likesCount": 74,
+    "createdAt": "2026-10-30T21:00:00Z"
+  },
+  {
+    "id": "user-26",
+    "email": "harry.potter@skillswap.com",
+    "password": "Swap26pass!",
+    "name": "Гарри",
+    "avatarUrl": "/images/avatars/harry.jpg",
+    "birthDate": "2009-07-31",
+    "gender": "male",
+    "cityId": "8",
+    "description": "Люблю учиться новому, проводить время с друзьями и пробовать себя в необычных занятиях. Умею сохранять хладнокровие, когда обычный день внезапно превращается в приключение. Не всегда выбираю самый простой путь, зато умею не бросать начатое.",
+    "interestIds": [
+      "10",
+      "18",
+      "6"
+    ],
+    "favoriteUserIds": [],
+    "likesCount": 3,
+    "createdAt": "2026-10-01T17:00:00Z"
+  },
+  {
+    "id": "user-27",
+    "email": "thomas.anderson@skillswap.com",
+    "password": "Swap27pass!",
+    "name": "Томас Андерсон",
+    "avatarUrl": "/images/avatars/thomas.jpg",
+    "birthDate": "1996-03-11",
+    "gender": "male",
+    "cityId": "15",
+    "description": "Днём работаю программистом в крупной компании, а по вечерам изучаю компьютерные системы и ищу ответы на вопросы, которые не дают мне покоя. Умею замечать закономерности, анализировать большие объёмы информации и находить ошибки там, где другие их не видят. Иногда кажется, что привычный мир устроен совсем не так, как нам рассказывают. Хочу научиться лучше понимать себя и выйти за пределы привычной рутины.",
+    "interestIds": [
+      "40",
+      "30",
+      "39"
+    ],
+    "favoriteUserIds": [],
+    "likesCount": 124,
+    "createdAt": "2026-08-11T01:00:00Z"
+  },
+  {
+    "id": "user-28",
+    "email": "jack.sparrow@skillswap.com",
+    "password": "Swap28pass!",
+    "name": "Джек",
+    "avatarUrl": "/images/avatars/jack.jpg",
+    "birthDate": "1985-12-25",
+    "gender": "male",
+    "cityId": "22",
+    "description": "Люблю путешествия, свободу и приключения. Могу договориться с кем угодно, даже если у меня нет ни денег, ни плана, ни корабля. Не привык следовать чужим правилам, предпочитаю искать собственный маршрут.",
+    "interestIds": [
+      "11",
+      "23",
+      "17"
+    ],
+    "favoriteUserIds": [],
+    "likesCount": 94,
+    "createdAt": "2026-09-15T04:00:00Z"
+  },
+  {
+    "id": "user-29",
+    "email": "sherlock.holmes@skillswap.com",
+    "password": "Swap29pass!",
+    "name": "Шерлок",
+    "avatarUrl": "/images/avatars/sherlock.jpg",
+    "birthDate": "1984-01-06",
+    "gender": "male",
+    "cityId": "4",
+    "description": "Люблю интеллектуальные задачи, сложные загадки и наблюдать за окружающими. По одной детали могу понять то, что другие не замечают годами. Предпочитаю факты предположениям и ценю действительно интересные беседы.",
+    "interestIds": [
+      "34",
+      "25",
+      "36"
+    ],
+    "favoriteUserIds": [],
+    "likesCount": 37,
+    "createdAt": "2026-10-08T00:00:00Z"
+  },
+  {
+    "id": "user-30",
+    "email": "tony.stark@skillswap.com",
+    "password": "Swap30pass!",
+    "name": "Тони Старк",
+    "avatarUrl": "/images/avatars/tony-stark.jpg",
+    "birthDate": "1978-05-29",
+    "gender": "male",
+    "cityId": "11",
+    "description": "Предприниматель, инженер и поклонник технологий. Люблю создавать вещи, которые меняют привычный порядок. Умею презентовать инновацию так, чтобы инвесторы забыли, сколько она стоит. Ценю хорошее чувство юмора и нестандартные идеи.",
+    "interestIds": [
+      "36",
+      "42",
+      "27"
+    ],
+    "favoriteUserIds": [],
+    "likesCount": 108,
+    "createdAt": "2026-08-13T11:00:00Z"
+  },
+  {
+    "id": "user-31",
+    "email": "sonny.hayes@skillswap.com",
+    "password": "Swap31pass!",
+    "name": "Сонни",
+    "avatarUrl": "/images/avatars/sonny.jpg",
+    "birthDate": "1971-08-13",
+    "gender": "male",
+    "cityId": "18",
+    "description": "Люблю скорость, соревнования и задачи, в которых нужно принимать решения за доли секунды. Умею проходить повороты на пределе возможностей и всё равно оставлять соперников позади. Не боюсь начинать сначала и предпочитаю доказывать всё результатами.",
+    "interestIds": [
+      "38",
+      "6",
+      "39"
+    ],
+    "favoriteUserIds": [],
+    "likesCount": 69,
+    "createdAt": "2026-09-13T07:00:00Z"
+  },
+  {
+    "id": "user-32",
+    "email": "zero.mustafa@skillswap.com",
+    "password": "Swap32pass!",
+    "name": "Зеро",
+    "avatarUrl": "/images/avatars/zero.jpg",
+    "birthDate": "1991-04-16",
+    "gender": "male",
+    "cityId": "25",
+    "description": "Работаю в сфере гостеприимства, люблю порядок, внимание к деталям и красивые места. Умею обслужить самого требовательного гостя и при этом не потерять безупречную улыбку. Считаю, что хороший сервис начинается с искреннего отношения к людям.",
+    "interestIds": [
+      "10",
+      "23",
+      "6"
+    ],
+    "favoriteUserIds": [],
+    "likesCount": 68,
+    "createdAt": "2026-11-14T16:00:00Z"
+  },
+  {
+    "id": "user-33",
+    "email": "colt.seavers@skillswap.com",
+    "password": "Swap33pass!",
+    "name": "Колт",
+    "avatarUrl": "/images/avatars/colt.jpg",
+    "birthDate": "1988-06-18",
+    "gender": "male",
+    "cityId": "7",
+    "description": "Работаю в киноиндустрии, люблю экшен, активный отдых и новые впечатления. Умею эффектно упасть, перевернуться и сделать вид, что всё прошло по плану. Главное — чтобы после рабочего дня всё было на своих местах.",
+    "interestIds": [
+      "24",
+      "40",
+      "41"
+    ],
+    "favoriteUserIds": [],
+    "likesCount": 15,
+    "createdAt": "2026-11-15T00:00:00Z"
+  },
+  {
+    "id": "user-34",
+    "email": "joker.fleck@skillswap.com",
+    "password": "Swap34pass!",
+    "name": "Джокер",
+    "avatarUrl": "/images/avatars/joker.jpg",
+    "birthDate": "1991-04-21",
+    "gender": "male",
+    "cityId": "14",
+    "description": "Люблю нестандартное искусство, эксперименты и необычные способы самовыражения. Умею превратить самую неловкую паузу в запоминающееся выступление вечера. Считаю, что у каждой истории должна быть неожиданная развязка.",
+    "interestIds": [
+      "27",
+      "25",
+      "38"
+    ],
+    "favoriteUserIds": [],
+    "likesCount": 65,
+    "createdAt": "2026-08-17T08:00:00Z"
+  },
+  {
+    "id": "user-35",
+    "email": "miranda.priestly@skillswap.com",
+    "password": "Swap35pass!",
+    "name": "Миранда",
+    "avatarUrl": "/images/avatars/miranda.jpg",
+    "birthDate": "1971-10-25",
+    "gender": "female",
+    "cityId": "21",
+    "description": "Руководитель в индустрии моды. Умею одной фразой заставить команду переделать работу, не повышая голоса. Ценю профессионализм, пунктуальность и внимание к деталям. Не люблю посредственность.",
+    "interestIds": [
+      "13",
+      "6",
+      "42"
+    ],
+    "favoriteUserIds": [],
+    "likesCount": 5,
+    "createdAt": "2026-11-17T22:00:00Z"
+  },
+  {
+    "id": "user-36",
+    "email": "remy.rat@skillswap.com",
+    "password": "Swap36pass!",
+    "name": "Реми",
+    "avatarUrl": "/images/avatars/remy.jpg",
+    "birthDate": "2006-05-12",
+    "gender": "male",
+    "cityId": "3",
+    "description": "Настоящий энтузиаст кулинарии. Могу приготовить ресторанное блюдо, даже если моя кухня находится в самом неожиданном месте. Люблю экспериментировать с ингредиентами и уверен, что талант может скрываться где угодно.",
+    "interestIds": [
+      "10",
+      "8",
+      "23"
+    ],
+    "favoriteUserIds": [],
+    "likesCount": 82,
+    "createdAt": "2026-08-10T07:00:00Z"
+  },
+  {
+    "id": "user-37",
+    "email": "hiccup.haddock@skillswap.com",
+    "password": "Swap37pass!",
+    "name": "Иккинг",
+    "avatarUrl": "/images/avatars/hiccup.jpg",
+    "birthDate": "2006-02-28",
+    "gender": "male",
+    "cityId": "10",
+    "description": "Люблю животных, инженерные идеи и нестандартные решения. Умею находить общий язык с теми, кого остальные считают совершенно непредсказуемыми. Считаю, что прежде чем пытаться кого-то изменить, стоит попробовать его понять.",
+    "interestIds": [
+      "20",
+      "22",
+      "40"
+    ],
+    "favoriteUserIds": [],
+    "likesCount": 0,
+    "createdAt": "2026-11-04T04:00:00Z"
+  },
+  {
+    "id": "user-38",
+    "email": "kevin.minion@skillswap.com",
+    "password": "Swap38pass!",
+    "name": "Кевин",
+    "avatarUrl": "/images/avatars/kevin.jpg",
+    "birthDate": "1996-04-04",
+    "gender": "male",
+    "cityId": "17",
+    "description": "Общительный, энергичный и всегда готов к приключениям. Умею организовать команду, в которой никто не читает инструкции, но все очень стараются. Люблю путешествовать, пробовать новое и никогда не теряю энтузиазм.",
+    "interestIds": [
+      "9",
+      "18",
+      "40"
+    ],
+    "favoriteUserIds": [],
+    "likesCount": 59,
+    "createdAt": "2026-08-19T20:00:00Z"
+  },
+  {
+    "id": "user-39",
+    "email": "michelangelo.turtle@skillswap.com",
+    "password": "Swap39pass!",
+    "name": "Микеланджело",
+    "avatarUrl": "/images/avatars/michelangelo.jpg",
+    "birthDate": "2011-11-25",
+    "gender": "male",
+    "cityId": "24",
+    "description": "Люблю активный образ жизни, вкусную еду и хорошую компанию. Могу превратить обычную тренировку в вечеринку, на которую никто не собирался. Считаю, что даже самая сложная задача становится проще, если подходить к ней с позитивом.",
+    "interestIds": [
+      "24",
+      "14",
+      "40"
+    ],
+    "favoriteUserIds": [],
+    "likesCount": 76,
+    "createdAt": "2026-11-10T15:00:00Z"
+  },
+  {
+    "id": "user-40",
+    "email": "homer.simpson@skillswap.com",
+    "password": "Swap40pass!",
+    "name": "Гомер",
+    "avatarUrl": "/images/avatars/homer.jpg",
+    "birthDate": "1987-05-12",
+    "gender": "male",
+    "cityId": "6",
+    "description": "Семейный человек, люблю отдых, вкусную еду и проводить время дома. Могу найти путь к холодильнику даже в полной темноте и без навигатора. Не гонюсь за сложными решениями и предпочитаю проверенные способы получать удовольствие от жизни.",
+    "interestIds": [
+      "17",
+      "37",
+      "6"
+    ],
+    "favoriteUserIds": [],
+    "likesCount": 84,
+    "createdAt": "2026-08-11T02:00:00Z"
+  },
+  {
+    "id": "user-41",
+    "email": "christopher.moltisanti@skillswap.com",
+    "password": "Swap41pass!",
+    "name": "Кристофер",
+    "avatarUrl": "/images/avatars/christopher.jpg",
+    "birthDate": "1997-04-08",
+    "gender": "male",
+    "cityId": "13",
+    "description": "Увлекаюсь кино, сценариями и большими творческими планами. Могу часами рассказывать о будущей голливудской карьере, хотя иногда даже обычный рабочий день превращается в настоящий сюжет для фильма. Люблю амбициозные проекты и верю в свой талант.",
+    "interestIds": [
+      "26",
+      "8",
+      "38"
+    ],
+    "favoriteUserIds": [],
+    "likesCount": 71,
+    "createdAt": "2026-10-02T12:00:00Z"
+  },
+  {
+    "id": "user-42",
+    "email": "toothless.nightfury@skillswap.com",
+    "password": "Swap42pass!",
+    "name": "Беззубик",
+    "avatarUrl": "/images/avatars/fury.jpg",
+    "birthDate": "2006-02-17",
+    "gender": "male",
+    "cityId": "20",
+    "description": "Люблю скорость, полёты и вкусную рыбу. Могу показать несколько эффектных воздушных трюков и научить доверять своему напарнику даже в самых сложных ситуациях. Не очень разговорчив, зато отлично нахожу общий язык с теми, кто мне нравится.",
+    "interestIds": [
+      "18",
+      "1",
+      "39"
+    ],
+    "favoriteUserIds": [],
+    "likesCount": 40,
+    "createdAt": "2026-11-05T01:00:00Z"
+  },
+  {
+    "id": "user-43",
+    "email": "patrick.bateman@skillswap.com",
+    "password": "Swap43pass!",
+    "name": "Патрик Бэйтман",
+    "avatarUrl": "/images/avatars/patrick.jpg",
+    "birthDate": "1999-01-12",
+    "gender": "male",
+    "cityId": "2",
+    "description": "Работаю в сфере финансов и знаю, насколько важны безупречный внешний вид, репутация и внимание к деталям. Могу рассказать, как создать нужное впечатление, выстроить личный бренд и поддерживать безукоризненный стиль. В свободное время интересуюсь модой, ресторанами и уходом за собой. Пытаюсь разобраться, что на самом деле скрывается за идеальной картинкой.",
+    "interestIds": [
+      "38",
+      "39",
+      "18"
+    ],
+    "favoriteUserIds": [],
+    "likesCount": 137,
+    "createdAt": "2026-10-14T16:00:00Z"
+  },
+  {
+    "id": "user-44",
+    "email": "han.lue@skillswap.com",
+    "password": "Swap44pass!",
+    "name": "Хан",
+    "avatarUrl": "/images/avatars/han.jpg",
+    "birthDate": "1996-08-08",
+    "gender": "male",
+    "cityId": "9",
+    "description": "Люблю автомобили, скорость и ночные поездки по городу. Разбираюсь в машинах, умею находить общий язык с разными людьми и сохранять спокойствие даже в напряжённых ситуациях. Считаю, что хороший водитель должен чувствовать не только дорогу, но и машину. Не люблю лишнюю суету — всему своё время.",
+    "interestIds": [
+      "23",
+      "14",
+      "6"
+    ],
+    "favoriteUserIds": [],
+    "likesCount": 120,
+    "createdAt": "2026-10-16T20:00:00Z"
+  }
+]
