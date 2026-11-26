@@ -1,0 +1,31 @@
+.tag {
+  display: inline-block;
+  max-width: 100%;
+  padding: 8px var(--space-2xs);
+  overflow: hidden;
+  font-family: var(--font-family-base);
+  font-size: 12px;
+  font-weight: var(--font-weight-regular);
+  line-height: 16px;
+  color: var(--color-text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: middle;
+  border-radius: var(--radius-md);
+}
+
+.pink {
+  background-color: var(--color-bg-skills-primary);
+}
+
+.blue {
+  background-color: var(--color-bg-skills-secondary);
+}
+
+.green {
+  background-color: var(--color-bg-skills-tertiary);
+}
+
+.counter {
+  background-color: var(--color-bg-skills-quinary);
+}
