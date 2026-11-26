@@ -1,5 +1,6 @@
 import { Outlet } from 'react-router-dom'
 import styles from './AppLayout.module.css'
+import { Footer } from '@/widgets/Footer/Footer'
 
 export function AppLayout() {
   return (
@@ -8,7 +9,7 @@ export function AppLayout() {
       <main className={styles.main}>
         <Outlet />
       </main>
-      {/* Footer */}
+      <Footer />
     </div>
   )
 }
