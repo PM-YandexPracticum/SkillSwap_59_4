@@ -1,0 +1,22 @@
+.errorState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding: var(--space-2xl);
+  background-color: var(--color-bg);
+  border-radius: var(--radius-sm);
+  text-align: center;
+}
+
+.errorState h2 {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-error);
+}
+
+.errorState p {
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+}
