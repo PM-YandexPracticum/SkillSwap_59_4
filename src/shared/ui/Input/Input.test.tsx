@@ -88,4 +88,20 @@ describe('Input', () => {
     expect(input).toHaveAttribute('maxlength', '20')
     expect(input).toHaveAttribute('autocomplete', 'name')
   })
+
+  it('отображает правый элемент рядом с полем, сохраняя связь с ошибкой и ref', () => {
+    const ref = createRef<HTMLInputElement>()
+    render(
+      <Input
+        label="Пароль"
+        error="Проверьте пароль"
+        ref={ref}
+        rightElement={<button type="button">Действие</button>}
+      />,
+    )
+
+    expect(screen.getByRole('button', { name: 'Действие' })).toBeInTheDocument()
+    expect(ref.current).toBe(screen.getByLabelText('Пароль'))
+    expect(ref.current).toHaveAccessibleDescription('Проверьте пароль')
+  })
 })
