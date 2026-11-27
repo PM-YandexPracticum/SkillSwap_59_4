@@ -22,7 +22,7 @@ export const Radio = forwardRef<HTMLInputElement, RadioProps>(
 
     return (
       <label htmlFor={radioId} className={containerClassName}>
-        <input type="radio" id={radioId} ref={ref} className={styles.input} {...rest} />
+        <input {...rest} type="radio" id={radioId} ref={ref} className={styles.input} />
 
         <span className={styles.circle}>
           <span className={styles.dot} />

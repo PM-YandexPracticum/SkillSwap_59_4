@@ -18,7 +18,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
           .filter(Boolean)
           .join(' ')}
       >
-        <input type="checkbox" id={checkboxId} ref={ref} className={styles.input} {...rest} />
+        <input {...rest} type="checkbox" id={checkboxId} ref={ref} className={styles.input} />
         <span className={styles.box}>
           <svg className={styles.icon} viewBox="0 0 12 10" fill="none" aria-hidden="true">
             <path
