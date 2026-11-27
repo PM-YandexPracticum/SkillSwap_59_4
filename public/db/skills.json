@@ -1,1 +1,603 @@
-[]
+[
+  {
+    "id": "skill-01",
+    "authorId": "user-01",
+    "title": "Как писать живые истории и авторские колонки",
+    "categoryId": "4",
+    "subcategoryId": "27",
+    "description": "Покажу, как превратить повседневное событие в интересный текст: найти тему, придумать начало и выстроить сюжет. Вместе напишем небольшую колонку и отредактируем её без потери авторского голоса.",
+    "imageUrls": [
+      "/images/skills-galery/notebook.jpg",
+      "/images/skills-galery/laptop-and-journal.jpg"
+    ],
+    "createdAt": "2026-10-22T11:01:00Z"
+  },
+  {
+    "id": "skill-02",
+    "authorId": "user-02",
+    "title": "Создание бизнес-плана для малого бизнеса",
+    "categoryId": "1",
+    "subcategoryId": "8",
+    "description": "Разберём идею будущего бизнеса, определим аудиторию и оценим стартовые расходы. Соберём простой бизнес-план с прогнозом доходов и понятными шагами для запуска.",
+    "imageUrls": [
+      "/images/skills-galery/analysis.jpg",
+      "/images/skills-galery/graph.jpg",
+      "/images/skills-galery/money.jpg"
+    ],
+    "createdAt": "2026-09-02T00:02:00Z"
+  },
+  {
+    "id": "skill-03",
+    "authorId": "user-03",
+    "title": "Домашняя выпечка и сервировка десертов",
+    "categoryId": "3",
+    "subcategoryId": "18",
+    "description": "Научу готовить домашние десерты, правильно замешивать тесто и украшать готовую выпечку. Составим меню к приходу гостей и подберём красивую подачу без сложного оборудования.",
+    "imageUrls": [
+      "/images/skills-galery/kitchen.jpg",
+      "/images/skills-galery/dishes.jpg",
+      "/images/skills-galery/sugar-donuts.jpg"
+    ],
+    "createdAt": "2026-08-17T00:03:00Z"
+  },
+  {
+    "id": "skill-04",
+    "authorId": "user-04",
+    "title": "Управление командой и распределение задач",
+    "categoryId": "1",
+    "subcategoryId": "1",
+    "description": "Поделюсь опытом распределения ответственности, проведения рабочих встреч и обсуждения сложных вопросов. На практических примерах разберём, как давать обратную связь и договариваться о результате.",
+    "imageUrls": [
+      "/images/skills-galery/team-management.jpg",
+      "/images/skills-galery/meeting.jpg",
+      "/images/skills-galery/teem.jpg"
+    ],
+    "createdAt": "2026-09-11T16:04:00Z"
+  },
+  {
+    "id": "skill-05",
+    "authorId": "user-05",
+    "title": "Восстановление после насыщенного дня",
+    "categoryId": "6",
+    "subcategoryId": "41",
+    "description": "Помогу составить вечерний распорядок, чтобы переключаться с дел на отдых. Обсудим спокойные прогулки, регулярный сон и простые привычки, которые удобно соблюдать каждый день.",
+    "imageUrls": [
+      "/images/skills-galery/nature.jpg",
+      "/images/skills-galery/tea.jpg",
+      "/images/skills-galery/room.jpg"
+    ],
+    "createdAt": "2026-09-12T02:05:00Z"
+  },
+  {
+    "id": "skill-06",
+    "authorId": "user-06",
+    "title": "Постановка целей и принятие решений",
+    "categoryId": "5",
+    "subcategoryId": "30",
+    "description": "Научимся превращать амбициозные желания в конкретные цели, сравнивать варианты и выбирать следующий шаг. Разберём одну твою задачу и составим реалистичный план действий.",
+    "imageUrls": ["/images/skills-galery/choise.jpg", "/images/skills-galery/plan.jpg"],
+    "createdAt": "2026-10-17T03:06:00Z"
+  },
+  {
+    "id": "skill-07",
+    "authorId": "user-07",
+    "title": "Игра на барабанах для начинающих",
+    "categoryId": "4",
+    "subcategoryId": "25",
+    "description": "Познакомлю с барабанной установкой, правильным хватом палочек и базовыми ритмами. Разучим простой музыкальный рисунок и упражнения для координации рук и ног.",
+    "imageUrls": [
+      "/images/skills-galery/drum.jpg",
+      "/images/skills-galery/drum-sticks.jpg",
+      "/images/skills-galery/drum-cymbals.jpg",
+      "/images/skills-galery/scene-with-drums.jpg"
+    ],
+    "createdAt": "2026-09-21T14:07:00Z"
+  },
+  {
+    "id": "skill-08",
+    "authorId": "user-08",
+    "title": "Как объяснять школьную химию простыми словами",
+    "categoryId": "5",
+    "subcategoryId": "34",
+    "description": "Покажу, как объяснять формулы и научные понятия с помощью наглядных примеров. Подготовим небольшое занятие по химии с вопросами для проверки понимания, без опасных домашних экспериментов.",
+    "imageUrls": [
+      "/images/skills-galery/chemistry.jpg",
+      "/images/skills-galery/formulas.jpg",
+      "/images/skills-galery/test-tubes.jpg"
+    ],
+    "createdAt": "2026-08-24T04:08:00Z"
+  },
+  {
+    "id": "skill-09",
+    "authorId": "user-09",
+    "title": "Поиск нестандартных решений и проверка гипотез",
+    "categoryId": "5",
+    "subcategoryId": "32",
+    "description": "Разберём методы поиска нескольких решений одной задачи и способы проверять идеи на простых моделях. Научимся фиксировать результаты и улучшать решение после обратной связи.",
+    "imageUrls": [
+      "/images/skills-galery/brain.jpg",
+      "/images/skills-galery/innovation.jpg",
+      "/images/skills-galery/robot.jpg"
+    ],
+    "createdAt": "2026-08-22T21:09:00Z"
+  },
+  {
+    "id": "skill-10",
+    "authorId": "user-10",
+    "title": "Как учиться на собственных ошибках",
+    "categoryId": "5",
+    "subcategoryId": "31",
+    "description": "Поделюсь упражнениями для разбора неудачных попыток без самокритики. Научимся вести короткие заметки об уроках дня и формулировать следующий небольшой шаг в обучении.",
+    "imageUrls": ["/images/skills-galery/notebook.jpg", "/images/skills-galery/question.jpg"],
+    "createdAt": "2026-08-21T04:10:00Z"
+  },
+  {
+    "id": "skill-11",
+    "authorId": "user-11",
+    "title": "Личный бренд и деловая репутация",
+    "categoryId": "1",
+    "subcategoryId": "4",
+    "description": "Помогу определить сильные стороны, сформулировать профессиональное позиционирование и подобрать темы для самопрезентации. Обсудим, как последовательно поддерживать репутацию.",
+    "imageUrls": [
+      "/images/skills-galery/brand.jpg",
+      "/images/skills-galery/look.jpg",
+      "/images/skills-galery/fashion.jpg"
+    ],
+    "createdAt": "2026-08-26T09:11:00Z"
+  },
+  {
+    "id": "skill-12",
+    "authorId": "user-12",
+    "title": "Аргументация и переговоры без давления",
+    "categoryId": "1",
+    "subcategoryId": "3",
+    "description": "Потренируемся выяснять потребности собеседника, ясно объяснять свою позицию и отвечать на возражения. Разыграем несколько переговорных ситуаций и разберём способы прийти к взаимовыгодному решению.",
+    "imageUrls": [
+      "/images/skills-galery/negotiations-at-the-table.jpg",
+      "/images/skills-galery/handshake.jpg",
+      "/images/skills-galery/dispute.jpg"
+    ],
+    "createdAt": "2026-08-25T21:12:00Z"
+  },
+  {
+    "id": "skill-13",
+    "authorId": "user-13",
+    "title": "Рисование персонажей и иллюстрация историй",
+    "categoryId": "4",
+    "subcategoryId": "22",
+    "description": "Покажу, как придумывать персонажей, делать наброски и передавать настроение через композицию и цвет. Вместе создадим небольшую сюжетную иллюстрацию традиционными материалами.",
+    "imageUrls": [
+      "/images/skills-galery/will-paint.jpg",
+      "/images/skills-galery/eyes.jpg",
+      "/images/skills-galery/brushes.jpg",
+      "/images/skills-galery/artist-room.jpg"
+    ],
+    "createdAt": "2026-11-15T03:13:00Z"
+  },
+  {
+    "id": "skill-14",
+    "authorId": "user-14",
+    "title": "Основы скейтбординга для новичков",
+    "categoryId": "6",
+    "subcategoryId": "40",
+    "description": "Расскажу, как выбрать защиту, освоить устойчивую стойку и безопасно научиться отталкиваться и тормозить на ровной площадке. Начнём с простых упражнений без сложных трюков.",
+    "imageUrls": [
+      "/images/skills-galery/skate.jpg",
+      "/images/skills-galery/skateboarding.jpg",
+      "/images/skills-galery/broke-skate.jpg"
+    ],
+    "createdAt": "2026-09-12T15:14:00Z"
+  },
+  {
+    "id": "skill-15",
+    "authorId": "user-15",
+    "title": "Тайм-менеджмент для учёбы и работы",
+    "categoryId": "1",
+    "subcategoryId": "6",
+    "description": "Научу расставлять приоритеты, планировать день и оставлять резерв времени для неожиданных задач. Подберём удобный способ вести календарь и составим расписание на неделю.",
+    "imageUrls": [
+      "/images/skills-galery/time-managment.jpg",
+      "/images/skills-galery/planner.jpg",
+      "/images/skills-galery/timer.jpg"
+    ],
+    "createdAt": "2026-10-09T13:15:00Z"
+  },
+  {
+    "id": "skill-16",
+    "authorId": "user-16",
+    "title": "Конструирование простых моделей своими руками",
+    "categoryId": "4",
+    "subcategoryId": "29",
+    "description": "Покажу, как придумать конструкцию, нарисовать эскиз и собрать безопасный макет из доступных материалов. Разберём, как аккуратно соединять детали и проверять прочность модели.",
+    "imageUrls": ["/images/skills-galery/tools.jpg", "/images/skills-galery/robot.jpg"],
+    "createdAt": "2026-08-16T10:16:00Z"
+  },
+  {
+    "id": "skill-17",
+    "authorId": "user-17",
+    "title": "Как отстаивать свои интересы в переговорах",
+    "categoryId": "1",
+    "subcategoryId": "3",
+    "description": "Научимся формулировать границы, задавать конкретные вопросы и обсуждать условия сотрудничества спокойно и по существу. Разберём примеры отказа и конструктивного поиска компромисса.",
+    "imageUrls": [
+      "/images/skills-galery/conversation.jpg",
+      "/images/skills-galery/negotiations-at-the-table.jpg"
+    ],
+    "createdAt": "2026-10-17T20:17:00Z"
+  },
+  {
+    "id": "skill-18",
+    "authorId": "user-18",
+    "title": "Актёрская импровизация и сценический юмор",
+    "categoryId": "4",
+    "subcategoryId": "26",
+    "description": "Предлагаю упражнения на спонтанные диалоги, реакцию на партнёра и выразительную речь. Попробуем короткие импровизационные этюды и поработаем над комедийным темпом.",
+    "imageUrls": [
+      "/images/skills-galery/scene.jpg",
+      "/images/skills-galery/mask.jpg",
+      "/images/skills-galery/siluets.jpg"
+    ],
+    "createdAt": "2026-09-29T04:18:00Z"
+  },
+  {
+    "id": "skill-19",
+    "authorId": "user-19",
+    "title": "Как разделять работу и личное время",
+    "categoryId": "6",
+    "subcategoryId": "42",
+    "description": "Разберём способы завершать рабочий день, обозначать доступность для коллег и освобождать время для личных дел. Составим индивидуальный распорядок без постоянных переработок.",
+    "imageUrls": [
+      "/images/skills-galery/balance-wheel.jpg",
+      "/images/skills-galery/planner.jpg",
+      "/images/skills-galery/relax.jpg"
+    ],
+    "createdAt": "2026-10-17T11:19:00Z"
+  },
+  {
+    "id": "skill-20",
+    "authorId": "user-20",
+    "title": "Дневник наблюдений и осознанные привычки",
+    "categoryId": "6",
+    "subcategoryId": "39",
+    "description": "Покажу, как выделять время на спокойные наблюдения и записывать мысли без оценки. Попробуем несколько коротких упражнений на внимание и найдём удобный формат личного дневника.",
+    "imageUrls": [
+      "/images/skills-galery/notebook.jpg",
+      "/images/skills-galery/lotus-position.jpg",
+      "/images/skills-galery/tea.jpg"
+    ],
+    "createdAt": "2026-10-17T04:20:00Z"
+  },
+  {
+    "id": "skill-21",
+    "authorId": "user-21",
+    "title": "Создание запоминающегося образа и самопрезентация",
+    "categoryId": "1",
+    "subcategoryId": "4",
+    "description": "Объясню, как подобрать визуальный стиль для публичных выступлений и профессиональных встреч. Вместе соберём несколько образов и потренируем краткое представление себя.",
+    "imageUrls": [
+      "/images/skills-galery/looks.jpg",
+      "/images/skills-galery/clothes.jpg",
+      "/images/skills-galery/stylist.jpg"
+    ],
+    "createdAt": "2026-10-05T19:21:00Z"
+  },
+  {
+    "id": "skill-22",
+    "authorId": "user-22",
+    "title": "Планирование технического проекта с нуля",
+    "categoryId": "1",
+    "subcategoryId": "7",
+    "description": "Научимся разбивать большую инженерную задачу на этапы, определять ресурсы и учитывать риски. Составим план небольшого проекта с контрольными точками и критериями завершения.",
+    "imageUrls": [
+      "/images/skills-galery/plan.jpg",
+      "/images/skills-galery/formulas.jpg",
+      "/images/skills-galery/stickers.jpg"
+    ],
+    "createdAt": "2026-11-09T10:22:00Z"
+  },
+  {
+    "id": "skill-23",
+    "authorId": "user-23",
+    "title": "Бег для начинающих и первые пять километров",
+    "categoryId": "6",
+    "subcategoryId": "40",
+    "description": "Поделюсь своим подходом к регулярным пробежкам: как чередовать ходьбу и бег, выбирать удобный темп и постепенно увеличивать дистанцию. Составим посильный план на первые недели.",
+    "imageUrls": [
+      "/images/skills-galery/run.jpg",
+      "/images/skills-galery/runer.jpg",
+      "/images/skills-galery/runers.jpg",
+      "/images/skills-galery/track.jpg"
+    ],
+    "createdAt": "2026-10-17T22:23:00Z"
+  },
+  {
+    "id": "skill-24",
+    "authorId": "user-24",
+    "title": "Мелкий домашний ремонт для новичков",
+    "categoryId": "3",
+    "subcategoryId": "20",
+    "description": "Расскажу, какие инструменты пригодятся для простых бытовых работ и как безопасно пользоваться ими. Научимся устранять небольшие дефекты и планировать обустройство уютного дома.",
+    "imageUrls": ["/images/skills-galery/tools.jpg", "/images/skills-galery/room.jpg"],
+    "createdAt": "2026-08-27T05:24:00Z"
+  },
+  {
+    "id": "skill-25",
+    "authorId": "user-25",
+    "title": "Основы продаж и презентация продукта",
+    "categoryId": "1",
+    "subcategoryId": "3",
+    "description": "Разберём структуру разговора с клиентом, вопросы для выявления потребностей и понятную презентацию преимуществ. Потренируемся отвечать на возражения без навязчивости.",
+    "imageUrls": [
+      "/images/skills-galery/sales.jpg",
+      "/images/skills-galery/conversation.jpg",
+      "/images/skills-galery/handshake.jpg"
+    ],
+    "createdAt": "2026-11-01T21:25:00Z"
+  },
+  {
+    "id": "skill-26",
+    "authorId": "user-26",
+    "title": "Английский для дружеского общения",
+    "categoryId": "2",
+    "subcategoryId": "9",
+    "description": "Попрактикуем простые разговоры о школе, увлечениях и повседневных делах. Разберём полезные фразы для знакомства и научимся поддерживать диалог без заучивания длинных текстов.",
+    "imageUrls": [
+      "/images/skills-galery/book-and-glases.jpg",
+      "/images/skills-galery/conversation.jpg"
+    ],
+    "createdAt": "2026-10-04T17:26:00Z"
+  },
+  {
+    "id": "skill-27",
+    "authorId": "user-27",
+    "title": "Логическое мышление и поиск ошибок в данных",
+    "categoryId": "5",
+    "subcategoryId": "32",
+    "description": "Покажу, как разбивать задачу на небольшие части, замечать противоречия и проверять предположения. Решим несколько учебных задач на закономерности и систематизацию информации.",
+    "imageUrls": [
+      "/images/skills-galery/cyber.jpg",
+      "/images/skills-galery/information.jpg",
+      "/images/skills-galery/table.jpg"
+    ],
+    "createdAt": "2026-08-15T01:27:00Z"
+  },
+  {
+    "id": "skill-28",
+    "authorId": "user-28",
+    "title": "Разговорный английский для путешествий",
+    "categoryId": "2",
+    "subcategoryId": "9",
+    "description": "Разберём фразы для аэропорта, гостиницы и знакомства с местными жителями. Потренируемся спрашивать дорогу, уточнять условия и справляться с языковыми затруднениями в поездке.",
+    "imageUrls": [
+      "/images/skills-galery/hotel-door.jpg",
+      "/images/skills-galery/grand.jpg",
+      "/images/skills-galery/conversation.jpg"
+    ],
+    "createdAt": "2026-09-20T04:28:00Z"
+  },
+  {
+    "id": "skill-29",
+    "authorId": "user-29",
+    "title": "Дедукция и тренировка наблюдательности",
+    "categoryId": "5",
+    "subcategoryId": "32",
+    "description": "Научимся отделять наблюдения от предположений, замечать детали и проверять логические выводы. Решим несколько головоломок с постепенным усложнением и обсудим ход решения.",
+    "imageUrls": [
+      "/images/skills-galery/searching.jpg",
+      "/images/skills-galery/maze.jpg",
+      "/images/skills-galery/brain.jpg"
+    ],
+    "createdAt": "2026-10-14T00:29:00Z"
+  },
+  {
+    "id": "skill-30",
+    "authorId": "user-30",
+    "title": "Презентация стартапа для инвесторов",
+    "categoryId": "1",
+    "subcategoryId": "8",
+    "description": "Помогу сформулировать проблему, показать ценность продукта и объяснить бизнес-модель. Подготовим короткую презентацию проекта и потренируем ответы на вопросы потенциальных инвесторов.",
+    "imageUrls": [
+      "/images/skills-galery/innovation.jpg",
+      "/images/skills-galery/graphics.jpg",
+      "/images/skills-galery/stonks.jpg"
+    ],
+    "createdAt": "2026-08-14T11:30:00Z"
+  },
+  {
+    "id": "skill-31",
+    "authorId": "user-31",
+    "title": "Концентрация внимания перед соревнованиями",
+    "categoryId": "6",
+    "subcategoryId": "39",
+    "description": "Поделюсь упражнениями на сосредоточенность и подготовку к ответственному выступлению. Разберём способы сохранять внимание в динамичной обстановке и возвращаться к задаче после ошибки.",
+    "imageUrls": [
+      "/images/skills-galery/formula.jpg",
+      "/images/skills-galery/sport-car.jpg",
+      "/images/skills-galery/track.jpg"
+    ],
+    "createdAt": "2026-09-15T07:31:00Z"
+  },
+  {
+    "id": "skill-32",
+    "authorId": "user-32",
+    "title": "Английский язык для гостиничного сервиса",
+    "categoryId": "2",
+    "subcategoryId": "9",
+    "description": "Отработаем приветствие гостей, заселение, ответы на вопросы об услугах и вежливые просьбы. Разыграем типичные диалоги администратора с иностранными посетителями.",
+    "imageUrls": [
+      "/images/skills-galery/hotel.jpg",
+      "/images/skills-galery/hotel-door.jpg",
+      "/images/skills-galery/elevator.jpg"
+    ],
+    "createdAt": "2026-11-17T16:32:00Z"
+  },
+  {
+    "id": "skill-33",
+    "authorId": "user-33",
+    "title": "Сценическое движение для начинающих актёров",
+    "categoryId": "4",
+    "subcategoryId": "26",
+    "description": "Разберём безопасные базовые упражнения на координацию, осанку и выразительность жестов. Научимся передавать характер героя движением в коротких сценических этюдах без рискованных трюков.",
+    "imageUrls": [
+      "/images/skills-galery/siluets.jpg",
+      "/images/skills-galery/theatre.jpg",
+      "/images/skills-galery/gymnastic.jpg"
+    ],
+    "createdAt": "2026-11-19T00:33:00Z"
+  },
+  {
+    "id": "skill-34",
+    "authorId": "user-34",
+    "title": "Создание сценического персонажа и пантомима",
+    "categoryId": "4",
+    "subcategoryId": "26",
+    "description": "Покажу, как с помощью мимики, жестов и пауз передать настроение вымышленного героя. Поработаем над небольшим сценическим номером и выразительной подачей.",
+    "imageUrls": [
+      "/images/skills-galery/mask.jpg",
+      "/images/skills-galery/scene.jpg",
+      "/images/skills-galery/theatre.jpg"
+    ],
+    "createdAt": "2026-08-22T08:34:00Z"
+  },
+  {
+    "id": "skill-35",
+    "authorId": "user-35",
+    "title": "Постановка задач и обратная связь для руководителей",
+    "categoryId": "1",
+    "subcategoryId": "1",
+    "description": "На примерах из творческой индустрии разберём, как формулировать требования к результату, устанавливать сроки и обсуждать правки. Потренируемся давать конкретную уважительную обратную связь.",
+    "imageUrls": [
+      "/images/skills-galery/meeting.jpg",
+      "/images/skills-galery/fashion.jpg",
+      "/images/skills-galery/team-management.jpg"
+    ],
+    "createdAt": "2026-11-23T22:35:00Z"
+  },
+  {
+    "id": "skill-36",
+    "authorId": "user-36",
+    "title": "Ресторанные блюда на домашней кухне",
+    "categoryId": "3",
+    "subcategoryId": "18",
+    "description": "Научу сочетать ингредиенты, подбирать специи и красиво оформлять простые блюда. Приготовим полноценное меню из доступных продуктов и обсудим способы улучшать вкус.",
+    "imageUrls": [
+      "/images/skills-galery/dish.jpg",
+      "/images/skills-galery/cook.jpg",
+      "/images/skills-galery/kitchen.jpg"
+    ],
+    "createdAt": "2026-08-11T07:36:00Z"
+  },
+  {
+    "id": "skill-37",
+    "authorId": "user-37",
+    "title": "Создание механических моделей из картона",
+    "categoryId": "4",
+    "subcategoryId": "29",
+    "description": "Покажу, как придумать подвижную модель, сделать шаблон и собрать её из картона и простых креплений. Проверим работу деталей и внесём улучшения в конструкцию.",
+    "imageUrls": [
+      "/images/skills-galery/tools.jpg",
+      "/images/skills-galery/robot.jpg",
+      "/images/skills-galery/dragon.jpg"
+    ],
+    "createdAt": "2026-11-06T04:37:00Z"
+  },
+  {
+    "id": "skill-38",
+    "authorId": "user-38",
+    "title": "Организация небольшого командного проекта",
+    "categoryId": "1",
+    "subcategoryId": "7",
+    "description": "Разберём, как собрать команду, договориться о ролях и распределить задачи на короткий проект. Создадим доску дел и попробуем провести небольшую рабочую встречу.",
+    "imageUrls": [
+      "/images/skills-galery/stickers.jpg",
+      "/images/skills-galery/teem.jpg",
+      "/images/skills-galery/plan.jpg"
+    ],
+    "createdAt": "2026-08-22T20:38:00Z"
+  },
+  {
+    "id": "skill-39",
+    "authorId": "user-39",
+    "title": "Функциональная тренировка для новичков",
+    "categoryId": "6",
+    "subcategoryId": "40",
+    "description": "Предлагаю простые упражнения с собственным весом, которые можно выполнять дома или на улице. Разберём разминку, удобный темп и постепенное увеличение нагрузки.",
+    "imageUrls": [
+      "/images/skills-galery/gymnastic.jpg",
+      "/images/skills-galery/runer.jpg",
+      "/images/skills-galery/track.jpg"
+    ],
+    "createdAt": "2026-11-14T15:39:00Z"
+  },
+  {
+    "id": "skill-40",
+    "authorId": "user-40",
+    "title": "Домашние пончики с разными начинками",
+    "categoryId": "3",
+    "subcategoryId": "18",
+    "description": "Покажу, как подготовить тесто, сформировать пончики и выбрать простую глазурь. Обсудим варианты начинок и способы аккуратно подавать готовые десерты.",
+    "imageUrls": [
+      "/images/skills-galery/donuts.jpg",
+      "/images/skills-galery/sugar-donuts.jpg",
+      "/images/skills-galery/donuts-bit.jpg",
+      "/images/skills-galery/donut.jpg"
+    ],
+    "createdAt": "2026-08-16T02:40:00Z"
+  },
+  {
+    "id": "skill-41",
+    "authorId": "user-41",
+    "title": "Написание сценария короткометражного фильма",
+    "categoryId": "4",
+    "subcategoryId": "27",
+    "description": "Разберём структуру короткой истории, мотивацию персонажей и построение диалогов. Вместе подготовим синопсис и напишем первую сцену будущего фильма.",
+    "imageUrls": [
+      "/images/skills-galery/notebook.jpg",
+      "/images/skills-galery/laptop.jpg",
+      "/images/skills-galery/scene.jpg"
+    ],
+    "createdAt": "2026-10-08T12:41:00Z"
+  },
+  {
+    "id": "skill-42",
+    "authorId": "user-42",
+    "title": "Упражнения на доверие и внимание к партнёру",
+    "categoryId": "6",
+    "subcategoryId": "39",
+    "description": "Предлагаю спокойные парные упражнения на наблюдательность, согласование действий и невербальное общение. Научимся лучше замечать сигналы партнёра и уважать его личные границы.",
+    "imageUrls": [
+      "/images/skills-galery/dragon.jpg",
+      "/images/skills-galery/dog.jpg",
+      "/images/skills-galery/fly.jpg"
+    ],
+    "createdAt": "2026-11-06T01:42:00Z"
+  },
+  {
+    "id": "skill-43",
+    "authorId": "user-43",
+    "title": "Личный бюджет и планирование расходов",
+    "categoryId": "3",
+    "subcategoryId": "17",
+    "description": "Разберём учёт регулярных трат, составление бюджета и планирование накоплений на крупные покупки. Создадим простую таблицу расходов без сложных финансовых инструментов.",
+    "imageUrls": [
+      "/images/skills-galery/money.jpg",
+      "/images/skills-galery/analysis.jpg",
+      "/images/skills-galery/graph.jpg"
+    ],
+    "createdAt": "2026-10-16T16:43:00Z"
+  },
+  {
+    "id": "skill-44",
+    "authorId": "user-44",
+    "title": "Фотография автомобилей и ночного города",
+    "categoryId": "4",
+    "subcategoryId": "23",
+    "description": "Разберём композицию, выбор ракурса и работу с городским освещением на примере статичных автомобилей. Научимся делать выразительные снимки на телефон в безопасных местах.",
+    "imageUrls": [
+      "/images/skills-galery/cars.jpg",
+      "/images/skills-galery/ferrari.jpg",
+      "/images/skills-galery/sport-car.jpg"
+    ],
+    "createdAt": "2026-10-19T20:44:00Z"
+  }
+]
