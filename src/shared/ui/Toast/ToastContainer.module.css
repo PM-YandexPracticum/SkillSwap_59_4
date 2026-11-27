@@ -1,0 +1,13 @@
+/* Контейнер не перехватывает клики: сквозь него работает вся страница, кроме самих уведомлений */
+.container {
+  position: fixed;
+  top: var(--space-md);
+  right: var(--space-md);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  width: 340px;
+  max-width: calc(100vw - 2 * var(--space-md));
+  pointer-events: none;
+}
