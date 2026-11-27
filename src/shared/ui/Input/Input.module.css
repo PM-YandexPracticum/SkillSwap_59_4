@@ -28,6 +28,22 @@
   color: var(--color-text-secondary);
 }
 
+.field {
+  position: relative;
+  width: 100%;
+}
+
+.inputWithRightElement {
+  padding-right: 64px;
+}
+
+.rightElement {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+}
+
 /* перебиваем глобальный input:hover из global.css (там рамка 3px, она сдвигает вёрстку) */
 .input:hover {
   border-width: 1px;
