@@ -2,6 +2,7 @@ import { configureStore } from '@reduxjs/toolkit'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { fetchUsers } from '@/api/users'
 import skillsReducer from '@/entities/skill/model/skillsSlice'
+import authReducer from '@/features/auth/model/authSlice'
 import { store } from '@/store'
 import type { User } from './types'
 import usersReducer, { loadUsers } from './usersSlice'
@@ -26,7 +27,13 @@ const user: User = {
 }
 
 const createTestStore = () =>
-  configureStore({ reducer: { users: usersReducer, skills: skillsReducer } })
+  configureStore({
+    reducer: {
+      users: usersReducer,
+      skills: skillsReducer,
+      auth: authReducer,
+    },
+  })
 
 describe('usersSlice', () => {
   beforeEach(() => {
