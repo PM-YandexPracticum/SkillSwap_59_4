@@ -1,5 +1,7 @@
 export type Gender = 'male' | 'female' | 'unspecified'
 
+export type LoadingStatus = 'idle' | 'loading' | 'succeeded' | 'failed'
+
 export interface Subcategory {
   id: string
   categoryId: string
