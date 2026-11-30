@@ -28,6 +28,7 @@ const skill: Skill = {
   subcategoryId: '2',
   description: '',
   imageUrls: [],
+  likesCount: 17,
   createdAt: '2024-01-01',
 }
 
@@ -38,7 +39,7 @@ function SkillPageTest() {
 
 function renderCard({
   interests = ['Тайм менеджмент', 'Медитация'],
-  skillTagColor,
+  skillTagColor = 'pink',
   onFavoriteToggle = vi.fn(),
   isFavorite = false,
   avatarUrl,
@@ -90,7 +91,30 @@ describe('SkillCard', () => {
     expect(screen.getByText('Алла')).toBeInTheDocument()
     expect(screen.getByText(/Архангельск,\s*\d+ (год|года|лет)/)).toBeInTheDocument()
     expect(screen.getByText('Игра на барабанах')).toBeInTheDocument()
-    expect(screen.getByLabelText('Лайков: 42')).toBeInTheDocument()
+    expect(screen.getByLabelText('Лайков: 17')).toBeInTheDocument()
+    expect(screen.queryByLabelText('Лайков: 42')).not.toBeInTheDocument()
+
+    const likesCount = screen.getByLabelText('Лайков: 17')
+    expect(likesCount).toHaveTextContent('17')
+    expect(likesCount.tagName).toBe('SPAN')
+    expect(likesCount.closest('button')).toBeNull()
+    expect(likesCount.querySelector('img')).toBeNull()
+  })
+
+  it.each([
+    [74, '74'],
+    [999, '999'],
+    [1_000, '1K'],
+    [1_200, '1.2K'],
+    [2_900, '2.9K'],
+    [10_000, '10K'],
+    [1_200_000, '1.2M'],
+  ])('форматирует %s лайков как %s', (likesCount, formattedCount) => {
+    renderCard({ skill: { likesCount } })
+
+    const count = screen.getByLabelText(`Лайков: ${likesCount}`)
+    expect(count).toHaveTextContent(formattedCount)
+    expect(count.querySelector('img')).toBeNull()
   })
 
   it('вычисляет возраст по дате рождения', () => {
@@ -163,7 +187,9 @@ describe('SkillCard', () => {
   it('вызывает обработчик при нажатии на избранное', () => {
     const onFavoriteToggle = vi.fn()
     renderCard({ onFavoriteToggle })
-    fireEvent.click(screen.getByRole('button', { name: 'Добавить в избранное' }))
+    const favoriteButton = screen.getByRole('button', { name: 'Добавить в избранное' })
+    expect(favoriteButton).toHaveAttribute('aria-pressed', 'false')
+    fireEvent.click(favoriteButton)
     expect(onFavoriteToggle).toHaveBeenCalledOnce()
   })
 

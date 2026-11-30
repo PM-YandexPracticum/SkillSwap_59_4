@@ -1,9 +1,9 @@
 .card {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 20px;
   width: 324px;
-  min-height: 368px;
+  height: 368px;
   padding: 20px;
   color: var(--color-text);
   background: var(--color-bg);
@@ -14,10 +14,10 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
+  flex: 0 0 100px;
   min-width: 0;
-  min-height: 100px;
-  padding-right: 28px;
+  height: 100px;
 }
 
 .avatar,
@@ -46,10 +46,10 @@
 
 .name {
   overflow: hidden;
-  font-family: var(--font-family-heading);
-  font-size: var(--font-size-xl);
+  font-family: 'Open Sans', sans-serif;
+  font-size: 20px;
   font-weight: var(--font-weight-semibold);
-  line-height: 1.25;
+  line-height: 24px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -65,7 +65,7 @@
 .actions {
   position: absolute;
   top: -4px;
-  right: -4px;
+  right: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -85,29 +85,25 @@
 .likes {
   display: flex;
   align-items: center;
-  gap: 3px;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1;
-}
-
-.likes img {
-  width: 12px;
-  height: 12px;
 }
 
 .skillSection,
 .interestsSection {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 4px;
   min-width: 0;
 }
 
 .sectionTitle {
-  font-family: var(--font-family-heading);
-  font-size: var(--font-size-base);
-  font-weight: var(--font-weight-semibold);
-  line-height: 1.2;
+  flex: 0 0 24px;
+  height: 24px;
+  font-family: var(--font-family-base);
+  font-size: 16px;
+  font-weight: var(--font-weight-medium);
+  line-height: 24px;
 }
 
 .skillTag {
@@ -139,8 +135,6 @@
 .interestTag {
   flex: 0 1 auto;
   min-width: 0;
-  padding: 8px;
-  font-size: 12px;
 }
 
 .counterTag {
@@ -160,8 +154,10 @@
   background: var(--color-primary);
   border: 1px solid transparent;
   text-decoration: none;
-  font-family: var(--font-family-heading);
+  font-family: var(--font-family-base);
   font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+  line-height: 24px;
   border-radius: var(--radius-sm);
 }
 

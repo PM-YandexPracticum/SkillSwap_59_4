@@ -12,11 +12,20 @@ export type SkillTagColor = 'pink' | 'yellow' | 'purple'
 export interface SkillCardProps {
   user: User
   skill: Skill
-  skillTagColor?: SkillTagColor
+  skillTagColor: SkillTagColor
   cityName: string
   interests: string[]
   isFavorite: boolean
   onFavoriteToggle: () => void
+}
+
+const compactLikesFormatter = new Intl.NumberFormat('en', {
+  notation: 'compact',
+  maximumFractionDigits: 1,
+})
+
+function formatLikesCount(count: number): string {
+  return count < 1000 ? String(count) : compactLikesFormatter.format(count)
 }
 
 function getAge(birthDate: string): number {
@@ -49,7 +58,7 @@ function getAgeLabel(age: number): string {
 export function SkillCard({
   user,
   skill,
-  skillTagColor = 'pink',
+  skillTagColor,
   cityName,
   interests,
   isFavorite,
@@ -96,9 +105,8 @@ export function SkillCard({
           >
             <img src={isFavorite ? activeLikeIcon : likeIcon} alt="" />
           </IconButton>
-          <span className={styles.likes} aria-label={`Лайков: ${user.likesCount}`}>
-            <img src={likeIcon} alt="" />
-            {String(user.likesCount)}
+          <span className={styles.likes} aria-label={`Лайков: ${skill.likesCount}`}>
+            {formatLikesCount(skill.likesCount)}
           </span>
         </div>
       </div>
