@@ -43,6 +43,7 @@ export interface Skill {
   subcategoryId: string
   description: string
   imageUrls: string[]
+  likesCount: number
   createdAt: string
 }
 
