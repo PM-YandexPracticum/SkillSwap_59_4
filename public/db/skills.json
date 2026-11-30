@@ -10,6 +10,7 @@
       "/images/skills-galery/notebook.jpg",
       "/images/skills-galery/laptop-and-journal.jpg"
     ],
+    "likesCount": 74,
     "createdAt": "2026-10-22T11:01:00Z"
   },
   {
@@ -24,6 +25,7 @@
       "/images/skills-galery/graph.jpg",
       "/images/skills-galery/money.jpg"
     ],
+    "likesCount": 34,
     "createdAt": "2026-09-02T00:02:00Z"
   },
   {
@@ -38,6 +40,7 @@
       "/images/skills-galery/dishes.jpg",
       "/images/skills-galery/sugar-donuts.jpg"
     ],
+    "likesCount": 131,
     "createdAt": "2026-08-17T00:03:00Z"
   },
   {
@@ -52,6 +55,7 @@
       "/images/skills-galery/meeting.jpg",
       "/images/skills-galery/teem.jpg"
     ],
+    "likesCount": 125,
     "createdAt": "2026-09-11T16:04:00Z"
   },
   {
@@ -66,6 +70,7 @@
       "/images/skills-galery/tea.jpg",
       "/images/skills-galery/room.jpg"
     ],
+    "likesCount": 147,
     "createdAt": "2026-09-12T02:05:00Z"
   },
   {
@@ -75,7 +80,11 @@
     "categoryId": "5",
     "subcategoryId": "30",
     "description": "Научимся превращать амбициозные желания в конкретные цели, сравнивать варианты и выбирать следующий шаг. Разберём одну твою задачу и составим реалистичный план действий.",
-    "imageUrls": ["/images/skills-galery/choise.jpg", "/images/skills-galery/plan.jpg"],
+    "imageUrls": [
+      "/images/skills-galery/choise.jpg",
+      "/images/skills-galery/plan.jpg"
+    ],
+    "likesCount": 49,
     "createdAt": "2026-10-17T03:06:00Z"
   },
   {
@@ -91,6 +100,7 @@
       "/images/skills-galery/drum-cymbals.jpg",
       "/images/skills-galery/scene-with-drums.jpg"
     ],
+    "likesCount": 121,
     "createdAt": "2026-09-21T14:07:00Z"
   },
   {
@@ -105,6 +115,7 @@
       "/images/skills-galery/formulas.jpg",
       "/images/skills-galery/test-tubes.jpg"
     ],
+    "likesCount": 79,
     "createdAt": "2026-08-24T04:08:00Z"
   },
   {
@@ -119,6 +130,7 @@
       "/images/skills-galery/innovation.jpg",
       "/images/skills-galery/robot.jpg"
     ],
+    "likesCount": 21,
     "createdAt": "2026-08-22T21:09:00Z"
   },
   {
@@ -128,7 +140,11 @@
     "categoryId": "5",
     "subcategoryId": "31",
     "description": "Поделюсь упражнениями для разбора неудачных попыток без самокритики. Научимся вести короткие заметки об уроках дня и формулировать следующий небольшой шаг в обучении.",
-    "imageUrls": ["/images/skills-galery/notebook.jpg", "/images/skills-galery/question.jpg"],
+    "imageUrls": [
+      "/images/skills-galery/notebook.jpg",
+      "/images/skills-galery/question.jpg"
+    ],
+    "likesCount": 127,
     "createdAt": "2026-08-21T04:10:00Z"
   },
   {
@@ -143,6 +159,7 @@
       "/images/skills-galery/look.jpg",
       "/images/skills-galery/fashion.jpg"
     ],
+    "likesCount": 106,
     "createdAt": "2026-08-26T09:11:00Z"
   },
   {
@@ -157,6 +174,7 @@
       "/images/skills-galery/handshake.jpg",
       "/images/skills-galery/dispute.jpg"
     ],
+    "likesCount": 135,
     "createdAt": "2026-08-25T21:12:00Z"
   },
   {
@@ -172,6 +190,7 @@
       "/images/skills-galery/brushes.jpg",
       "/images/skills-galery/artist-room.jpg"
     ],
+    "likesCount": 131,
     "createdAt": "2026-11-15T03:13:00Z"
   },
   {
@@ -186,6 +205,7 @@
       "/images/skills-galery/skateboarding.jpg",
       "/images/skills-galery/broke-skate.jpg"
     ],
+    "likesCount": 54,
     "createdAt": "2026-09-12T15:14:00Z"
   },
   {
@@ -200,6 +220,7 @@
       "/images/skills-galery/planner.jpg",
       "/images/skills-galery/timer.jpg"
     ],
+    "likesCount": 118,
     "createdAt": "2026-10-09T13:15:00Z"
   },
   {
@@ -209,7 +230,11 @@
     "categoryId": "4",
     "subcategoryId": "29",
     "description": "Покажу, как придумать конструкцию, нарисовать эскиз и собрать безопасный макет из доступных материалов. Разберём, как аккуратно соединять детали и проверять прочность модели.",
-    "imageUrls": ["/images/skills-galery/tools.jpg", "/images/skills-galery/robot.jpg"],
+    "imageUrls": [
+      "/images/skills-galery/tools.jpg",
+      "/images/skills-galery/robot.jpg"
+    ],
+    "likesCount": 31,
     "createdAt": "2026-08-16T10:16:00Z"
   },
   {
@@ -223,6 +248,7 @@
       "/images/skills-galery/conversation.jpg",
       "/images/skills-galery/negotiations-at-the-table.jpg"
     ],
+    "likesCount": 8,
     "createdAt": "2026-10-17T20:17:00Z"
   },
   {
@@ -237,6 +263,7 @@
       "/images/skills-galery/mask.jpg",
       "/images/skills-galery/siluets.jpg"
     ],
+    "likesCount": 68,
     "createdAt": "2026-09-29T04:18:00Z"
   },
   {
@@ -251,6 +278,7 @@
       "/images/skills-galery/planner.jpg",
       "/images/skills-galery/relax.jpg"
     ],
+    "likesCount": 108,
     "createdAt": "2026-10-17T11:19:00Z"
   },
   {
@@ -265,6 +293,7 @@
       "/images/skills-galery/lotus-position.jpg",
       "/images/skills-galery/tea.jpg"
     ],
+    "likesCount": 9,
     "createdAt": "2026-10-17T04:20:00Z"
   },
   {
@@ -279,6 +308,7 @@
       "/images/skills-galery/clothes.jpg",
       "/images/skills-galery/stylist.jpg"
     ],
+    "likesCount": 109,
     "createdAt": "2026-10-05T19:21:00Z"
   },
   {
@@ -293,6 +323,7 @@
       "/images/skills-galery/formulas.jpg",
       "/images/skills-galery/stickers.jpg"
     ],
+    "likesCount": 93,
     "createdAt": "2026-11-09T10:22:00Z"
   },
   {
@@ -308,6 +339,7 @@
       "/images/skills-galery/runers.jpg",
       "/images/skills-galery/track.jpg"
     ],
+    "likesCount": 145,
     "createdAt": "2026-10-17T22:23:00Z"
   },
   {
@@ -317,7 +349,11 @@
     "categoryId": "3",
     "subcategoryId": "20",
     "description": "Расскажу, какие инструменты пригодятся для простых бытовых работ и как безопасно пользоваться ими. Научимся устранять небольшие дефекты и планировать обустройство уютного дома.",
-    "imageUrls": ["/images/skills-galery/tools.jpg", "/images/skills-galery/room.jpg"],
+    "imageUrls": [
+      "/images/skills-galery/tools.jpg",
+      "/images/skills-galery/room.jpg"
+    ],
+    "likesCount": 111,
     "createdAt": "2026-08-27T05:24:00Z"
   },
   {
@@ -332,6 +368,7 @@
       "/images/skills-galery/conversation.jpg",
       "/images/skills-galery/handshake.jpg"
     ],
+    "likesCount": 130,
     "createdAt": "2026-11-01T21:25:00Z"
   },
   {
@@ -345,6 +382,7 @@
       "/images/skills-galery/book-and-glases.jpg",
       "/images/skills-galery/conversation.jpg"
     ],
+    "likesCount": 144,
     "createdAt": "2026-10-04T17:26:00Z"
   },
   {
@@ -359,6 +397,7 @@
       "/images/skills-galery/information.jpg",
       "/images/skills-galery/table.jpg"
     ],
+    "likesCount": 113,
     "createdAt": "2026-08-15T01:27:00Z"
   },
   {
@@ -373,6 +412,7 @@
       "/images/skills-galery/grand.jpg",
       "/images/skills-galery/conversation.jpg"
     ],
+    "likesCount": 49,
     "createdAt": "2026-09-20T04:28:00Z"
   },
   {
@@ -387,6 +427,7 @@
       "/images/skills-galery/maze.jpg",
       "/images/skills-galery/brain.jpg"
     ],
+    "likesCount": 17,
     "createdAt": "2026-10-14T00:29:00Z"
   },
   {
@@ -401,6 +442,7 @@
       "/images/skills-galery/graphics.jpg",
       "/images/skills-galery/stonks.jpg"
     ],
+    "likesCount": 70,
     "createdAt": "2026-08-14T11:30:00Z"
   },
   {
@@ -415,6 +457,7 @@
       "/images/skills-galery/sport-car.jpg",
       "/images/skills-galery/track.jpg"
     ],
+    "likesCount": 148,
     "createdAt": "2026-09-15T07:31:00Z"
   },
   {
@@ -429,6 +472,7 @@
       "/images/skills-galery/hotel-door.jpg",
       "/images/skills-galery/elevator.jpg"
     ],
+    "likesCount": 54,
     "createdAt": "2026-11-17T16:32:00Z"
   },
   {
@@ -443,6 +487,7 @@
       "/images/skills-galery/theatre.jpg",
       "/images/skills-galery/gymnastic.jpg"
     ],
+    "likesCount": 26,
     "createdAt": "2026-11-19T00:33:00Z"
   },
   {
@@ -457,6 +502,7 @@
       "/images/skills-galery/scene.jpg",
       "/images/skills-galery/theatre.jpg"
     ],
+    "likesCount": 121,
     "createdAt": "2026-08-22T08:34:00Z"
   },
   {
@@ -471,6 +517,7 @@
       "/images/skills-galery/fashion.jpg",
       "/images/skills-galery/team-management.jpg"
     ],
+    "likesCount": 92,
     "createdAt": "2026-11-23T22:35:00Z"
   },
   {
@@ -485,6 +532,7 @@
       "/images/skills-galery/cook.jpg",
       "/images/skills-galery/kitchen.jpg"
     ],
+    "likesCount": 78,
     "createdAt": "2026-08-11T07:36:00Z"
   },
   {
@@ -499,6 +547,7 @@
       "/images/skills-galery/robot.jpg",
       "/images/skills-galery/dragon.jpg"
     ],
+    "likesCount": 36,
     "createdAt": "2026-11-06T04:37:00Z"
   },
   {
@@ -513,6 +562,7 @@
       "/images/skills-galery/teem.jpg",
       "/images/skills-galery/plan.jpg"
     ],
+    "likesCount": 61,
     "createdAt": "2026-08-22T20:38:00Z"
   },
   {
@@ -527,6 +577,7 @@
       "/images/skills-galery/runer.jpg",
       "/images/skills-galery/track.jpg"
     ],
+    "likesCount": 9,
     "createdAt": "2026-11-14T15:39:00Z"
   },
   {
@@ -542,6 +593,7 @@
       "/images/skills-galery/donuts-bit.jpg",
       "/images/skills-galery/donut.jpg"
     ],
+    "likesCount": 58,
     "createdAt": "2026-08-16T02:40:00Z"
   },
   {
@@ -556,6 +608,7 @@
       "/images/skills-galery/laptop.jpg",
       "/images/skills-galery/scene.jpg"
     ],
+    "likesCount": 72,
     "createdAt": "2026-10-08T12:41:00Z"
   },
   {
@@ -570,6 +623,7 @@
       "/images/skills-galery/dog.jpg",
       "/images/skills-galery/fly.jpg"
     ],
+    "likesCount": 73,
     "createdAt": "2026-11-06T01:42:00Z"
   },
   {
@@ -584,6 +638,7 @@
       "/images/skills-galery/analysis.jpg",
       "/images/skills-galery/graph.jpg"
     ],
+    "likesCount": 15,
     "createdAt": "2026-10-16T16:43:00Z"
   },
   {
@@ -598,6 +653,7 @@
       "/images/skills-galery/ferrari.jpg",
       "/images/skills-galery/sport-car.jpg"
     ],
+    "likesCount": 63,
     "createdAt": "2026-10-19T20:44:00Z"
   }
 ]
