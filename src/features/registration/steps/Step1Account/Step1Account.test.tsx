@@ -1,0 +1,225 @@
+import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { render, screen, cleanup } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { Step1Account } from './Step1Account'
+
+// --- Моки внешних зависимостей ---
+
+const mockNavigate = vi.fn()
+const mockSetStep1 = vi.fn()
+
+const mockState = {
+  step1: { email: '', password: '' } as { email: string; password: string } | undefined,
+}
+
+vi.mock('react-router-dom', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('react-router-dom')>()
+  return {
+    ...actual,
+    useNavigate: () => mockNavigate,
+  }
+})
+
+vi.mock('../../model/useRegistration', () => ({
+  useRegistration: () => ({
+    data: { step1: mockState.step1 },
+    setStep1: mockSetStep1,
+  }),
+}))
+
+vi.mock('@/api/users', () => ({
+  fetchUsers: vi.fn(() =>
+    Promise.resolve([
+      { email: 'taken@example.com', password: 'irrelevant' },
+      { email: 'prokhorova.viktoriya2014@yandex.ru', password: 'irrelevant' },
+    ]),
+  ),
+}))
+
+// --- Хелперы ---
+
+const renderStep1 = () => render(<Step1Account />)
+
+const getEmail = () => screen.getByLabelText('Email')
+const getPassword = () => screen.getByLabelText('Пароль')
+const getSubmit = () => screen.getByRole('button', { name: /далее/i })
+
+const typeValidData = async () => {
+  await userEvent.type(getEmail(), 'fresh@example.com')
+  await userEvent.type(getPassword(), 'Qwerty12!')
+  await userEvent.tab()
+}
+
+beforeEach(() => {
+  vi.clearAllMocks()
+  mockState.step1 = { email: '', password: '' }
+})
+
+// --- Тесты ---
+
+describe('Step1Account', () => {
+  it('рендерит форму: поля Email и Пароль, соцкнопки, разделитель и ссылку Войти', () => {
+    renderStep1()
+
+    expect(screen.getByLabelText('Email')).toBeInTheDocument()
+    expect(screen.getByLabelText('Пароль')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /продолжить с google/i })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /продолжить с apple/i })).toBeInTheDocument()
+    expect(screen.getByText(/или/i)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /войти/i })).toBeInTheDocument()
+  })
+
+  it('показывает hint про 8 символов на пустом поле пароля', () => {
+    renderStep1()
+
+    expect(screen.getByText('Пароль должен содержать не менее 8 символов')).toBeInTheDocument()
+  })
+
+  it('скрывает hint, как только пользователь начал вводить пароль', async () => {
+    renderStep1()
+
+    await userEvent.type(getPassword(), 'a')
+
+    expect(
+      screen.queryByText('Пароль должен содержать не менее 8 символов'),
+    ).not.toBeInTheDocument()
+  })
+
+  it('показывает ошибку при пароле короче 8 символов', async () => {
+    renderStep1()
+
+    await userEvent.type(getPassword(), 'short')
+    await userEvent.tab() // blur
+
+    expect(await screen.findByText('Пароль должен содержать не менее 8 знаков')).toBeInTheDocument()
+  })
+
+  it('показывает ошибку для популярного пароля', async () => {
+    renderStep1()
+
+    await userEvent.type(getPassword(), 'qwerty123')
+    await userEvent.tab()
+
+    expect(
+      await screen.findByText('Этот пароль слишком популярный, придумайте другой'),
+    ).toBeInTheDocument()
+  })
+
+  it('показывает ошибку для слишком простого пароля (8 строчных без других критериев)', async () => {
+    renderStep1()
+
+    await userEvent.type(getPassword(), 'abcdefgh')
+    await userEvent.tab()
+
+    expect(
+      await screen.findByText(
+        'Пароль слишком простой: добавьте заглавные буквы, цифры или спецсимволы',
+      ),
+    ).toBeInTheDocument()
+  })
+
+  it('показывает зелёную подпись «Надёжный пароль» для сильного пароля', async () => {
+    renderStep1()
+
+    await userEvent.type(getPassword(), 'Qwerty12!')
+
+    expect(await screen.findByText('Надёжный пароль')).toBeInTheDocument()
+    expect(
+      screen.queryByText('Пароль должен содержать не менее 8 символов'),
+    ).not.toBeInTheDocument()
+  })
+
+  it('блокирует кнопку «Далее» на пустой форме', () => {
+    renderStep1()
+
+    expect(getSubmit()).toBeDisabled()
+  })
+
+  it('остаётся заблокированной при слабом пароле и валидном email', async () => {
+    renderStep1()
+
+    await userEvent.type(getEmail(), 'fresh@example.com')
+    await userEvent.type(getPassword(), 'abcdefgh')
+    await userEvent.tab() // blur — запускаем реальную валидацию
+
+    expect(getSubmit()).toBeDisabled()
+  })
+
+  it('активирует кнопку «Далее» при валидных данных', async () => {
+    renderStep1()
+
+    await typeValidData()
+
+    expect(getSubmit()).toBeEnabled()
+  })
+
+  it('вызывает setStep1 и переходит на шаг 2 при сабмите валидной формы', async () => {
+    renderStep1()
+
+    await typeValidData()
+    await userEvent.click(getSubmit())
+
+    expect(mockSetStep1).toHaveBeenCalledWith({
+      email: 'fresh@example.com',
+      password: 'Qwerty12!',
+    })
+    expect(mockNavigate).toHaveBeenCalledWith('/register/step-2')
+  })
+
+  it('не переходит на шаг 2 при невалидной форме', async () => {
+    renderStep1()
+
+    await userEvent.type(getEmail(), 'fresh@example.com')
+    await userEvent.type(getPassword(), 'weak')
+    await userEvent.tab() // blur — реальная валидация вместо клика по заблокированной кнопке
+    await userEvent.click(getSubmit())
+
+    expect(mockNavigate).not.toHaveBeenCalledWith('/register/step-2')
+  })
+
+  it('показывает ошибку, если email уже занят в mock-базе', async () => {
+    renderStep1()
+
+    await userEvent.type(getEmail(), 'taken@example.com')
+    await userEvent.type(getPassword(), 'Qwerty12!')
+    await userEvent.tab() // blur email — запускает async-валидацию
+
+    expect(await screen.findByText('Email уже используется')).toBeInTheDocument()
+  })
+
+  it('переводит на /login по клику «Войти»', async () => {
+    renderStep1()
+
+    await userEvent.click(screen.getByRole('button', { name: /войти/i }))
+
+    expect(mockNavigate).toHaveBeenCalledWith('/login')
+  })
+
+  it('восстанавливает сохранённые значения при возврате на шаг', () => {
+    mockState.step1 = { email: 'fresh@example.com', password: 'Qwerty12!' }
+
+    renderStep1()
+
+    expect(getEmail()).toHaveValue('fresh@example.com')
+    expect(getPassword()).toHaveValue('Qwerty12!')
+  })
+
+  it('сохраняет данные при уходе на шаг 2 и восстанавливает их при возврате', async () => {
+    renderStep1()
+    await typeValidData()
+    await userEvent.click(getSubmit())
+
+    expect(mockSetStep1).toHaveBeenCalledWith({
+      email: 'fresh@example.com',
+      password: 'Qwerty12!',
+    })
+
+    cleanup()
+    mockState.step1 = mockSetStep1.mock.calls[0][0]
+
+    render(<Step1Account />)
+
+    expect(screen.getByLabelText('Email')).toHaveValue('fresh@example.com')
+    expect(screen.getByLabelText('Пароль')).toHaveValue('Qwerty12!')
+  })
+})
