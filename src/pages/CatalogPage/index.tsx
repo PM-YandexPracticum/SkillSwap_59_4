@@ -1,10 +1,211 @@
-// TODO: реализовать страницу CatalogPage
+import { useEffect, useMemo, useState } from 'react'
+import { fetchCategories } from '@/api/categories'
+import { fetchCities } from '@/api/cities'
+import { loadUsers } from '@/entities/user/model/usersSlice'
+import {
+  selectUsers,
+  selectUsersStatus,
+  selectUsersError,
+} from '@/entities/user/model/usersSelectors'
+import { loadSkills } from '@/entities/skill/model/skillsSlice'
+import {
+  selectSkills,
+  selectSkillsStatus,
+  selectSkillsError,
+} from '@/entities/skill/model/skillsSelectors'
+import { useAppDispatch, useAppSelector } from '@/store/hooks'
+import { SkillCard, type SkillTagColor } from '@/widgets/SkillCard'
+import { Loader } from '@/shared/ui/Loader'
+import { EmptyState } from '@/shared/ui/EmptyState'
+import { ErrorState } from '@/shared/ui/ErrorState'
+import type { Category, City } from '@/shared/types'
+import styles from './CatalogPage.module.css'
+
+const SECTION_SIZE = 3
+
+const tagColors: Record<string, SkillTagColor> = {
+  '1': 'pink',
+  '2': 'yellow',
+  '3': 'purple',
+  '4': 'pink',
+  '5': 'purple',
+  '6': 'yellow',
+}
+
+type Dictionaries = { cities: City[]; categories: Category[] }
+
+type DictionariesState =
+  | { status: 'loading' }
+  | { status: 'succeeded'; data: Dictionaries }
+  | { status: 'failed'; error: string }
+
+// Справочники нужны только для отображения названий. Повторно их не загружаем.
+let dictionariesPromise: Promise<Dictionaries> | undefined
+
+function loadDictionaries() {
+  if (!dictionariesPromise) {
+    dictionariesPromise = Promise.all([fetchCities(), fetchCategories()])
+      .then(([cities, categories]) => ({ cities, categories }))
+      .catch((error: unknown) => {
+        dictionariesPromise = undefined
+        throw error
+      })
+  }
+
+  return dictionariesPromise
+}
+
+// Избранное будет реализовано в отдельной задаче.
+const noop = () => {}
 
 export default function CatalogPage() {
+  const dispatch = useAppDispatch()
+
+  const users = useAppSelector(selectUsers)
+  const skills = useAppSelector(selectSkills)
+  const usersStatus = useAppSelector(selectUsersStatus)
+  const skillsStatus = useAppSelector(selectSkillsStatus)
+  const usersError = useAppSelector(selectUsersError)
+  const skillsError = useAppSelector(selectSkillsError)
+
+  const [dictionaries, setDictionaries] = useState<DictionariesState>({ status: 'loading' })
+  const [dictionaryAttempt, setDictionaryAttempt] = useState(0)
+
+  useEffect(() => {
+    if (usersStatus === 'idle') void dispatch(loadUsers())
+    if (skillsStatus === 'idle') void dispatch(loadSkills())
+  }, [dispatch, usersStatus, skillsStatus])
+
+  useEffect(() => {
+    let active = true
+
+    void loadDictionaries().then(
+      (data) => {
+        if (active) setDictionaries({ status: 'succeeded', data })
+      },
+      (error: unknown) => {
+        if (active) {
+          setDictionaries({
+            status: 'failed',
+            error: error instanceof Error ? error.message : 'Не удалось загрузить справочники',
+          })
+        }
+      },
+    )
+
+    return () => {
+      active = false
+    }
+  }, [dictionaryAttempt])
+
+  const sections = useMemo(() => {
+    const usersById = new Map(users.map((user) => [user.id, user]))
+
+    const cards = skills.flatMap((skill) => {
+      const user = usersById.get(skill.authorId)
+      return user ? [{ user, skill }] : []
+    })
+
+    const popular = [...cards]
+      .sort((a, b) => b.skill.likesCount - a.skill.likesCount)
+      .slice(0, SECTION_SIZE)
+
+    const popularIds = new Set(popular.map(({ skill }) => skill.id))
+
+    const newest = cards
+      .filter(({ skill }) => !popularIds.has(skill.id))
+      .sort((a, b) => Date.parse(b.skill.createdAt) - Date.parse(a.skill.createdAt))
+      .slice(0, SECTION_SIZE)
+
+    return [
+      { title: 'Популярное', cards: popular },
+      { title: 'Новое', cards: newest },
+    ].filter(({ cards }) => cards.length > 0)
+  }, [users, skills])
+
+  function retry() {
+    if (usersStatus === 'failed') void dispatch(loadUsers())
+    if (skillsStatus === 'failed') void dispatch(loadSkills())
+
+    if (dictionaries.status === 'failed') {
+      setDictionaries({ status: 'loading' })
+      setDictionaryAttempt((attempt) => attempt + 1)
+    }
+  }
+
+  if (usersStatus === 'failed' || skillsStatus === 'failed' || dictionaries.status === 'failed') {
+    return (
+      <div className={styles.catalog}>
+        <ErrorState
+          title="Не удалось загрузить каталог"
+          description={
+            usersError ??
+            skillsError ??
+            (dictionaries.status === 'failed' ? dictionaries.error : 'Попробуйте ещё раз')
+          }
+          onRetry={retry}
+        />
+      </div>
+    )
+  }
+
+  if (
+    usersStatus !== 'succeeded' ||
+    skillsStatus !== 'succeeded' ||
+    dictionaries.status !== 'succeeded'
+  ) {
+    return (
+      <div className={styles.catalog}>
+        <Loader text="Загрузка каталога" />
+      </div>
+    )
+  }
+
+  if (sections.length === 0) {
+    return (
+      <div className={styles.catalog}>
+        <EmptyState title="Нет предложений" description="Пока нет доступных навыков" />
+      </div>
+    )
+  }
+
+  const { cities, categories } = dictionaries.data
+
+  const cityNames = new Map(cities.map((city) => [city.id, city.name]))
+
+  const interestNames = new Map(
+    categories.flatMap((category) =>
+      category.subcategories.map((sub) => [sub.id, sub.name] as const),
+    ),
+  )
+
   return (
-    <>
-      <h1>CatalogPage</h1>
-      <p>Страница в разработке</p>
-    </>
+    <div className={styles.catalog}>
+      <h1 className={styles.visuallyHidden}>Каталог навыков</h1>
+
+      {sections.map(({ title, cards }) => (
+        <section key={title} className={styles.section} aria-label={title}>
+          <h2 className={styles.heading}>{title}</h2>
+
+          <div className={styles.grid}>
+            {cards.map(({ user, skill }) => (
+              <SkillCard
+                key={skill.id}
+                user={user}
+                skill={skill}
+                cityName={cityNames.get(user.cityId) ?? 'Город не указан'}
+                interests={user.interestIds.flatMap((id) => {
+                  const name = interestNames.get(id)
+                  return name ? [name] : []
+                })}
+                skillTagColor={tagColors[skill.categoryId] ?? 'pink'}
+                isFavorite={false}
+                onFavoriteToggle={noop}
+              />
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
   )
 }
