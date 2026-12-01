@@ -1,0 +1,95 @@
+import { forwardRef, useEffect, useId, useRef, useState } from 'react'
+import type { ButtonHTMLAttributes, MouseEvent as ReactMouseEvent, ReactNode } from 'react'
+import { Button } from '../Button'
+import arrowIcon from '../../assets/icons/arrow.svg'
+import styles from './Dropdown.module.css'
+
+export interface DropdownProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
+  label?: string
+  children?: ReactNode
+}
+
+export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(function Dropdown(
+  {
+    label = 'Все навыки',
+    children,
+    className,
+    type = 'button',
+    disabled = false,
+    onClick,
+    ...rest
+  },
+  ref,
+) {
+  const panelId = useId()
+  const rootRef = useRef<HTMLDivElement>(null)
+  const [isOpen, setIsOpen] = useState(false)
+
+  useEffect(() => {
+    if (!isOpen) return
+
+    const handleOutsideClick = (event: MouseEvent) => {
+      if (
+        rootRef.current &&
+        event.target instanceof Node &&
+        !rootRef.current.contains(event.target)
+      ) {
+        setIsOpen(false)
+      }
+    }
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsOpen(false)
+      }
+    }
+
+    document.addEventListener('mousedown', handleOutsideClick)
+    document.addEventListener('keydown', handleKeyDown)
+
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick)
+      document.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [isOpen])
+
+  useEffect(() => {
+    if (disabled) setIsOpen(false)
+  }, [disabled])
+
+  const handleClick = (event: ReactMouseEvent<HTMLButtonElement>) => {
+    onClick?.(event)
+
+    if (event.defaultPrevented || disabled) return
+
+    setIsOpen((previous) => !previous)
+  }
+
+  const triggerClassName = [styles.trigger, className].filter(Boolean).join(' ')
+
+  return (
+    <div className={styles.root} ref={rootRef}>
+      <Button
+        {...rest}
+        ref={ref}
+        type={type}
+        variant="text"
+        disabled={disabled}
+        className={triggerClassName}
+        aria-expanded={isOpen && !disabled}
+        aria-controls={panelId}
+        onClick={handleClick}
+      >
+        <span>{label}</span>
+
+        <span className={`${styles.arrow} ${isOpen ? styles.arrowOpen : ''}`} aria-hidden="true">
+          <img src={arrowIcon} alt="" />
+        </span>
+      </Button>
+
+      <div id={panelId} className={styles.panel} hidden={!isOpen || disabled}>
+        {children}
+      </div>
+    </div>
+  )
+})
