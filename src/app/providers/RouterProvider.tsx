@@ -30,7 +30,16 @@ export function AppRouter() {
           </Route>
 
           <Route path={ROUTES.LOGIN} element={<LoginPage />} />
-          <Route path={ROUTES.REGISTER} element={<LoginPage />} />
+          {/* Заглушка до реализации шагов регистрации. */}
+          <Route
+            path={ROUTES.REGISTER}
+            element={
+              <main>
+                <h1>Регистрация</h1>
+                <p>Страница в разработке</p>
+              </main>
+            }
+          />
         </Routes>
       </Suspense>
     </BrowserRouter>
