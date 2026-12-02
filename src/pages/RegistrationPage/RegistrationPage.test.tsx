@@ -9,12 +9,12 @@ vi.mock('@/api/users', () => ({
 }))
 
 function StepStub() {
-  return <p>Step 1 stub</p>
+  return <p>Step stub</p>
 }
 
-function renderRegistration() {
+function renderRegistration(initialPath = '/register') {
   render(
-    <MemoryRouter initialEntries={['/register']}>
+    <MemoryRouter initialEntries={[initialPath]}>
       <Routes>
         <Route
           path="/register"
@@ -25,6 +25,8 @@ function renderRegistration() {
           }
         >
           <Route index element={<StepStub />} />
+          <Route path="step-2" element={<StepStub />} />
+          <Route path="step-3" element={<StepStub />} />
         </Route>
       </Routes>
     </MemoryRouter>,
@@ -39,6 +41,29 @@ describe('RegistrationPage', () => {
     expect(screen.getByRole('button', { name: 'Закрыть' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Шаг 1 из 3', level: 1 })).toBeInTheDocument()
     expect(screen.getByLabelText('Пройдено шагов: 0 из 3')).toBeInTheDocument()
-    expect(screen.getByText('Step 1 stub')).toBeInTheDocument()
+    expect(screen.getByText('Step stub')).toBeInTheDocument()
+  })
+
+  it('на шаге 1 показывает приветственную панель с лампочкой и приветствием', () => {
+    renderRegistration()
+
+    expect(screen.getByText('Добро пожаловать в SkillSwap!')).toBeInTheDocument()
+    expect(screen.getByText(/обменивайтесь знаниями и навыками/i)).toBeInTheDocument()
+  })
+
+  it('на шаге 2 меняет панель на «Расскажите немного о себе»', () => {
+    renderRegistration('/register/step-2')
+
+    expect(screen.getByText('Расскажите немного о себе')).toBeInTheDocument()
+    expect(screen.queryByText('Добро пожаловать в SkillSwap!')).not.toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Шаг 2 из 3', level: 1 })).toBeInTheDocument()
+    expect(screen.getByLabelText('Пройдено шагов: 1 из 3')).toBeInTheDocument()
+  })
+
+  it('на шаге 3 показывает «Шаг 3 из 3» и корректный прогресс', () => {
+    renderRegistration('/register/step-3')
+
+    expect(screen.getByRole('heading', { name: 'Шаг 3 из 3', level: 1 })).toBeInTheDocument()
+    expect(screen.getByLabelText('Пройдено шагов: 2 из 3')).toBeInTheDocument()
   })
 })
