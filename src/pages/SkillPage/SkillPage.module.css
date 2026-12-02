@@ -4,7 +4,6 @@
   gap: var(--space-md);
   margin-inline: calc(-1 * var(--space-xl));
   padding: var(--space-lg) var(--space-xl) var(--space-2xl);
-  background: var(--color-bg-secondary);
 }
 
 .author,
