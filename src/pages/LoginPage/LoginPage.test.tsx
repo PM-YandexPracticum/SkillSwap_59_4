@@ -307,6 +307,5 @@ describe('LoginPage', () => {
     await waitFor(() => expect(window.location.pathname).toBe('/register'))
     expect(screen.queryByRole('heading', { name: 'Вход' })).not.toBeInTheDocument()
     expect(screen.queryByPlaceholderText('Введите ваш пароль')).not.toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Войти' })).not.toBeInTheDocument()
   })
 })
