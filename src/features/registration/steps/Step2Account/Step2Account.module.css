@@ -10,6 +10,27 @@
   gap: var(--space-2xs);
 }
 
+.picker {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2xs);
+}
+
+.checklist {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  max-height: 240px;
+  overflow-y: auto;
+  padding: var(--space-2xs);
+}
+
+.error {
+  margin: 0;
+  color: var(--color-text-error, #d64545);
+  font-size: var(--font-size-sm);
+}
+
 .actions {
   display: flex;
   gap: var(--space-2xs);
