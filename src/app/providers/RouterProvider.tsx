@@ -11,6 +11,9 @@ const FavoritesPage = lazy(() => import('@/pages/FavoritesPage'))
 const CreateSkillPage = lazy(() => import('@/pages/CreateSkillPage'))
 const LoginPage = lazy(() => import('@/pages/LoginPage'))
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
+const RegistrationPage = lazy(() => import('@/pages/RegistrationPage'))
+const Step1Account = lazy(() => import('@/features/registration/steps/Step1Account'))
+const Step2Account = lazy(() => import('@/features/registration/steps/Step2Account'))
 
 export function AppRouter() {
   return (
@@ -30,16 +33,10 @@ export function AppRouter() {
           </Route>
 
           <Route path={ROUTES.LOGIN} element={<LoginPage />} />
-          {/* Заглушка до реализации шагов регистрации. */}
-          <Route
-            path={ROUTES.REGISTER}
-            element={
-              <main>
-                <h1>Регистрация</h1>
-                <p>Страница в разработке</p>
-              </main>
-            }
-          />
+          <Route path={ROUTES.REGISTER} element={<RegistrationPage />}>
+            <Route index element={<Step1Account />} />
+            <Route path="step-2" element={<Step2Account />} />
+          </Route>
         </Routes>
       </Suspense>
     </BrowserRouter>
