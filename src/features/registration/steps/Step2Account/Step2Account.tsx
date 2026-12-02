@@ -166,7 +166,7 @@ export function Step2Account() {
             subcategoryOptions
               .filter(({ sub }) => pickerSubcategoryIds.includes(sub.id))
               .map(({ sub }) => sub.name),
-            'Податегория навыков, которому хотите научиться',
+            'Подкатегория навыков, которому хотите научиться',
           )}
         >
           <div className={styles.checklist} role="group" aria-label="Подкатегории">
