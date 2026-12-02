@@ -9,11 +9,11 @@ import { Input } from '@/shared/ui/Input'
 import { PasswordInput } from '@/shared/ui/PasswordInput'
 import { Button } from '@/shared/ui/Button'
 import { useToast } from '@/shared/ui/Toast'
-import logo from '@/shared/assets/logo/logo.svg'
 import bulb from '@/shared/assets/icons/light-bulb.svg'
 import google from '@/shared/assets/icons/google.svg'
 import apple from '@/shared/assets/icons/apple.svg'
 import styles from './LoginPage.module.css'
+import AuthHeader from '@/widgets/AuthHeader/AuthHeader'
 
 interface LoginValues {
   email: string
@@ -82,15 +82,7 @@ export default function LoginPage() {
 
   return (
     <main className={styles.page}>
-      <header className={styles.header}>
-        <Link to={ROUTES.HOME} className={styles.logo} aria-label="SkillSwap — главная">
-          <img src={logo} alt="SkillSwap" />
-          <span>SkillSwap</span>
-        </Link>
-        <button type="button" className={styles.close} onClick={() => navigate('/')}>
-          Закрыть <span aria-hidden="true">×</span>
-        </button>
-      </header>
+      <AuthHeader />
 
       <h1 className={styles.title}>Вход</h1>
 
