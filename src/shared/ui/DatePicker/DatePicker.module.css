@@ -4,6 +4,7 @@
   flex-direction: column;
   gap: 8px;
   width: 100%;
+  font-family: var(--font-family-base, 'Roboto', 'Open Sans', system-ui, -apple-system, sans-serif);
 }
 
 .label {
@@ -115,7 +116,6 @@
   margin-top: 24px;
 }
 
-/* Общие стили для кнопок внутри DatePicker */
 .actions button {
   display: inline-flex;
   align-items: center;
@@ -129,7 +129,6 @@
   transition: all 0.2s ease;
 }
 
-/* Стиль для кнопки "Отменить" (outline) */
 .actions button[variant='outline'],
 .actions button:first-child {
   background-color: transparent;
@@ -141,7 +140,6 @@
   border-color: var(--color-primary-hover, #deebc5);
 }
 
-/* Стиль для кнопки "Выбрать" (primary) */
 .actions button[variant='primary'],
 .actions button:last-child {
   background-color: var(--color-primary, #abd27a);
@@ -153,7 +151,6 @@
   background-color: var(--color-primary-hover, #deebc5);
 }
 
-/* Состояние disabled для кнопки "Выбрать" */
 .actions button:last-child:disabled {
   background-color: var(--color-bg-secondary, #f9fafb);
   color: var(--color-text-secondary, #69735d);
