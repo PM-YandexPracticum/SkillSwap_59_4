@@ -1,25 +1,54 @@
 import { createContext, useMemo, useState, type ReactNode } from 'react'
+import type { Gender } from '@/shared/types'
 
 type Step1Data = { email: string; password: string }
 
+export type WantedSkill = {
+  categoryId: string
+  subcategoryId: string
+}
+
+export type Step2Data = {
+  name: string
+  birthDate: string // YYYY-MM-DD;
+  gender: Gender | ''
+  cityId: string
+  wantedSkills: WantedSkill[]
+}
+
+const INITIAL_STEP2: Step2Data = {
+  name: '',
+  birthDate: '',
+  gender: '',
+  cityId: '',
+  wantedSkills: [],
+}
+
+const INITIAL_DATA: RegistrationData = {
+  step2: INITIAL_STEP2,
+}
+
 type RegistrationData = {
   step1?: Step1Data
+  step2: Step2Data
 }
 
 type RegistrationContextValue = {
   data: RegistrationData
   setStep1: (data: Step1Data) => void
+  setStep2: (data: Partial<Step2Data>) => void
 }
 
 export const RegistrationContext = createContext<RegistrationContextValue | null>(null)
 
 export function RegistrationProvider({ children }: { children: ReactNode }) {
-  const [data, setData] = useState<RegistrationData>({})
+  const [data, setData] = useState<RegistrationData>(INITIAL_DATA)
 
   const value = useMemo<RegistrationContextValue>(
     () => ({
       data,
       setStep1: (step1) => setData((prev) => ({ ...prev, step1 })),
+      setStep2: (step2) => setData((prev) => ({ ...prev, step2: { ...prev.step2, ...step2 } })),
     }),
     [data],
   )
