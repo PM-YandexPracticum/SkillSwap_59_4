@@ -303,7 +303,7 @@ describe('LoginPage', () => {
 
     await user.click(screen.getByRole('link', { name: 'Зарегистрироваться' }))
 
-    expect(await screen.findByRole('heading', { name: 'Регистрация' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Шаг 1 из 3' })).toBeInTheDocument()
     await waitFor(() => expect(window.location.pathname).toBe('/register'))
     expect(screen.queryByLabelText('Пароль')).not.toBeInTheDocument()
   })
