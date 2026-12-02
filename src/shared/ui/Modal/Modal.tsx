@@ -6,9 +6,11 @@ import { createPortal } from 'react-dom'
 import { useEffect, useRef, useId } from 'react'
 
 export interface ModalProps {
+  variant?: 'compact' | 'wide'
   icon?: ReactNode
   isOpen: boolean
   title: string
+  subtitle?: string
   children: ReactNode
   footer?: ReactNode
   onClose: () => void
@@ -17,9 +19,11 @@ export interface ModalProps {
 }
 
 export function Modal({
+  variant = 'compact',
   icon,
   isOpen,
   title,
+  subtitle,
   children,
   footer,
   onClose,
@@ -111,7 +115,13 @@ export function Modal({
     return null
   }
 
-  const modalClassName = [styles.modal, className].filter(Boolean).join(' ')
+  const modalClassName = [
+    styles.modal,
+    variant === 'wide' ? styles.wide : styles.compact,
+    className,
+  ]
+    .filter(Boolean)
+    .join(' ')
 
   function handleOverlayClick(event: MouseEvent<HTMLDivElement>) {
     if (closeOnOverlayClick && event.target === event.currentTarget) {
@@ -132,6 +142,7 @@ export function Modal({
         {icon && <div className={styles.icon}>{icon}</div>}
         <header className={styles.header}>
           <h2 id={titleId}>{title}</h2>
+          {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
 
           <IconButton aria-label="Закрыть" onClick={onClose} className={styles.closeButton}>
             <img src={crossIcon} alt="" />

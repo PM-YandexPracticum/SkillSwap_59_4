@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { Modal } from './Modal'
+import styles from './Modal.module.css'
 
 describe('Modal', () => {
   it('отображает открытое модальное окно', () => {
@@ -86,5 +87,30 @@ describe('Modal', () => {
     await user.click(screen.getByText('Содержимое окна'))
 
     expect(onClose).not.toHaveBeenCalled()
+  })
+
+  it('отображает подзаголовок, если передан subtitle', () => {
+    render(
+      <Modal
+        isOpen={true}
+        title="Ваше предложение"
+        subtitle="Проверьте правильность данных"
+        onClose={vi.fn()}
+      >
+        <p>Содержимое окна</p>
+      </Modal>,
+    )
+
+    expect(screen.getByText('Проверьте правильность данных')).toBeInTheDocument()
+  })
+
+  it('применяет широкий вариант оформления', () => {
+    render(
+      <Modal isOpen={true} variant="wide" title="Ваше предложение" onClose={vi.fn()}>
+        <p>Содержимое окна</p>
+      </Modal>,
+    )
+
+    expect(screen.getByRole('dialog')).toHaveClass(styles.wide)
   })
 })
