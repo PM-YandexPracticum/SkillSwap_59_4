@@ -1,0 +1,37 @@
+.catalog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xl);
+  width: 1020px;
+  min-height: 368px;
+  margin-left: auto;
+  padding-block: var(--space-lg) var(--space-2xl);
+  background: var(--color-bg-secondary);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.heading {
+  font-size: 32px;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 324px);
+  gap: var(--space-md);
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
