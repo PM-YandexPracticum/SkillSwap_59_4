@@ -6,7 +6,6 @@
   min-height: 368px;
   margin-left: auto;
   padding-block: var(--space-lg) var(--space-2xl);
-  background: var(--color-bg-secondary);
 }
 
 .section {
