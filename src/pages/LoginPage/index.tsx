@@ -85,13 +85,12 @@ export default function LoginPage() {
     <main className={styles.page}>
       <header className={styles.header}>
         <Link to={ROUTES.HOME} className={styles.logo} aria-label="SkillSwap — главная">
-          <img src={logo} alt="" width={40} height={40} />
+          <img src={logo} alt="SkillSwap" />
           <span>SkillSwap</span>
         </Link>
-        <Button className={styles.closeButton} onClick={() => navigate(ROUTES.HOME)}>
-          Закрыть
-          <img src={cross} alt="" width={12} height={12} />
-        </Button>
+        <button type="button" className={styles.close} onClick={() => navigate('/')}>
+          Закрыть <span aria-hidden="true">×</span>
+        </button>
       </header>
 
       <h1 className={styles.title}>Вход</h1>
