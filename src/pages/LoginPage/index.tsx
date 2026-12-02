@@ -13,7 +13,6 @@ import logo from '@/shared/assets/logo/logo.svg'
 import bulb from '@/shared/assets/icons/light-bulb.svg'
 import google from '@/shared/assets/icons/google.svg'
 import apple from '@/shared/assets/icons/apple.svg'
-import cross from '@/shared/assets/icons/cross.svg'
 import styles from './LoginPage.module.css'
 
 interface LoginValues {
