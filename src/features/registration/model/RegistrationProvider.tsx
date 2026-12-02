@@ -9,14 +9,16 @@ export type WantedSkill = {
 }
 
 export type Step2Data = {
+  photo: string[]
   name: string
-  birthDate: string // YYYY-MM-DD;
+  birthDate: string // YYYY-MM-DD
   gender: Gender | ''
   cityId: string
   wantedSkills: WantedSkill[]
 }
 
 const INITIAL_STEP2: Step2Data = {
+  photo: [],
   name: '',
   birthDate: '',
   gender: '',

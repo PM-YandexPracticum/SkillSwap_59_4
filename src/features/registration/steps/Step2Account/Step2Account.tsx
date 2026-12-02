@@ -5,6 +5,7 @@ import { fetchCities } from '@/api/cities'
 import { fetchCategories } from '@/api/categories'
 import type { Category, City } from '@/shared/types'
 import { Input } from '@/shared/ui/Input'
+import { ImageInput } from '@/shared/ui/ImageInput'
 import { DatePicker } from '@/shared/ui/DatePicker'
 import { Dropdown } from '@/shared/ui/Dropdown'
 import { Select } from '@/shared/ui/Select'
@@ -113,6 +114,8 @@ export function Step2Account() {
 
   return (
     <div className={styles.card}>
+      <ImageInput value={step2.photo} onChange={(images) => update({ photo: images })} size={96} />
+
       <Input
         label="Имя"
         placeholder="Введите ваше имя"
