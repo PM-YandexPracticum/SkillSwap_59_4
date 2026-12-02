@@ -1,0 +1,137 @@
+.page {
+  min-width: var(--width-desktop);
+  min-height: 100vh;
+  padding: var(--space-2xl);
+  background-color: var(--color-bg-secondary);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: inline-flex;
+  gap: var(--space-2xs);
+  align-items: center;
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+}
+
+.page .closeButton {
+  gap: var(--space-2xs);
+  background: var(--color-bg);
+  border-color: transparent;
+}
+
+.title {
+  font-size: var(--font-size-2xl);
+  line-height: 28px;
+  text-align: center;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: repeat(2, 556px);
+  gap: var(--space-md);
+  justify-content: center;
+  margin-top: var(--space-lg);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 692px;
+  padding: 60px;
+  background-color: var(--color-bg);
+  border-radius: var(--radius-sm);
+}
+
+.socialButtons {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.page .socialButton {
+  width: 100%;
+  border-color: var(--color-border-input);
+}
+
+.divider {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: var(--space-md) 0;
+}
+
+.divider::before,
+.divider::after {
+  flex: 1;
+  height: 1px;
+  content: '';
+  background-color: var(--colar-bg-button-swype);
+}
+
+.fields {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+/* Общая ошибка видна один раз; сообщения полей остаются связаны через aria-describedby. */
+.credentialsError > p {
+  display: none;
+}
+
+.serverError {
+  margin-top: var(--space-xs);
+  color: var(--color-error);
+  font-size: var(--font-size-sm);
+  line-height: 20px;
+}
+
+.submitButton {
+  width: 100%;
+  margin-top: var(--space-lg);
+}
+
+.registerLink {
+  align-self: center;
+  margin-top: var(--space-xs);
+  color: var(--color-link);
+}
+
+.registerLink:hover {
+  text-decoration: underline;
+}
+
+.logo:focus-visible,
+.registerLink:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+.welcome {
+  align-items: center;
+  text-align: center;
+}
+
+.illustration {
+  flex-shrink: 0;
+  width: 300px;
+  height: 300px;
+  margin-bottom: var(--space-2xl);
+}
+
+.welcomeTitle {
+  font-size: var(--font-size-2xl);
+  line-height: 28px;
+}
+
+.welcomeText {
+  max-width: 400px;
+  margin-top: var(--space-xs);
+  line-height: 24px;
+}

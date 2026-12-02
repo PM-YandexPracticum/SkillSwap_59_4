@@ -1,0 +1,105 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  padding: 36px 36px 20px;
+  width: 100%;
+  height: 104px;
+  color: var(--color-text);
+  background-color: var(--color-bg-secondary);
+  font-family: var(--font-sans);
+}
+
+.left {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+}
+
+.logodiv {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+.textlogo {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.333;
+}
+
+.buttonblock {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  font-size: var(--font-size-base);
+}
+
+.textlink:hover {
+  color: var(--color-text-secondary);
+}
+
+.center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding-left: 32px;
+}
+
+.search {
+  position: relative;
+  width: 100%;
+}
+
+.searchicon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 20px;
+  height: 20px;
+  color: var(--color-text-secondary);
+}
+
+.searchinput {
+  width: 537px;
+  height: 48px;
+  padding: 10px 16px 10px 44px; /* 44px — отступ под иконку */
+  border: none;
+  border-radius: 12px;
+  background-color: #fff;
+  font: inherit;
+  color: var(--color-text-secondary);
+  outline: none;
+}
+
+.searchinput:hover {
+  background-color: #fff;
+  border: none;
+}
+
+.searchinput::placeholder {
+  color: var(--color-text-secondary);
+}
+
+.themeicon {
+  display: flex;
+  padding: 0 20px;
+}
+
+.right {
+  display: flex;
+  gap: 8px;
+}
+
+.login {
+  background-color: #fff !important;
+  border: 1px solid var(--color-border) !important;
+}
+
+.login:hover {
+  background: var(--color-primary-hover) !important;
+}
