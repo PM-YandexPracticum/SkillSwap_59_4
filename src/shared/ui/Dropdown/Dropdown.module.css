@@ -4,15 +4,14 @@
 }
 
 .trigger {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 4px;
   min-height: 66px;
-  padding: 0 12px;
   color: var(--color-text);
   font-family: var(--font-family-heading);
-  font-size: 30px;
+  font-size: var(--font-size-base);
   font-weight: var(--font-weight-regular);
   line-height: 1.2;
   letter-spacing: 0.02em;
@@ -43,18 +42,14 @@
 }
 
 .arrow {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 32px;
+  width: 16px;
   height: 16px;
+  margin-top: 3px;
   transition: transform 0.2s ease;
-}
-
-.arrow img {
-  width: 32px;
-  height: 16px;
 }
 
 .arrowOpen {
