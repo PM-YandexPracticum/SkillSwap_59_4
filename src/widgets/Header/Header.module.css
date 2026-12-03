@@ -15,6 +15,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 32px;
+  flex-shrink: 0;
 }
 
 .logodiv {
@@ -38,6 +39,10 @@
   font-size: var(--font-size-base);
 }
 
+.textlink {
+  white-space: nowrap;
+}
+
 .textlink:hover {
   color: var(--color-text-secondary);
 }
@@ -47,6 +52,7 @@
   display: flex;
   justify-content: center;
   padding-left: 32px;
+  min-width: 0;
 }
 
 .search {
@@ -66,7 +72,8 @@
 }
 
 .searchinput {
-  width: 537px;
+  width: 100%;
+  max-width: 537px;
   height: 48px;
   padding: 10px 16px 10px 44px; /* 44px — отступ под иконку */
   border: none;
@@ -88,19 +95,27 @@
 
 .themeicon {
   display: flex;
-  padding: 0 20px;
 }
 
 .right {
   display: flex;
   align-items: center;
-  gap: 20px;
+}
+
+.guestActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 32px;
+}
+
+.headerIcon {
+  margin-left: 20px;
 }
 
 .login {
   background-color: #fff !important;
   border: 1px solid var(--color-border) !important;
-  margin-left: 12px;
 }
 
 .login:hover {
@@ -109,7 +124,7 @@
 
 .userMenu {
   position: relative;
-  margin-left: 4px;
+  margin-left: 24px;
 }
 
 .userMenu [class*='panel'] {
@@ -118,7 +133,6 @@
   top: calc(100% + 8px);
   z-index: 10;
 }
-
 
 .userMenuList {
   display: flex;
@@ -136,6 +150,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  white-space: nowrap;
 }
 
 .userName {
@@ -145,13 +160,14 @@
   white-space: nowrap;
 }
 
-.avatar, .defaultAvatar{
+.avatar,
+.defaultAvatar {
   width: 48px;
   height: 48px;
   border-radius: 50%;
 }
 
-.userMenuItem{
+.userMenuItem {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -180,21 +196,20 @@
   outline-offset: 2px;
 }
 
-
 .logoutButton {
   display: flex;
   justify-content: flex-start;
   gap: 8px;
 }
 
-.logoutIcon{
+.logoutIcon {
   width: 20px;
   height: 20px;
   flex-shrink: 0;
 }
 
-.notificationIcon, .likeIcon{
+.notificationIcon,
+.likeIcon {
   transform: scale(1.15);
   transform-origin: center;
 }
-

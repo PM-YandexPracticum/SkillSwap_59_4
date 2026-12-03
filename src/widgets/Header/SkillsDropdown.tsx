@@ -105,6 +105,7 @@ export function SkillsDropdown() {
 
   return (
     <Dropdown
+      panelLabel="Все навыки"
       rootClassName={styles.root}
       panelClassName={styles.panel}
       onClick={() => setRequested(true)}
