@@ -1,7 +1,7 @@
 .footer {
   width: 100%;
   color: var(--color-text);
-  background-color: var(--color-bg-secondary);
+  background-color: var(--color-bg);
   font-family: var(--font-sans);
 }
 
