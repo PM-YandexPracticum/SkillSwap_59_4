@@ -1,9 +1,9 @@
 import { configureStore } from '@reduxjs/toolkit'
-import { fireEvent, render, screen, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { Provider } from 'react-redux'
 import { MemoryRouter } from 'react-router-dom'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { fetchUsers } from '@/api/users'
 import { fetchSkills } from '@/api/skills'
 import { fetchCities } from '@/api/cities'
@@ -82,6 +82,33 @@ beforeEach(() => {
       subcategories: [{ id: 'sub-1', categoryId: '1', name: 'Тайм-менеджмент' }],
     },
   ])
+})
+
+type ReportVisibility = (entries: { isIntersecting: boolean }[]) => void
+let setMarkerVisible: ((visible: boolean) => void) | undefined
+
+beforeEach(() => {
+  setMarkerVisible = undefined
+  vi.stubGlobal(
+    'IntersectionObserver',
+    class {
+      constructor(private readonly report: ReportVisibility) {}
+
+      observe() {
+        setMarkerVisible = (visible) => this.report([{ isIntersecting: visible }])
+      }
+
+      disconnect() {
+        setMarkerVisible = undefined
+      }
+    },
+  )
+})
+
+afterEach(() => {
+  cleanup()
+  vi.useRealTimers()
+  vi.unstubAllGlobals()
 })
 
 describe('CatalogPage', () => {
@@ -257,5 +284,85 @@ describe('CatalogPage', () => {
     expect(screen.getByRole('complementary', { name: 'Фильтры' })).toBeInTheDocument()
 
     expect(screen.queryAllByRole('article')).toHaveLength(0)
+  })
+})
+
+describe('Подгрузка карточек каталога', () => {
+  beforeEach(async () => {
+    const manySkills: Skill[] = Array.from({ length: 14 }, (_, index) => ({
+      ...skills[index % skills.length],
+      id: `page-skill-${index}`,
+      title: `Навык каталога ${index}`,
+      likesCount: index,
+      createdAt: `2025-02-${String(index + 1).padStart(2, '0')}`,
+    }))
+    vi.mocked(fetchSkills).mockResolvedValue(manySkills)
+    vi.useFakeTimers()
+    await act(async () => {
+      renderCatalog()
+    })
+  })
+
+  function signal(visible: boolean) {
+    act(() => setMarkerVisible?.(visible))
+  }
+
+  function advance(ms: number) {
+    act(() => {
+      vi.advanceTimersByTime(ms)
+    })
+  }
+
+  const cards = () => screen.getAllByRole('article')
+  const loader = () => screen.queryByRole('status', { name: 'Загрузка карточек' })
+
+  it('добавляет карточки порциями 6 → 12 → 14 и останавливается', () => {
+    expect(cards()).toHaveLength(6)
+    signal(true)
+    advance(999)
+    expect(cards()).toHaveLength(6)
+    expect(loader()).toBeInTheDocument()
+    advance(1)
+    expect(cards()).toHaveLength(12)
+    expect(loader()).not.toBeInTheDocument()
+
+    signal(true)
+    advance(1000)
+    expect(cards()).toHaveLength(14)
+    const urls = screen
+      .getAllByRole('link', { name: 'Подробнее' })
+      .map((link) => link.getAttribute('href'))
+    expect(new Set(urls).size).toBe(14)
+    expect(setMarkerVisible).toBeUndefined()
+    expect(vi.getTimerCount()).toBe(0)
+  })
+
+  it('отсчитывает секунду от последнего сигнала и добавляет одну порцию', () => {
+    signal(true)
+    advance(600)
+    signal(true)
+    advance(999)
+    expect(cards()).toHaveLength(6)
+    advance(1)
+    expect(cards()).toHaveLength(12)
+    advance(1000)
+    expect(cards()).toHaveLength(12)
+  })
+
+  it('отменяет подгрузку, когда пользователь ушёл от конца списка', () => {
+    signal(true)
+    advance(600)
+    signal(false)
+    expect(loader()).not.toBeInTheDocument()
+    advance(1000)
+    expect(cards()).toHaveLength(6)
+  })
+
+  it('при уходе со страницы отключает наблюдатель и очищает таймер', () => {
+    signal(true)
+    expect(loader()).toBeInTheDocument()
+    cleanup()
+    expect(setMarkerVisible).toBeUndefined()
+    expect(vi.getTimerCount()).toBe(0)
   })
 })

@@ -43,3 +43,7 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+.loadMore {
+  min-height: 1px;
+}

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { fetchCategories } from '@/api/categories'
 import { fetchCities } from '@/api/cities'
 import { loadUsers } from '@/entities/user/model/usersSlice'
@@ -20,9 +20,11 @@ import { Loader } from '@/shared/ui/Loader'
 import { EmptyState } from '@/shared/ui/EmptyState'
 import { ErrorState } from '@/shared/ui/ErrorState'
 import type { Category, City } from '@/shared/types'
+import { CatalogLoadMore } from './CatalogLoadMore'
 import styles from './CatalogPage.module.css'
 
 const SECTION_SIZE = 3
+const BATCH_SIZE = 6
 
 const initialFilters: FiltersValue = {
   mode: 'all',
@@ -79,6 +81,10 @@ export default function CatalogPage() {
   const [filters, setFilters] = useState<FiltersValue>(initialFilters)
   const [dictionaries, setDictionaries] = useState<DictionariesState>({ status: 'loading' })
   const [dictionaryAttempt, setDictionaryAttempt] = useState(0)
+  const [extraCount, setExtraCount] = useState(0)
+  const loadMore = useCallback(() => {
+    setExtraCount((count) => count + BATCH_SIZE)
+  }, [])
 
   useEffect(() => {
     if (usersStatus === 'idle') void dispatch(loadUsers())
@@ -107,7 +113,7 @@ export default function CatalogPage() {
     }
   }, [dictionaryAttempt])
 
-  const sections = useMemo(() => {
+  const { popular, newest } = useMemo(() => {
     const usersById = new Map(users.map((user) => [user.id, user]))
 
     const cards = skills.flatMap((skill) => {
@@ -120,17 +126,18 @@ export default function CatalogPage() {
       .slice(0, SECTION_SIZE)
 
     const popularIds = new Set(popular.map(({ skill }) => skill.id))
-
     const newest = cards
       .filter(({ skill }) => !popularIds.has(skill.id))
       .sort((a, b) => Date.parse(b.skill.createdAt) - Date.parse(a.skill.createdAt))
-      .slice(0, SECTION_SIZE)
 
-    return [
-      { title: 'Популярное', cards: popular },
-      { title: 'Новое', cards: newest },
-    ].filter(({ cards }) => cards.length > 0)
+    return { popular, newest }
   }, [users, skills])
+
+  const newestLimit = SECTION_SIZE + extraCount
+  const sections = [
+    { title: 'Популярное', cards: popular },
+    { title: 'Новое', cards: newest.slice(0, newestLimit) },
+  ].filter(({ cards }) => cards.length > 0)
 
   function retry() {
     if (usersStatus === 'failed') void dispatch(loadUsers())
@@ -221,8 +228,12 @@ export default function CatalogPage() {
                   />
                 ))}
               </div>
-            </section>
+                        </section>
           ))
+        )}
+
+        {newest.length > newestLimit && (
+          <CatalogLoadMore key={extraCount} onLoadMore={loadMore} />
         )}
       </div>
     </div>
