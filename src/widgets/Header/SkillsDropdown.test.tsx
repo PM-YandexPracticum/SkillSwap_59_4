@@ -1,3 +1,6 @@
+import { Provider } from 'react-redux'
+import { configureStore } from '@reduxjs/toolkit'
+import authReducer from '@/features/auth/model/authSlice'
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
@@ -9,6 +12,17 @@ import { SkillsDropdown } from './SkillsDropdown'
 import { Header } from './Header'
 
 vi.mock('@/api/categories', () => ({ fetchCategories: vi.fn() }))
+
+const makeStore = () => configureStore({ reducer: { auth: authReducer } })
+
+const renderHeader = () =>
+  render(
+    <Provider store={makeStore()}>
+      <MemoryRouter>
+        <Header />
+      </MemoryRouter>
+    </Provider>,
+  )
 
 async function openDropdown() {
   const user = userEvent.setup()
@@ -120,11 +134,8 @@ describe('SkillsDropdown', () => {
 
   it('работает в Header с клавиатуры и возвращает фокус после Escape', async () => {
     const user = userEvent.setup()
-    render(
-      <MemoryRouter>
-        <Header />
-      </MemoryRouter>,
-    )
+    renderHeader()
+
     await user.tab()
     await user.tab()
     await user.tab()
@@ -143,11 +154,8 @@ describe('SkillsDropdown', () => {
 
   it('закрывается при переходе Tab к следующему элементу Header', async () => {
     const user = userEvent.setup()
-    render(
-      <MemoryRouter>
-        <Header />
-      </MemoryRouter>,
-    )
+    renderHeader()
+
     await user.click(screen.getByRole('button', { name: 'Все навыки' }))
     await screen.findByRole('heading', { name: categories[0].name })
     await user.tab()

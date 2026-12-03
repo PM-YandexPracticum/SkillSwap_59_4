@@ -5,7 +5,7 @@ import arrowIcon from '../../assets/icons/arrow.svg'
 import styles from './Dropdown.module.css'
 
 export interface DropdownProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
-  label?: string
+  label?: ReactNode
   children?: ReactNode
   rootClassName?: string
   panelClassName?: string
