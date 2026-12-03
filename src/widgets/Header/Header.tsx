@@ -15,9 +15,10 @@ import { HeaderGuestActions } from './HeaderGuestActions'
 interface HeaderProps {
   variant?: 'full' | 'auth'
   onClose?: () => void
+  className?: string
 }
 
-export function Header({ variant = 'full', onClose }: HeaderProps) {
+export function Header({ variant = 'full', onClose, className }: HeaderProps) {
   const isAuthMode = variant === 'auth'
   const sessionStatus = useAppSelector(selectSessionStatus)
   const navigate = useNavigate()
@@ -41,7 +42,11 @@ export function Header({ variant = 'full', onClose }: HeaderProps) {
   }
 
   return (
-    <header className={styles.header}>
+    <header
+      className={[styles.header, isAuthMode && styles.headerAuth, className]
+        .filter(Boolean)
+        .join(' ')}
+    >
       <div className={styles.left}>
         <Link onClick={() => navigate(ROUTES.HOME)} to="" className={styles.logolink}>
           <div className={styles.logodiv}>

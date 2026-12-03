@@ -82,7 +82,11 @@ export default function LoginPage() {
 
   return (
     <main className={styles.page}>
-      <Header variant="auth" onClose={() => navigate(ROUTES.HOME)} />
+      <Header
+        variant="auth"
+        onClose={() => navigate(ROUTES.HOME)}
+        className={styles.headerCompact}
+      />
 
       <h1 className={styles.title}>Вход</h1>
 

@@ -39,7 +39,11 @@ export function RegistrationPage() {
   return (
     <RegistrationProvider>
       <div className={styles.page}>
-        <Header variant="auth" onClose={() => navigate(ROUTES.HOME)} />
+        <Header
+          variant="auth"
+          onClose={() => navigate(ROUTES.HOME)}
+          className={styles.headerCompact}
+        />
 
         <main className={styles.content}>
           <h1 className={styles.stepTitle}>Шаг {step} из 3</h1>
