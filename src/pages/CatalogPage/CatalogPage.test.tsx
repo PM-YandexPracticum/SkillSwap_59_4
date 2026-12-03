@@ -12,6 +12,7 @@ import usersReducer from '@/entities/user/model/usersSlice'
 import skillsReducer from '@/entities/skill/model/skillsSlice'
 import authReducer from '@/features/auth/model/authSlice'
 import type { Skill, User } from '@/shared/types'
+import { Header } from '@/widgets/Header'
 import CatalogPage from './index'
 
 vi.mock('@/api/users', () => ({ fetchUsers: vi.fn() }))
@@ -364,5 +365,75 @@ describe('Подгрузка карточек каталога', () => {
     cleanup()
     expect(setMarkerVisible).toBeUndefined()
     expect(vi.getTimerCount()).toBe(0)
+  })
+})
+
+describe('Поиск навыков в каталоге', () => {
+  function renderSearchCatalog(initialEntry = '/') {
+    return render(
+      <Provider store={createTestStore()}>
+        <MemoryRouter initialEntries={[initialEntry]}>
+          <Header />
+          <CatalogPage />
+        </MemoryRouter>
+      </Provider>,
+    )
+  }
+
+  it('восстанавливает поиск из URL и игнорирует регистр и внешние пробелы', async () => {
+    renderSearchCatalog(`/?search=${encodeURIComponent('  нАвЫк 0  ')}`)
+
+    expect(await screen.findAllByRole('article')).toHaveLength(1)
+    expect(screen.getByText('Навык 0')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Подходящие предложения: 1' })).toBeInTheDocument()
+    expect(screen.queryByRole('region', { name: 'Популярное' })).not.toBeInTheDocument()
+  })
+
+  it('изменяет результаты при вводе в Header и восстанавливает каталог при очистке', async () => {
+    renderSearchCatalog()
+
+    expect(await screen.findAllByRole('article')).toHaveLength(6)
+    const input = screen.getByRole('searchbox', { name: 'Поиск навыка' })
+
+    fireEvent.change(input, { target: { value: 'Навык 2' } })
+    expect(screen.getAllByRole('article')).toHaveLength(1)
+    expect(screen.getByText('Навык 2')).toBeInTheDocument()
+
+    fireEvent.change(input, { target: { value: 'Пользователь 2' } })
+    expect(screen.getByText('Ничего не найдено')).toBeInTheDocument()
+    expect(screen.queryAllByRole('article')).toHaveLength(0)
+
+    fireEvent.change(input, { target: { value: '' } })
+    expect(screen.getAllByRole('article')).toHaveLength(6)
+    expect(screen.getByRole('region', { name: 'Популярное' })).toBeInTheDocument()
+    expect(screen.getByRole('region', { name: 'Новое' })).toBeInTheDocument()
+  })
+
+  it('сбрасывает подгрузку при изменении поискового запроса', async () => {
+    vi.useFakeTimers()
+    await act(async () => {
+      renderSearchCatalog()
+    })
+
+    expect(screen.getAllByRole('article')).toHaveLength(6)
+    act(() => setMarkerVisible?.(true))
+    act(() => vi.advanceTimersByTime(1000))
+    expect(screen.getAllByRole('article')).toHaveLength(8)
+
+    const input = screen.getByRole('searchbox', { name: 'Поиск навыка' })
+    fireEvent.change(input, { target: { value: 'Навык' } })
+    expect(screen.getAllByRole('article')).toHaveLength(6)
+
+    act(() => setMarkerVisible?.(true))
+    fireEvent.change(input, { target: { value: 'Нав' } })
+    act(() => vi.advanceTimersByTime(1000))
+    expect(screen.getAllByRole('article')).toHaveLength(6)
+
+    act(() => setMarkerVisible?.(true))
+    act(() => vi.advanceTimersByTime(1000))
+    expect(screen.getAllByRole('article')).toHaveLength(8)
+
+    fireEvent.change(input, { target: { value: '' } })
+    expect(screen.getAllByRole('article')).toHaveLength(6)
   })
 })

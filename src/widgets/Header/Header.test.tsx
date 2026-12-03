@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import '@testing-library/jest-dom'
-import { MemoryRouter, Routes, Route } from 'react-router-dom'
+import { MemoryRouter, Routes, Route, useLocation } from 'react-router-dom'
 import { Provider } from 'react-redux'
 import { configureStore } from '@reduxjs/toolkit'
 import { Header } from './Header'
@@ -11,12 +11,18 @@ import { ROUTES } from '@/shared/lib/constants'
 
 const makeStore = () => configureStore({ reducer: { auth: authReducer } })
 
-const renderWithRoutes = () => {
+function LocationSearch() {
+  const { search } = useLocation()
+  return <div data-testid="location-search">{search}</div>
+}
+
+const renderWithRoutes = (initialEntry = '/') => {
   const store = makeStore()
 
   render(
     <Provider store={store}>
-      <MemoryRouter>
+      <MemoryRouter initialEntries={[initialEntry]}>
+        <LocationSearch />
         <Routes>
           <Route path="/" element={<Header />} />
           <Route path={ROUTES.LOGIN} element={<div>Login page stub</div>} />
@@ -100,6 +106,39 @@ describe('Header', () => {
 
     expect(screen.getByRole('button', { name: 'Войти' })).toBeInTheDocument()
     expect(screen.queryByText('Анна')).not.toBeInTheDocument()
+  })
+
+  it('восстанавливает поисковый запрос из URL', () => {
+    renderWithRoutes('/?search=Гитара')
+
+    expect(screen.getByRole('searchbox')).toHaveValue('Гитара')
+  })
+
+  it('сохраняет поисковый запрос и другие параметры URL', () => {
+    renderWithRoutes('/?city=13')
+
+    fireEvent.change(screen.getByRole('searchbox'), {
+      target: { value: 'Гитара' },
+    })
+
+    const params = new URLSearchParams(screen.getByTestId('location-search').textContent ?? '')
+
+    expect(params.get('search')).toBe('Гитара')
+    expect(params.get('city')).toBe('13')
+  })
+
+  it('удаляет поисковый запрос при очистке поля', () => {
+    renderWithRoutes('/?search=Гитара&city=13')
+
+    fireEvent.change(screen.getByRole('searchbox'), {
+      target: { value: '' },
+    })
+
+    const params = new URLSearchParams(screen.getByTestId('location-search').textContent ?? '')
+
+    expect(screen.getByRole('searchbox')).toHaveValue('')
+    expect(params.has('search')).toBe(false)
+    expect(params.get('city')).toBe('13')
   })
 })
 
