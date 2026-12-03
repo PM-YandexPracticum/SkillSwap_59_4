@@ -110,7 +110,7 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(function Dr
         className={[styles.panel, panelClassName].filter(Boolean).join(' ')}
         hidden={!isOpen || disabled}
         role="region"
-        aria-label={label}
+        aria-label={typeof label === 'string' ? label : undefined}
         tabIndex={0}
       >
         {children}
