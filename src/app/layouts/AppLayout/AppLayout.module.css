@@ -10,4 +10,5 @@
   margin-inline: auto;
   padding-inline: var(--space-xl);
   flex: 1;
+  background-color: var(--color-bg-main);
 }

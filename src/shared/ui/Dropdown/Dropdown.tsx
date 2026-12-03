@@ -7,6 +7,8 @@ import styles from './Dropdown.module.css'
 export interface DropdownProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
   label?: string
   children?: ReactNode
+  rootClassName?: string
+  panelClassName?: string
 }
 
 export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(function Dropdown(
@@ -14,6 +16,8 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(function Dr
     label = 'Все навыки',
     children,
     className,
+    rootClassName,
+    panelClassName,
     type = 'button',
     disabled = false,
     onClick,
@@ -40,6 +44,9 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(function Dr
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
+        if (rootRef.current?.contains(document.activeElement)) {
+          rootRef.current.querySelector<HTMLButtonElement>('button')?.focus()
+        }
         setIsOpen(false)
       }
     }
@@ -68,7 +75,18 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(function Dr
   const triggerClassName = [styles.trigger, className].filter(Boolean).join(' ')
 
   return (
-    <div className={styles.root} ref={rootRef}>
+    <div
+      className={[styles.root, rootClassName].filter(Boolean).join(' ')}
+      ref={rootRef}
+      onBlur={(event) => {
+        if (
+          event.relatedTarget instanceof Node &&
+          !event.currentTarget.contains(event.relatedTarget)
+        ) {
+          setIsOpen(false)
+        }
+      }}
+    >
       <Button
         {...rest}
         ref={ref}
@@ -87,7 +105,14 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(function Dr
         </span>
       </Button>
 
-      <div id={panelId} className={styles.panel} hidden={!isOpen || disabled}>
+      <div
+        id={panelId}
+        className={[styles.panel, panelClassName].filter(Boolean).join(' ')}
+        hidden={!isOpen || disabled}
+        role="region"
+        aria-label={label}
+        tabIndex={0}
+      >
         {children}
       </div>
     </div>

@@ -6,7 +6,7 @@ import SearchIcon from '@/shared/assets/icons/search.svg'
 
 import { Button } from '@/shared/ui/Button'
 import { IconButton } from '@/shared/ui/IconButton'
-import { Dropdown } from '@/shared/ui/Dropdown'
+import { SkillsDropdown } from './SkillsDropdown'
 import { useNavigate } from 'react-router-dom'
 import { ROUTES } from '@/shared/lib/constants'
 
@@ -26,7 +26,7 @@ export function Header() {
           <Link to={'#'} className={styles.textlink}>
             О проекте
           </Link>
-          <Dropdown className={styles.dropdown} />
+          <SkillsDropdown />
         </div>
       </div>
       <div className={styles.center}>

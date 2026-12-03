@@ -1,26 +1,17 @@
-import { Outlet, useLocation, useNavigate } from 'react-router-dom'
+import { Outlet, useLocation } from 'react-router-dom'
 import { RegistrationProvider } from '@/features/registration/model/RegistrationProvider'
-import logo from '@/shared/assets/logo/logo.svg'
 import lightBulb from '@/shared/assets/icons/light-bulb.svg'
 import styles from './RegistrationPage.module.css'
+import AuthHeader from '@/widgets/AuthHeader/AuthHeader'
 
 export function RegistrationPage() {
-  const navigate = useNavigate()
   const { pathname } = useLocation()
   const step = pathname.includes('/step-2') ? 2 : 1
 
   return (
     <RegistrationProvider>
       <div className={styles.page}>
-        <header className={styles.header}>
-          <div className={styles.logo}>
-            <img src={logo} alt="SkillSwap" />
-            <span>SkillSwap</span>
-          </div>
-          <button type="button" className={styles.close} onClick={() => navigate('/')}>
-            Закрыть <span aria-hidden="true">×</span>
-          </button>
-        </header>
+        <AuthHeader />
 
         <main className={styles.content}>
           <h1 className={styles.stepTitle}>Шаг {step} из 3</h1>
