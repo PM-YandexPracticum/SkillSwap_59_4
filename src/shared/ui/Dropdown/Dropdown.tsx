@@ -6,6 +6,7 @@ import styles from './Dropdown.module.css'
 
 export interface DropdownProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
   label?: ReactNode
+  panelLabel?: string
   children?: ReactNode
   rootClassName?: string
   panelClassName?: string
@@ -17,6 +18,7 @@ export interface DropdownProps extends Omit<ButtonHTMLAttributes<HTMLButtonEleme
 export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(function Dropdown(
   {
     label = 'Все навыки',
+    panelLabel,
     children,
     className,
     rootClassName,
@@ -122,7 +124,7 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(function Dr
         className={[styles.panel, panelClassName].filter(Boolean).join(' ')}
         hidden={!isOpen || disabled}
         role="region"
-        aria-label={typeof label === 'string' ? label : undefined}
+        aria-label={panelLabel ?? (typeof label === 'string' ? label : undefined)}
         tabIndex={0}
       >
         {children}
