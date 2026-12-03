@@ -154,3 +154,61 @@ it('сообщает об ошибке загрузки, если запрос �
   ).toBeInTheDocument()
   expect(screen.queryByText('Навык не найден')).not.toBeInTheDocument()
 })
+
+it('листит все шесть фото, показывает +3 и открывает фото с миниатюры', async () => {
+  const user = userEvent.setup()
+  const photos = Array.from({ length: 6 }, (_, index) => `/photo-${index + 1}.jpg`)
+  vi.mocked(fetchSkills).mockResolvedValue([{ ...skill, imageUrls: photos }])
+  openSkill(skill.id)
+
+  const gallery = within(await screen.findByRole('region', { name: 'Изображения навыка' }))
+  const next = gallery.getByRole('button', { name: 'Следующее фото' })
+  expect(gallery.getByText('+3')).toBeVisible()
+  expect(gallery.getAllByRole('button', { name: /^Показать фото/ })).toHaveLength(3)
+  next.focus()
+  for (const photo of photos) {
+    expect(gallery.getByRole('img')).toHaveAttribute('src', photo)
+    await user.keyboard('{Enter}')
+  }
+  expect(gallery.getByRole('img')).toHaveAttribute('src', photos[0])
+  await user.click(gallery.getByRole('button', { name: /^Показать фото 4/ }))
+  expect(gallery.getByRole('img')).toHaveAttribute('src', photos[3])
+  gallery.getByRole('button', { name: 'Предыдущее фото' }).focus()
+  await user.keyboard(' ')
+  expect(gallery.getByRole('img')).toHaveAttribute('src', photos[2])
+})
+
+it('выбирает по категории или подкатегории и даёт пролистать все похожие навыки', async () => {
+  const user = userEvent.setup()
+  const related = [
+    { ...skill, id: 'a', subcategoryId: 'other' },
+    { ...skill, id: 'b', categoryId: 'other' },
+    { ...skill, id: 'c' },
+    { ...skill, id: 'd' },
+    { ...skill, id: 'e' },
+  ]
+  const unrelated = { ...skill, id: 'unrelated', categoryId: 'other', subcategoryId: 'other' }
+  vi.mocked(fetchSkills).mockResolvedValue([skill, unrelated, ...related])
+  openSkill(skill.id)
+
+  const section = within(await screen.findByRole('region', { name: 'Похожие предложения' }))
+  const hrefs = () =>
+    section.getAllByRole('link', { name: 'Подробнее' }).map((lnk) => lnk.getAttribute('href'))
+  expect(hrefs()).toEqual(['/skill/a', '/skill/b', '/skill/c', '/skill/d'])
+  const next = section.getByRole('button', { name: 'Следующие предложения' })
+  next.focus()
+  await user.keyboard('{Enter}')
+  expect(hrefs()).toEqual(['/skill/b', '/skill/c', '/skill/d', '/skill/e'])
+  const prev = section.getByRole('button', { name: 'Предыдущие предложения' })
+  prev.focus()
+  await user.keyboard(' ')
+  expect(hrefs()).toEqual(['/skill/a', '/skill/b', '/skill/c', '/skill/d'])
+})
+
+it('при единственном навыке показывает пустое состояние без карточек и стрелок', async () => {
+  openSkill(skill.id)
+  const section = within(await screen.findByRole('region', { name: 'Похожие предложения' }))
+  expect(section.getByRole('heading', { name: 'Пока нет похожих предложений' })).toBeVisible()
+  expect(section.queryByRole('link', { name: 'Подробнее' })).not.toBeInTheDocument()
+  expect(section.queryByRole('button')).not.toBeInTheDocument()
+})
