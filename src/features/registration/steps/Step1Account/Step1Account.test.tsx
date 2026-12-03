@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { render, screen, cleanup } from '@testing-library/react'
+import { render, screen, cleanup, act } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { Step1Account } from './Step1Account'
 
@@ -195,19 +195,23 @@ describe('Step1Account', () => {
     expect(mockNavigate).toHaveBeenCalledWith('/login')
   })
 
-  it('восстанавливает сохранённые значения при возврате на шаг', () => {
+  it('восстанавливает сохранённые значения при возврате на шаг', async () => {
     mockState.step1 = { email: 'fresh@example.com', password: 'Qwerty12!' }
 
     renderStep1()
 
     expect(getEmail()).toHaveValue('fresh@example.com')
     expect(getPassword()).toHaveValue('Qwerty12!')
+
+    // даём асинхронным эффектам компонента (валидация email/пароля) завершиться внутри act
+    await act(async () => {})
   })
 
   it('сохраняет данные при уходе на шаг 2 и восстанавливает их при возврате', async () => {
     renderStep1()
     await typeValidData()
     await userEvent.click(getSubmit())
+    await act(async () => {})
 
     expect(mockSetStep1).toHaveBeenCalledWith({
       email: 'fresh@example.com',
@@ -218,6 +222,8 @@ describe('Step1Account', () => {
     mockState.step1 = mockSetStep1.mock.calls[0][0]
 
     render(<Step1Account />)
+
+    await act(async () => {})
 
     expect(screen.getByLabelText('Email')).toHaveValue('fresh@example.com')
     expect(screen.getByLabelText('Пароль')).toHaveValue('Qwerty12!')

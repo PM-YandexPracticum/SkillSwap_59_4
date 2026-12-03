@@ -1,9 +1,10 @@
-import { Outlet, useLocation } from 'react-router-dom'
+import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { RegistrationProvider } from '@/features/registration/model/RegistrationProvider'
+import { ROUTES } from '@/shared/lib/constants'
 import lightBulb from '@/shared/assets/icons/light-bulb.svg'
 import userInfo from '@/shared/assets/icons/user-info.svg'
 import styles from './RegistrationPage.module.css'
-import AuthHeader from '@/widgets/AuthHeader/AuthHeader'
+import { Header } from '@/widgets/Header/Header'
 
 const stepFromPath = (pathname: string) => {
   if (pathname.includes('/step-2')) return 2
@@ -30,6 +31,7 @@ const WELCOME: Record<number, { image: string; title: string; text: string }> = 
 }
 
 export function RegistrationPage() {
+  const navigate = useNavigate()
   const { pathname } = useLocation()
   const step = stepFromPath(pathname)
   const welcome = WELCOME[step]
@@ -37,7 +39,7 @@ export function RegistrationPage() {
   return (
     <RegistrationProvider>
       <div className={styles.page}>
-        <AuthHeader />
+        <Header variant="auth" onClose={() => navigate(ROUTES.HOME)} />
 
         <main className={styles.content}>
           <h1 className={styles.stepTitle}>Шаг {step} из 3</h1>

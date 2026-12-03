@@ -13,7 +13,7 @@ import bulb from '@/shared/assets/icons/light-bulb.svg'
 import google from '@/shared/assets/icons/google.svg'
 import apple from '@/shared/assets/icons/apple.svg'
 import styles from './LoginPage.module.css'
-import AuthHeader from '@/widgets/AuthHeader/AuthHeader'
+import { Header } from '@/widgets/Header/Header'
 
 interface LoginValues {
   email: string
@@ -82,7 +82,7 @@ export default function LoginPage() {
 
   return (
     <main className={styles.page}>
-      <AuthHeader />
+      <Header variant="auth" onClose={() => navigate(ROUTES.HOME)} />
 
       <h1 className={styles.title}>Вход</h1>
 
