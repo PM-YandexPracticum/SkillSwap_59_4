@@ -1,5 +1,6 @@
 import { configureStore } from '@reduxjs/toolkit'
 import { fireEvent, render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { Provider } from 'react-redux'
 import { MemoryRouter } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
@@ -191,5 +192,70 @@ describe('CatalogPage', () => {
     expect(await screen.findAllByRole('article')).toHaveLength(6)
     expect(fetchUsers).toHaveBeenCalledTimes(1)
     expect(fetchSkills).toHaveBeenCalledTimes(1)
+  })
+
+  it('отображает одну панель фильтров вместе с карточками каталога', async () => {
+    renderCatalog()
+
+    const panel = await screen.findByRole('complementary', { name: 'Фильтры' })
+
+    expect(screen.getAllByRole('complementary', { name: 'Фильтры' })).toHaveLength(1)
+
+    expect(within(panel).getByRole('radio', { name: 'Всё' })).toBeChecked()
+
+    expect(within(panel).getByRole('checkbox', { name: 'Бизнес и карьера' })).toBeInTheDocument()
+
+    expect(within(panel).getByRole('checkbox', { name: 'Москва' })).toBeInTheDocument()
+
+    expect(screen.getAllByRole('article')).toHaveLength(6)
+  })
+
+  it('обновляет и сбрасывает значения фильтров на странице каталога', async () => {
+    const user = userEvent.setup()
+
+    renderCatalog()
+
+    const panel = await screen.findByRole('complementary', { name: 'Фильтры' })
+
+    await user.click(within(panel).getByRole('radio', { name: 'Хочу научиться' }))
+
+    await user.click(within(panel).getByRole('button', { name: 'Раскрыть Бизнес и карьера' }))
+
+    const subcategory = within(panel).getByRole('checkbox', {
+      name: 'Тайм-менеджмент',
+    })
+
+    const city = within(panel).getByRole('checkbox', { name: 'Москва' })
+
+    await user.click(subcategory)
+    await user.click(city)
+
+    expect(subcategory).toBeChecked()
+    expect(city).toBeChecked()
+
+    expect(within(panel).getByRole('heading', { name: 'Фильтры (3)' })).toBeInTheDocument()
+
+    await user.click(within(panel).getByRole('button', { name: 'Сбросить' }))
+
+    expect(subcategory).not.toBeChecked()
+    expect(city).not.toBeChecked()
+    expect(within(panel).getByRole('radio', { name: 'Всё' })).toBeChecked()
+    expect(within(panel).getByRole('heading', { name: 'Фильтры' })).toBeInTheDocument()
+
+    expect(screen.getAllByRole('article')).toHaveLength(6)
+    expect(fetchUsers).toHaveBeenCalledTimes(1)
+    expect(fetchSkills).toHaveBeenCalledTimes(1)
+  })
+
+  it('сохраняет панель фильтров при пустом каталоге', async () => {
+    vi.mocked(fetchSkills).mockResolvedValue([])
+
+    renderCatalog()
+
+    expect(await screen.findByText('Нет предложений')).toBeInTheDocument()
+
+    expect(screen.getByRole('complementary', { name: 'Фильтры' })).toBeInTheDocument()
+
+    expect(screen.queryAllByRole('article')).toHaveLength(0)
   })
 })

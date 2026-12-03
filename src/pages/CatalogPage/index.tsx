@@ -15,6 +15,7 @@ import {
 } from '@/entities/skill/model/skillsSelectors'
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
 import { SkillCard, type SkillTagColor } from '@/widgets/SkillCard'
+import { FiltersPanel, type FiltersValue } from '@/widgets/FiltersPanel'
 import { Loader } from '@/shared/ui/Loader'
 import { EmptyState } from '@/shared/ui/EmptyState'
 import { ErrorState } from '@/shared/ui/ErrorState'
@@ -22,6 +23,13 @@ import type { Category, City } from '@/shared/types'
 import styles from './CatalogPage.module.css'
 
 const SECTION_SIZE = 3
+
+const initialFilters: FiltersValue = {
+  mode: 'all',
+  subcategoryIds: [],
+  gender: null,
+  cityIds: [],
+}
 
 const tagColors: Record<string, SkillTagColor> = {
   '1': 'pink',
@@ -39,7 +47,7 @@ type DictionariesState =
   | { status: 'succeeded'; data: Dictionaries }
   | { status: 'failed'; error: string }
 
-// Справочники нужны только для отображения названий. Повторно их не загружаем.
+// Справочники используются карточками и панелью фильтров.
 let dictionariesPromise: Promise<Dictionaries> | undefined
 
 function loadDictionaries() {
@@ -68,6 +76,7 @@ export default function CatalogPage() {
   const usersError = useAppSelector(selectUsersError)
   const skillsError = useAppSelector(selectSkillsError)
 
+  const [filters, setFilters] = useState<FiltersValue>(initialFilters)
   const [dictionaries, setDictionaries] = useState<DictionariesState>({ status: 'loading' })
   const [dictionaryAttempt, setDictionaryAttempt] = useState(0)
 
@@ -135,16 +144,18 @@ export default function CatalogPage() {
 
   if (usersStatus === 'failed' || skillsStatus === 'failed' || dictionaries.status === 'failed') {
     return (
-      <div className={styles.catalog}>
-        <ErrorState
-          title="Не удалось загрузить каталог"
-          description={
-            usersError ??
-            skillsError ??
-            (dictionaries.status === 'failed' ? dictionaries.error : 'Попробуйте ещё раз')
-          }
-          onRetry={retry}
-        />
+      <div className={styles.layout}>
+        <div className={styles.catalog}>
+          <ErrorState
+            title="Не удалось загрузить каталог"
+            description={
+              usersError ??
+              skillsError ??
+              (dictionaries.status === 'failed' ? dictionaries.error : 'Попробуйте ещё раз')
+            }
+            onRetry={retry}
+          />
+        </div>
       </div>
     )
   }
@@ -155,16 +166,10 @@ export default function CatalogPage() {
     dictionaries.status !== 'succeeded'
   ) {
     return (
-      <div className={styles.catalog}>
-        <Loader text="Загрузка каталога" />
-      </div>
-    )
-  }
-
-  if (sections.length === 0) {
-    return (
-      <div className={styles.catalog}>
-        <EmptyState title="Нет предложений" description="Пока нет доступных навыков" />
+      <div className={styles.layout}>
+        <div className={styles.catalog}>
+          <Loader text="Загрузка каталога" />
+        </div>
       </div>
     )
   }
@@ -180,32 +185,46 @@ export default function CatalogPage() {
   )
 
   return (
-    <div className={styles.catalog}>
-      <h1 className={styles.visuallyHidden}>Каталог навыков</h1>
+    <div className={styles.layout}>
+      <FiltersPanel
+        categories={categories}
+        cities={cities}
+        value={filters}
+        onChange={setFilters}
+        onReset={() => setFilters(initialFilters)}
+      />
 
-      {sections.map(({ title, cards }) => (
-        <section key={title} className={styles.section} aria-label={title}>
-          <h2 className={styles.heading}>{title}</h2>
+      <div className={styles.catalog}>
+        <h1 className={styles.visuallyHidden}>Каталог навыков</h1>
 
-          <div className={styles.grid}>
-            {cards.map(({ user, skill }) => (
-              <SkillCard
-                key={skill.id}
-                user={user}
-                skill={skill}
-                cityName={cityNames.get(user.cityId) ?? 'Город не указан'}
-                interests={user.interestIds.flatMap((id) => {
-                  const name = interestNames.get(id)
-                  return name ? [name] : []
-                })}
-                skillTagColor={tagColors[skill.categoryId] ?? 'pink'}
-                isFavorite={false}
-                onFavoriteToggle={noop}
-              />
-            ))}
-          </div>
-        </section>
-      ))}
+        {sections.length === 0 ? (
+          <EmptyState title="Нет предложений" description="Пока нет доступных навыков" />
+        ) : (
+          sections.map(({ title, cards }) => (
+            <section key={title} className={styles.section} aria-label={title}>
+              <h2 className={styles.heading}>{title}</h2>
+
+              <div className={styles.grid}>
+                {cards.map(({ user, skill }) => (
+                  <SkillCard
+                    key={skill.id}
+                    user={user}
+                    skill={skill}
+                    cityName={cityNames.get(user.cityId) ?? 'Город не указан'}
+                    interests={user.interestIds.flatMap((id) => {
+                      const name = interestNames.get(id)
+                      return name ? [name] : []
+                    })}
+                    skillTagColor={tagColors[skill.categoryId] ?? 'pink'}
+                    isFavorite={false}
+                    onFavoriteToggle={noop}
+                  />
+                ))}
+              </div>
+            </section>
+          ))
+        )}
+      </div>
     </div>
   )
 }
