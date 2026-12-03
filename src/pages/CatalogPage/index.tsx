@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { fetchCategories } from '@/api/categories'
 import { fetchCities } from '@/api/cities'
 import { loadUsers } from '@/entities/user/model/usersSlice'
@@ -70,6 +71,8 @@ const noop = () => {}
 
 export default function CatalogPage() {
   const dispatch = useAppDispatch()
+  const [searchParams] = useSearchParams()
+  const query = (searchParams.get('search') ?? '').trim().toLowerCase()
 
   const users = useAppSelector(selectUsers)
   const skills = useAppSelector(selectSkills)
@@ -82,9 +85,14 @@ export default function CatalogPage() {
   const [dictionaries, setDictionaries] = useState<DictionariesState>({ status: 'loading' })
   const [dictionaryAttempt, setDictionaryAttempt] = useState(0)
   const [extraCount, setExtraCount] = useState(0)
+
   const loadMore = useCallback(() => {
     setExtraCount((count) => count + BATCH_SIZE)
   }, [])
+
+  useEffect(() => {
+    setExtraCount(0)
+  }, [query])
 
   useEffect(() => {
     if (usersStatus === 'idle') void dispatch(loadUsers())
@@ -118,12 +126,14 @@ export default function CatalogPage() {
 
     const cards = skills.flatMap((skill) => {
       const user = usersById.get(skill.authorId)
-      return user ? [{ user, skill }] : []
+      const matchesSearch = !query || skill.title.toLowerCase().includes(query)
+
+      return user && matchesSearch ? [{ user, skill }] : []
     })
 
-    const popular = [...cards]
-      .sort((a, b) => b.skill.likesCount - a.skill.likesCount)
-      .slice(0, SECTION_SIZE)
+    const popular = query
+      ? []
+      : [...cards].sort((a, b) => b.skill.likesCount - a.skill.likesCount).slice(0, SECTION_SIZE)
 
     const popularIds = new Set(popular.map(({ skill }) => skill.id))
     const newest = cards
@@ -131,13 +141,23 @@ export default function CatalogPage() {
       .sort((a, b) => Date.parse(b.skill.createdAt) - Date.parse(a.skill.createdAt))
 
     return { popular, newest }
-  }, [users, skills])
+  }, [users, skills, query])
 
-  const newestLimit = SECTION_SIZE + extraCount
-  const sections = [
-    { title: 'Популярное', cards: popular },
-    { title: 'Новое', cards: newest.slice(0, newestLimit) },
-  ].filter(({ cards }) => cards.length > 0)
+  const newestLimit = (query ? BATCH_SIZE : SECTION_SIZE) + extraCount
+
+  const sections = (
+    query
+      ? [
+          {
+            title: `Подходящие предложения: ${newest.length}`,
+            cards: newest.slice(0, newestLimit),
+          },
+        ]
+      : [
+          { title: 'Популярное', cards: popular },
+          { title: 'Новое', cards: newest.slice(0, newestLimit) },
+        ]
+  ).filter(({ cards }) => cards.length > 0)
 
   function retry() {
     if (usersStatus === 'failed') void dispatch(loadUsers())
@@ -205,7 +225,12 @@ export default function CatalogPage() {
         <h1 className={styles.visuallyHidden}>Каталог навыков</h1>
 
         {sections.length === 0 ? (
-          <EmptyState title="Нет предложений" description="Пока нет доступных навыков" />
+          <EmptyState
+            title={query ? 'Ничего не найдено' : 'Нет предложений'}
+            description={
+              query ? 'Попробуйте изменить поисковый запрос' : 'Пока нет доступных навыков'
+            }
+          />
         ) : (
           sections.map(({ title, cards }) => (
             <section key={title} className={styles.section} aria-label={title}>
@@ -228,12 +253,12 @@ export default function CatalogPage() {
                   />
                 ))}
               </div>
-                        </section>
+            </section>
           ))
         )}
 
         {newest.length > newestLimit && (
-          <CatalogLoadMore key={extraCount} onLoadMore={loadMore} />
+          <CatalogLoadMore key={`${query}:${extraCount}`} onLoadMore={loadMore} />
         )}
       </div>
     </div>

@@ -1,22 +1,38 @@
-import styles from './Header.module.css';
-import { Link } from 'react-router-dom';
-import Logo from '@/shared/assets/logo/logo.svg';
-import Moon from '@/shared/assets/icons/moon.svg';
-import SearchIcon from '@/shared/assets/icons/search.svg';
+import styles from './Header.module.css'
+import { Link, useNavigate, useLocation, useSearchParams } from 'react-router-dom'
+import Logo from '@/shared/assets/logo/logo.svg'
+import Moon from '@/shared/assets/icons/moon.svg'
+import SearchIcon from '@/shared/assets/icons/search.svg'
 
-import { IconButton } from '@/shared/ui/IconButton';
-import { SkillsDropdown } from './SkillsDropdown';
-import { useNavigate } from 'react-router-dom';
-import { ROUTES } from '@/shared/lib/constants';
-import { useAppSelector } from '@/store/hooks';
-import { selectSessionStatus } from '@/features/auth/model/authSlice';
-import { HeaderAuthActions } from './HeaderAuthActions';
-import { HeaderGuestActions } from './HeaderGuestActions';
-
+import { IconButton } from '@/shared/ui/IconButton'
+import { SkillsDropdown } from './SkillsDropdown'
+import { ROUTES } from '@/shared/lib/constants'
+import { useAppSelector } from '@/store/hooks'
+import { selectSessionStatus } from '@/features/auth/model/authSlice'
+import { HeaderAuthActions } from './HeaderAuthActions'
+import { HeaderGuestActions } from './HeaderGuestActions'
 
 export function Header() {
   const navigate = useNavigate()
   const sessionStatus = useAppSelector(selectSessionStatus)
+  const { pathname } = useLocation()
+  const [searchParams, setSearchParams] = useSearchParams()
+
+  function handleSearchChange(value: string) {
+    const params = new URLSearchParams(pathname === ROUTES.HOME ? searchParams : undefined)
+
+    if (value) {
+      params.set('search', value)
+    } else {
+      params.delete('search')
+    }
+
+    if (pathname === ROUTES.HOME) {
+      setSearchParams(params, { replace: true })
+    } else {
+      navigate({ pathname: ROUTES.HOME, search: params.toString() })
+    }
+  }
 
   return (
     <header className={styles.header}>
@@ -42,6 +58,8 @@ export function Header() {
             type="search"
             placeholder="Искать навык"
             aria-label="Поиск навыка"
+            value={searchParams.get('search') ?? ''}
+            onChange={(event) => handleSearchChange(event.target.value)}
           />
         </div>
       </div>
@@ -51,8 +69,8 @@ export function Header() {
         </IconButton>
       </div>
       <div className={styles.right}>
-        {sessionStatus === 'authenticated'? <HeaderAuthActions/> : <HeaderGuestActions/>}
+        {sessionStatus === 'authenticated' ? <HeaderAuthActions /> : <HeaderGuestActions />}
       </div>
-  </header>
-  );
-};
+    </header>
+  )
+}
