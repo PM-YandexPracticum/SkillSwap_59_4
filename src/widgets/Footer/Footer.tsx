@@ -1,6 +1,6 @@
-import { Link } from 'react-router-dom';
-import Logo from '../../shared/assets/logo/logo.svg';
-import styles from './Footer.module.css';
+import { Link } from 'react-router-dom'
+import Logo from '../../shared/assets/logo/logo.svg'
+import styles from './Footer.module.css'
 
 const nav_links = [
   [
@@ -17,7 +17,6 @@ const nav_links = [
     { label: 'Политика конфиденциальности', to: '#' },
     { label: 'Пользовательское соглашение', to: '#' },
   ],
-  
 ]
 
 export const Footer = () => {
@@ -28,22 +27,22 @@ export const Footer = () => {
           <img src={Logo} alt="SkillSwap Logo" className={styles.logo} />
           <h1 className={styles.textlogo}>SkillSwap</h1>
         </div>
-        <nav className={styles.navblock} aria-label="Навигация в подвале"> 
-          {nav_links.map((group, index) => ( 
-            <ul key={index} className={styles.listlinks}> 
-            {group.map((link) => ( 
-              <li key={link.to}> 
-                <Link to={link.to} className={styles.link}> 
-                  {link.label} 
-                </Link> 
-              </li> 
-            ))}
-            </ul> 
-          ))} 
+        <nav className={styles.navblock} aria-label="Навигация в подвале">
+          {nav_links.map((group, index) => (
+            <ul key={index} className={styles.listlinks}>
+              {group.map((link) => (
+                <li key={link.label}>
+                  <Link to={link.to} className={styles.link}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ))}
         </nav>
 
         <p className={styles.copyright}>SkillSwap — 2025</p>
       </div>
     </footer>
-  );
-};
+  )
+}
