@@ -73,9 +73,7 @@ describe('Step2Account > фото профиля', () => {
     expect(await screen.findByRole('button', { name: 'Изменить изображение' })).toBeInTheDocument()
 
     // чекбоксы живут внутри закрытого Dropdown — сначала открываем его
-    await user.click(
-      screen.getByRole('button', { name: 'Подкатегория навыков, которому хотите научиться' }),
-    )
+    await user.click(screen.getByRole('button', { name: 'Выберите подкатегорию' }))
     await user.click(await screen.findByRole('checkbox', { name: 'Гитара' }))
 
     await user.click(screen.getByRole('button', { name: 'Продолжить' }))

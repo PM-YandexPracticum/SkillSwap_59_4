@@ -114,8 +114,14 @@ export function Step2Account() {
 
   return (
     <div className={styles.card}>
-      <ImageInput value={step2.photo} onChange={(images) => update({ photo: images })} size={96} />
-
+      <div className={styles.avatar}>
+        <ImageInput
+          value={step2.photo}
+          onChange={(images) => update({ photo: images })}
+          size={54}
+          className={styles.avatarInput}
+        />
+      </div>
       <Input
         label="Имя"
         placeholder="Введите ваше имя"
@@ -126,6 +132,7 @@ export function Step2Account() {
       <div className={styles.row}>
         <DatePicker
           label="Дата рождения"
+          placeholder="дд.мм.гггг"
           value={step2.birthDate}
           onChange={(value) => update({ birthDate: value })}
         />
@@ -146,43 +153,51 @@ export function Step2Account() {
       />
 
       <div className={styles.picker}>
-        <Dropdown
-          label={summaryLabel(
-            selectedCategories.map((category) => category.name),
-            'Категория навыков, которому хотите научиться',
-          )}
-        >
-          <div className={styles.checklist} role="group" aria-label="Категории">
-            {categories.map((category) => (
-              <Checkbox
-                key={category.id}
-                label={category.name}
-                checked={pickerCategoryIds.includes(category.id)}
-                onChange={(event) => toggleCategory(category.id, event.target.checked)}
-              />
-            ))}
-          </div>
-        </Dropdown>
+        <div className={styles.field}>
+          <span className={styles.fieldLabel}>Категория навыка, которому хотите научиться</span>
+          <Dropdown
+            variant="field"
+            placeholder="Выберите категорию"
+            label={summaryLabel(
+              selectedCategories.map((category) => category.name),
+              'Выберите категорию',
+            )}
+          >
+            <div className={styles.checklist} role="group" aria-label="Категории">
+              {categories.map((category) => (
+                <Checkbox
+                  key={category.id}
+                  label={category.name}
+                  checked={pickerCategoryIds.includes(category.id)}
+                  onChange={(event) => toggleCategory(category.id, event.target.checked)}
+                />
+              ))}
+            </div>
+          </Dropdown>
+        </div>
 
-        <Dropdown
-          label={summaryLabel(
-            subcategoryOptions
-              .filter(({ sub }) => pickerSubcategoryIds.includes(sub.id))
-              .map(({ sub }) => sub.name),
-            'Подкатегория навыков, которому хотите научиться',
-          )}
-        >
-          <div className={styles.checklist} role="group" aria-label="Подкатегории">
-            {subcategoryOptions.map(({ sub }) => (
-              <Checkbox
-                key={sub.id}
-                label={sub.name}
-                checked={pickerSubcategoryIds.includes(sub.id)}
-                onChange={(event) => toggleSubcategory(sub.id, event.target.checked)}
-              />
-            ))}
-          </div>
-        </Dropdown>
+        <div className={styles.field}>
+          <span className={styles.fieldLabel}>Подкатегория навыка, которому хотите научиться</span>
+          <Dropdown
+            variant="field"
+            placeholder="Выберите подкатегорию"
+            label={summaryLabel(
+              selectedCategories.map((category) => category.name),
+              'Выберите подкатегорию',
+            )}
+          >
+            <div className={styles.checklist} role="group" aria-label="Подкатегории">
+              {subcategoryOptions.map(({ sub }) => (
+                <Checkbox
+                  key={sub.id}
+                  label={sub.name}
+                  checked={pickerSubcategoryIds.includes(sub.id)}
+                  onChange={(event) => toggleSubcategory(sub.id, event.target.checked)}
+                />
+              ))}
+            </div>
+          </Dropdown>
+        </div>
       </div>
 
       {skillsError && (
