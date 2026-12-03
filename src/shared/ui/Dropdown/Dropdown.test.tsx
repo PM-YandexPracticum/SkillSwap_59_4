@@ -4,6 +4,47 @@ import { describe, expect, it, vi } from 'vitest'
 import { Dropdown } from './Dropdown'
 
 describe('Dropdown', () => {
+  it('открывается пробелом и возвращает фокус с панели по Escape', async () => {
+    const user = userEvent.setup()
+    render(<Dropdown>Справочник</Dropdown>)
+    await user.tab()
+    const trigger = screen.getByRole('button', { name: 'Все навыки' })
+    await user.keyboard(' ')
+    expect(trigger).toHaveAttribute('aria-expanded', 'true')
+    await user.tab()
+    expect(screen.getByRole('region', { name: 'Все навыки' })).toHaveFocus()
+
+    await user.keyboard('{Escape}')
+
+    expect(trigger).toHaveFocus()
+    expect(trigger).toHaveAttribute('aria-expanded', 'false')
+  })
+
+  it('скрытые элементы панели не попадают в порядок Tab', async () => {
+    const user = userEvent.setup()
+    render(
+      <>
+        <Dropdown>
+          <button>Внутри</button>
+        </Dropdown>
+        <button>Снаружи</button>
+      </>,
+    )
+    await user.tab()
+    await user.tab()
+    expect(screen.getByRole('button', { name: 'Снаружи' })).toHaveFocus()
+  })
+
+  it('позволяет отдельно оформить корень и панель', async () => {
+    const user = userEvent.setup()
+    render(<Dropdown rootClassName="custom-root" panelClassName="custom-panel" />)
+    const trigger = screen.getByRole('button', { name: 'Все навыки' })
+    expect(trigger.parentElement).toHaveClass('custom-root')
+    await user.click(trigger)
+    expect(screen.getByRole('region', { name: 'Все навыки' })).toHaveClass('custom-panel')
+    expect(trigger).not.toHaveAttribute('rootClassName')
+  })
+
   it('отображает кнопку «Все навыки»', () => {
     render(<Dropdown />)
 
