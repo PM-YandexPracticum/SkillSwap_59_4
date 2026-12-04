@@ -29,13 +29,10 @@ vi.mock('../../model/useRegistration', () => ({
   }),
 }))
 
+const mockFetchUsers = vi.fn()
+
 vi.mock('@/api/users', () => ({
-  fetchUsers: vi.fn(() =>
-    Promise.resolve([
-      { email: 'taken@example.com', password: 'irrelevant' },
-      { email: 'prokhorova.viktoriya2014@yandex.ru', password: 'irrelevant' },
-    ]),
-  ),
+  fetchUsers: (url: string) => mockFetchUsers(url),
 }))
 
 vi.mock('@/shared/ui/Toast', () => ({
@@ -65,6 +62,10 @@ const typeValidData = async () => {
 beforeEach(() => {
   vi.clearAllMocks()
   mockGetBreachCount.mockReset().mockResolvedValue(0)
+  mockFetchUsers.mockReset().mockResolvedValue([
+    { email: 'taken@example.com', password: 'irrelevant' },
+    { email: 'prokhorova.viktoriya2014@yandex.ru', password: 'irrelevant' },
+  ])
   mockState.step1 = { email: '', password: '' }
 })
 
@@ -247,6 +248,39 @@ describe('Step1Account', () => {
     await userEvent.tab() // blur email — запускает async-валидацию
 
     expect(await screen.findByText('Email уже используется')).toBeInTheDocument()
+  })
+
+  it('при сетевой ошибке проверки email показывает сообщение и позволяет отправить форму повторно', async () => {
+    mockFetchUsers.mockRejectedValue(new Error('network error'))
+
+    renderStep1()
+
+    await typeValidData()
+    await userEvent.click(getSubmit())
+
+    expect(
+      await screen.findByText(
+        'Не удалось проверить email. Проверьте соединение и попробуйте ещё раз.',
+      ),
+    ).toBeInTheDocument()
+    expect(mockShowToast).toHaveBeenCalledWith({
+      type: 'error',
+      message: 'Не удалось проверить email. Проверьте соединение и попробуйте ещё раз.',
+    })
+    expect(mockNavigate).not.toHaveBeenCalledWith('/register/step-2')
+
+    // сеть восстановилась — повторная отправка проходит
+    mockFetchUsers.mockResolvedValue([
+      { email: 'taken@example.com', password: 'irrelevant' },
+      { email: 'prokhorova.viktoriya2014@yandex.ru', password: 'irrelevant' },
+    ])
+    await userEvent.click(getSubmit())
+
+    expect(mockSetStep1).toHaveBeenCalledWith({
+      email: 'fresh@example.com',
+      password: 'Qwerty12!',
+    })
+    expect(mockNavigate).toHaveBeenCalledWith('/register/step-2')
   })
 
   it('переводит на /login по клику «Войти»', async () => {
