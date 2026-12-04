@@ -8,7 +8,11 @@
     "description": "Покажу, как превратить повседневное событие в интересный текст: найти тему, придумать начало и выстроить сюжет. Вместе напишем небольшую колонку и отредактируем её без потери авторского голоса.",
     "imageUrls": [
       "/images/skills-galery/notebook.jpg",
-      "/images/skills-galery/laptop-and-journal.jpg"
+      "/images/skills-galery/laptop-and-journal.jpg",
+      "/images/skills-galery/book-and-glases.jpg",
+      "/images/skills-galery/laptop.jpg",
+      "/images/skills-galery/planner.jpg",
+      "/images/skills-galery/stickers.jpg"
     ],
     "likesCount": 74,
     "createdAt": "2026-10-22T11:01:00Z"
@@ -80,10 +84,7 @@
     "categoryId": "5",
     "subcategoryId": "30",
     "description": "Научимся превращать амбициозные желания в конкретные цели, сравнивать варианты и выбирать следующий шаг. Разберём одну твою задачу и составим реалистичный план действий.",
-    "imageUrls": [
-      "/images/skills-galery/choise.jpg",
-      "/images/skills-galery/plan.jpg"
-    ],
+    "imageUrls": ["/images/skills-galery/choise.jpg", "/images/skills-galery/plan.jpg"],
     "likesCount": 49,
     "createdAt": "2026-10-17T03:06:00Z"
   },
@@ -140,10 +141,7 @@
     "categoryId": "5",
     "subcategoryId": "31",
     "description": "Поделюсь упражнениями для разбора неудачных попыток без самокритики. Научимся вести короткие заметки об уроках дня и формулировать следующий небольшой шаг в обучении.",
-    "imageUrls": [
-      "/images/skills-galery/notebook.jpg",
-      "/images/skills-galery/question.jpg"
-    ],
+    "imageUrls": ["/images/skills-galery/notebook.jpg", "/images/skills-galery/question.jpg"],
     "likesCount": 127,
     "createdAt": "2026-08-21T04:10:00Z"
   },
@@ -230,10 +228,7 @@
     "categoryId": "4",
     "subcategoryId": "29",
     "description": "Покажу, как придумать конструкцию, нарисовать эскиз и собрать безопасный макет из доступных материалов. Разберём, как аккуратно соединять детали и проверять прочность модели.",
-    "imageUrls": [
-      "/images/skills-galery/tools.jpg",
-      "/images/skills-galery/robot.jpg"
-    ],
+    "imageUrls": ["/images/skills-galery/tools.jpg", "/images/skills-galery/robot.jpg"],
     "likesCount": 31,
     "createdAt": "2026-08-16T10:16:00Z"
   },
@@ -349,10 +344,7 @@
     "categoryId": "3",
     "subcategoryId": "20",
     "description": "Расскажу, какие инструменты пригодятся для простых бытовых работ и как безопасно пользоваться ими. Научимся устранять небольшие дефекты и планировать обустройство уютного дома.",
-    "imageUrls": [
-      "/images/skills-galery/tools.jpg",
-      "/images/skills-galery/room.jpg"
-    ],
+    "imageUrls": ["/images/skills-galery/tools.jpg", "/images/skills-galery/room.jpg"],
     "likesCount": 111,
     "createdAt": "2026-08-27T05:24:00Z"
   },

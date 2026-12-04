@@ -18,6 +18,7 @@ import { Loader } from '@/shared/ui/Loader'
 import { Tag } from '@/shared/ui/Tag'
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
 import { SkillGallery } from './SkillGallery'
+import { RelatedSkills } from './RelatedSkills'
 import styles from './SkillPage.module.css'
 
 const years = new Intl.NumberFormat('ru', { style: 'unit', unit: 'year', unitDisplay: 'long' })
@@ -158,6 +159,7 @@ export default function SkillPage() {
           <SkillGallery key={skill.id} title={skill.title} images={skill.imageUrls} />
         )}
       </article>
+      <RelatedSkills key={skill.id} skillId={skill.id} categories={categories} cities={cities} />
     </div>
   )
 }

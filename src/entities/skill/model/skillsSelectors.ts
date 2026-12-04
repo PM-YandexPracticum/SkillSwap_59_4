@@ -15,3 +15,16 @@ export const selectSkillsByUserId = createSelector(
 export const selectSkillsStatus = (state: RootState) => state.skills.status
 
 export const selectSkillsError = (state: RootState) => state.skills.error
+
+export const selectRelatedSkills = createSelector(
+  [selectSkills, selectSkillById],
+  (skills, current) => {
+    if (!current) return []
+
+    return skills.filter(
+      (skill) =>
+        skill.id !== current.id &&
+        (skill.categoryId === current.categoryId || skill.subcategoryId === current.subcategoryId),
+    )
+  },
+)
