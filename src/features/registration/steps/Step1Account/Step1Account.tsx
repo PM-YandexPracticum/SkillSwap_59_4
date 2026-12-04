@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useNavigate } from 'react-router-dom'
 import { isEmailTaken } from '@/features/auth/model/profileData'
@@ -15,18 +16,20 @@ export type Step1Data = {
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
-
 const WEAK_PASSWORDS = new Set(['12345678', 'qwerty123', 'password1', 'пароль123'])
+const EMAIL_CHECK_ERROR = 'Не удалось проверить email. Проверьте соединение и попробуйте ещё раз.'
 
 export function Step1Account() {
   const navigate = useNavigate()
   const { data, setStep1 } = useRegistration()
   const { showToast } = useToast()
+  const [emailCheckFailed, setEmailCheckFailed] = useState(false)
 
   const {
     register,
     handleSubmit,
     watch,
+    setError,
     formState: { errors, isValid },
   } = useForm<Step1Data>({
     mode: 'onTouched',
@@ -40,7 +43,19 @@ export function Step1Account() {
     showToast({ type: 'info', message: `Регистрация через ${provider} пока недоступна` })
   }
 
-  const onSubmit = (values: Step1Data) => {
+  const onSubmit = async (values: Step1Data) => {
+    try {
+      if (await isEmailTaken(values.email)) {
+        setEmailCheckFailed(false)
+        setError('email', { message: 'Email уже используется' })
+        return
+      }
+      setEmailCheckFailed(false)
+    } catch {
+      setEmailCheckFailed(true)
+      showToast({ type: 'error', message: EMAIL_CHECK_ERROR })
+      return
+    }
     setStep1(values)
     navigate('/register/step-2')
   }
@@ -87,12 +102,20 @@ export function Step1Account() {
           type="email"
           placeholder="Введите email"
           autoComplete="email"
-          error={errors.email?.message}
+          error={errors.email?.message ?? (emailCheckFailed ? EMAIL_CHECK_ERROR : undefined)}
           {...register('email', {
             required: 'Email обязателен',
             pattern: { value: EMAIL_RE, message: 'Введите корректный email' },
-            validate: async (value) =>
-              (await isEmailTaken(value)) ? 'Email уже используется' : true,
+            validate: async (value) => {
+              try {
+                const taken = await isEmailTaken(value)
+                setEmailCheckFailed(false)
+                return taken ? 'Email уже используется' : true
+              } catch {
+                // сеть недоступна: не блокируем форму, проверим email при отправке
+                return true
+              }
+            },
           })}
         />
 
