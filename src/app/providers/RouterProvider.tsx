@@ -1,7 +1,9 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { ProtectedRoute } from './ProtectedRoute'
 import { lazy, Suspense } from 'react'
 import { AppLayout } from '@/app/layouts/AppLayout'
 import { ROUTES } from '@/shared/lib/constants'
+import { Loader } from '@/shared/ui/Loader'
 
 // Lazy-загрузка страниц — каждая страница грузится только при переходе на неё
 const CatalogPage = lazy(() => import('@/pages/CatalogPage'))
@@ -18,16 +20,17 @@ const Step2Account = lazy(() => import('@/features/registration/steps/Step2Accou
 export function AppRouter() {
   return (
     <BrowserRouter>
-      <Suspense fallback={<div>Загрузка...</div>}>
+      <Suspense fallback={<Loader />}>
         <Routes>
           <Route element={<AppLayout />}>
             <Route path={ROUTES.HOME} element={<CatalogPage />} />
             <Route path={ROUTES.SKILL} element={<SkillPage />} />
             <Route path={ROUTES.FAVORITES} element={<FavoritesPage />} />
 
-            {/* Защищённые маршруты — добавь PrivateRoute обёртку */}
-            <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
-            <Route path={ROUTES.CREATE} element={<CreateSkillPage />} />
+            <Route element={<ProtectedRoute />}>
+              <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
+              <Route path={ROUTES.CREATE} element={<CreateSkillPage />} />
+            </Route>
 
             <Route path="*" element={<NotFoundPage />} />
           </Route>
