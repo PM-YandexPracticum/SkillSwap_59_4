@@ -1,6 +1,7 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
 import type { AuthUser } from '@/shared/types'
 import type { AppDispatch, RootState } from '@/store'
+import { saveProfile, type ProfileFields } from './profileData'
 import {
   clearAuthUser,
   getAuthUser,
@@ -51,11 +52,27 @@ export const signOut = () => (dispatch: AppDispatch) => {
 }
 
 export const syncSavedProfile =
-  (profile: Omit<AuthUser, 'token'>) =>
-  (dispatch: AppDispatch, getState: () => RootState) => {
+  (profile: Omit<AuthUser, 'token'>) => (dispatch: AppDispatch, getState: () => RootState) => {
     const current = selectCurrentUser(getState())
     if (!current || current.id !== profile.id) return
 
     const session = saveAuthUser(profile, current.token)
     dispatch(sessionChanged(session))
+  }
+
+export const saveCurrentProfile =
+  (draft: ProfileFields) => async (dispatch: AppDispatch, getState: () => RootState) => {
+    const account = selectCurrentUser(getState())
+    if (!account) throw new Error('Войдите в аккаунт')
+    return saveProfile(account, draft, (profile) => {
+      const active = selectCurrentUser(getState())
+      if (
+        active?.id !== account.id ||
+        active.email !== account.email ||
+        active.token !== account.token
+      ) {
+        throw new Error('Сессия изменилась. Откройте профиль заново')
+      }
+      dispatch(syncSavedProfile(profile))
+    })
   }

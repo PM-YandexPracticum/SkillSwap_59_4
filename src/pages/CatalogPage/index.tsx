@@ -1,3 +1,4 @@
+import { useFavorites } from '@/features/favorites/hooks/useFavorites'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { fetchCategories } from '@/api/categories'
@@ -68,11 +69,9 @@ function loadDictionaries() {
   return dictionariesPromise
 }
 
-// Избранное будет реализовано в отдельной задаче.
-const noop = () => {}
-
 export default function CatalogPage() {
   const dispatch = useAppDispatch()
+  const { isFavorite, onFavoriteToggle } = useFavorites()
   const [searchParams, setSearchParams] = useSearchParams()
   const query = (searchParams.get('search') ?? '').trim().toLowerCase()
 
@@ -293,8 +292,8 @@ export default function CatalogPage() {
                       return name ? [name] : []
                     })}
                     skillTagColor={tagColors[skill.categoryId] ?? 'pink'}
-                    isFavorite={false}
-                    onFavoriteToggle={noop}
+                    isFavorite={isFavorite(user.id)}
+                    onFavoriteToggle={() => onFavoriteToggle(user.id)}
                   />
                 ))}
               </div>

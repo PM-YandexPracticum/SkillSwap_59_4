@@ -1,6 +1,6 @@
 import { useForm } from 'react-hook-form'
 import { useNavigate } from 'react-router-dom'
-import { fetchUsers } from '@/api/users'
+import { isEmailTaken } from '@/features/auth/model/profileData'
 import { Input } from '@/shared/ui/Input'
 import { PasswordInput } from '@/shared/ui/PasswordInput'
 import { Button } from '@/shared/ui/Button'
@@ -17,13 +17,6 @@ export type Step1Data = {
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
 const WEAK_PASSWORDS = new Set(['12345678', 'qwerty123', 'password1', 'пароль123'])
-
-const normalizeEmail = (email: string) => email.trim().toLowerCase()
-
-async function isEmailTaken(email: string): Promise<boolean> {
-  const users = await fetchUsers()
-  return users.some((user) => normalizeEmail(user.email) === normalizeEmail(email))
-}
 
 export function Step1Account() {
   const navigate = useNavigate()

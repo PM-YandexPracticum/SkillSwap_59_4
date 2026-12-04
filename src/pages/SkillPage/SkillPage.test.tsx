@@ -13,6 +13,8 @@ import users, { loadUsers } from '@/entities/user/model/usersSlice'
 import { ROUTES } from '@/shared/lib/constants'
 import type { Skill, User } from '@/shared/types'
 import SkillPage from './index'
+import authReducer from '@/features/auth/model/authSlice'
+import favoritesReducer from '@/features/favorites/model/favoritesSlice'
 
 vi.mock('@/api/categories', () => ({ fetchCategories: vi.fn() }))
 vi.mock('@/api/cities', () => ({ fetchCities: vi.fn() }))
@@ -47,7 +49,14 @@ const skill: Skill = {
 }
 
 function makeStore() {
-  return configureStore({ reducer: { skills, users } })
+  return configureStore({
+    reducer: {
+      skills,
+      users,
+      auth: authReducer,
+      favorites: favoritesReducer,
+    },
+  })
 }
 
 function openSkill(id: string, store = makeStore()) {

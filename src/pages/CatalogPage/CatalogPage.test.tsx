@@ -14,6 +14,7 @@ import authReducer from '@/features/auth/model/authSlice'
 import type { Skill, User } from '@/shared/types'
 import { Header } from '@/widgets/Header'
 import CatalogPage from './index'
+import favoritesReducer from '@/features/favorites/model/favoritesSlice'
 
 vi.mock('@/api/users', () => ({ fetchUsers: vi.fn() }))
 vi.mock('@/api/skills', () => ({ fetchSkills: vi.fn() }))
@@ -54,6 +55,7 @@ function createTestStore() {
       users: usersReducer,
       skills: skillsReducer,
       auth: authReducer,
+      favorites: favoritesReducer,
     },
   })
 }
@@ -345,6 +347,54 @@ describe('Подгрузка карточек каталога', () => {
     expect(vi.getTimerCount()).toBe(0)
   })
 
+  it('не сбрасывает пагинацию при переключении избранного', async () => {
+    cleanup()
+
+    localStorage.setItem(
+      'skillswap_auth_user',
+      JSON.stringify({
+        id: 'current-user',
+        name: 'Пользователь',
+        email: 'user@example.test',
+        avatarUrl: null,
+        token: 'test-token',
+      }),
+    )
+
+    try {
+      await act(async () => {
+        renderCatalog()
+      })
+
+      expect(cards()).toHaveLength(6)
+
+      signal(true)
+      advance(1000)
+
+      expect(cards()).toHaveLength(12)
+
+      const button = within(cards()[11]).getByRole('button', {
+        name: 'Добавить в избранное',
+      })
+
+      fireEvent.click(button)
+
+      expect(cards()).toHaveLength(12)
+      expect(button).toHaveAttribute('aria-pressed', 'true')
+
+      fireEvent.click(button)
+
+      expect(cards()).toHaveLength(12)
+      expect(button).toHaveAttribute('aria-pressed', 'false')
+
+      expect(fetchUsers).toHaveBeenCalledTimes(2)
+      expect(fetchSkills).toHaveBeenCalledTimes(2)
+    } finally {
+      cleanup()
+      localStorage.removeItem('skillswap_auth_user')
+      localStorage.removeItem('skillswap_favorites')
+    }
+  })
   it('отсчитывает секунду от последнего сигнала и добавляет одну порцию', () => {
     signal(true)
     advance(600)

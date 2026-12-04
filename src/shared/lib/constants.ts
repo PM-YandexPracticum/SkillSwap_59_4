@@ -24,6 +24,7 @@ export const LOCAL_STORAGE_KEYS = {
   AUTH_USER: 'skillswap_auth_user',
   RETURN_URL: 'skillswap_return_url',
   REGISTERED_USER_PREFIX: 'skillswap_registered_user:',
+  MOCK_PROFILE_PREFIX: 'skillswap_mock_profile:',
   FAVORITES: 'skillswap_favorites',
   REQUESTS: 'skillswap_requests',
   THEME: 'skillswap_theme',
