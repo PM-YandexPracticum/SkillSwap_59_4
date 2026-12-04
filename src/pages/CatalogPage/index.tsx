@@ -18,10 +18,12 @@ import { useAppDispatch, useAppSelector } from '@/store/hooks'
 import { SkillCard, type SkillTagColor } from '@/widgets/SkillCard'
 import { FiltersPanel, type FiltersValue } from '@/widgets/FiltersPanel'
 import { Loader } from '@/shared/ui/Loader'
+import { Chip } from '@/shared/ui/Chip'
 import { EmptyState } from '@/shared/ui/EmptyState'
 import { ErrorState } from '@/shared/ui/ErrorState'
 import type { Category, City } from '@/shared/types'
 import { CatalogLoadMore } from './CatalogLoadMore'
+import { matchesFilters, readFilters, writeFilters } from './catalogFilters'
 import styles from './CatalogPage.module.css'
 
 const SECTION_SIZE = 3
@@ -71,7 +73,7 @@ const noop = () => {}
 
 export default function CatalogPage() {
   const dispatch = useAppDispatch()
-  const [searchParams] = useSearchParams()
+  const [searchParams, setSearchParams] = useSearchParams()
   const query = (searchParams.get('search') ?? '').trim().toLowerCase()
 
   const users = useAppSelector(selectUsers)
@@ -81,7 +83,11 @@ export default function CatalogPage() {
   const usersError = useAppSelector(selectUsersError)
   const skillsError = useAppSelector(selectSkillsError)
 
-  const [filters, setFilters] = useState<FiltersValue>(initialFilters)
+  const filters = useMemo(() => readFilters(searchParams), [searchParams])
+
+  function setFilters(value: FiltersValue) {
+    setSearchParams((params) => writeFilters(params, value))
+  }
   const [dictionaries, setDictionaries] = useState<DictionariesState>({ status: 'loading' })
   const [dictionaryAttempt, setDictionaryAttempt] = useState(0)
   const [extraCount, setExtraCount] = useState(0)
@@ -92,7 +98,7 @@ export default function CatalogPage() {
 
   useEffect(() => {
     setExtraCount(0)
-  }, [query])
+  }, [query, filters])
 
   useEffect(() => {
     if (usersStatus === 'idle') void dispatch(loadUsers())
@@ -128,7 +134,7 @@ export default function CatalogPage() {
       const user = usersById.get(skill.authorId)
       const matchesSearch = !query || skill.title.toLowerCase().includes(query)
 
-      return user && matchesSearch ? [{ user, skill }] : []
+      return user && matchesSearch && matchesFilters(user, skill, filters) ? [{ user, skill }] : []
     })
 
     const popular = query
@@ -141,7 +147,7 @@ export default function CatalogPage() {
       .sort((a, b) => Date.parse(b.skill.createdAt) - Date.parse(a.skill.createdAt))
 
     return { popular, newest }
-  }, [users, skills, query])
+  }, [users, skills, query, filters])
 
   const newestLimit = (query ? BATCH_SIZE : SECTION_SIZE) + extraCount
 
@@ -223,7 +229,46 @@ export default function CatalogPage() {
 
       <div className={styles.catalog}>
         <h1 className={styles.visuallyHidden}>Каталог навыков</h1>
-
+        <div className={styles.activeFilters}>
+          {filters.mode !== 'all' && (
+            <Chip onRemove={() => setFilters({ ...filters, mode: 'all' })}>
+              {filters.mode === 'wantToLearn' ? 'Хочу научиться' : 'Могу научить'}
+            </Chip>
+          )}
+          {filters.gender !== null && (
+            <Chip onRemove={() => setFilters({ ...filters, gender: null })}>
+              {filters.gender === 'male' ? 'Мужской' : 'Женский'}
+            </Chip>
+          )}
+          {filters.cityIds.map((id) => (
+            <Chip
+              key={id}
+              onRemove={() =>
+                setFilters({
+                  ...filters,
+                  cityIds: filters.cityIds.filter((cityId) => cityId !== id),
+                })
+              }
+            >
+              {cityNames.get(id) ?? id}
+            </Chip>
+          ))}
+          {filters.subcategoryIds.map((id) => (
+            <Chip
+              key={`subcategory-${id}`}
+              onRemove={() =>
+                setFilters({
+                  ...filters,
+                  subcategoryIds: filters.subcategoryIds.filter(
+                    (subcategoryId) => subcategoryId !== id,
+                  ),
+                })
+              }
+            >
+              {interestNames.get(id) ?? id}
+            </Chip>
+          ))}
+        </div>
         {sections.length === 0 ? (
           <EmptyState
             title={query ? 'Ничего не найдено' : 'Нет предложений'}
