@@ -9,6 +9,7 @@ import { getPasswordStrength } from '../../model/passwordStrength'
 import { useRegistration } from '../../model/useRegistration'
 import { useToast } from '@/shared/ui/Toast'
 import styles from './Step1Account.module.css'
+import { WEAK_PASSWORDS } from '../../model/weakPasswords'
 
 export type Step1Data = {
   email: string
@@ -16,7 +17,6 @@ export type Step1Data = {
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
-const WEAK_PASSWORDS = new Set(['12345678', 'qwerty123', 'password1', 'пароль123'])
 const EMAIL_CHECK_ERROR = 'Не удалось проверить email. Проверьте соединение и попробуйте ещё раз.'
 
 export function Step1Account() {

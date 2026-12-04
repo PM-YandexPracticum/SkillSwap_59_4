@@ -255,4 +255,38 @@ describe('Step1Account', () => {
     expect(screen.getByLabelText('Email')).toHaveValue('fresh@example.com')
     expect(screen.getByLabelText('Пароль')).toHaveValue('Qwerty12!')
   })
+
+  describe('чёрный список паролей', () => {
+    it.each([
+      'qwerty123', // базовый кейс
+      'QWERTY123', // регистр не важен
+      '  qwerty123  ', // внешние пробелы не важны
+      'пароль123', // кириллица
+      'PAROL123', // транслит + регистр
+    ])('блокирует пароль «%s» с сообщением о популярном пароле', async (weak) => {
+      renderStep1()
+
+      await userEvent.type(getEmail(), 'fresh@example.com')
+      await userEvent.type(getPassword(), weak)
+      await userEvent.tab()
+
+      expect(
+        await screen.findByText('Этот пароль слишком популярный, придумайте другой'),
+      ).toBeInTheDocument()
+    })
+
+    it('пропускает пароль, который похож на слабый, но не в списке', async () => {
+      renderStep1()
+
+      await userEvent.type(getEmail(), 'fresh@example.com')
+      await userEvent.type(getPassword(), 'qwerty123456')
+      await userEvent.tab()
+
+      expect(
+        await screen.findByText(
+          'Пароль слишком простой: добавьте заглавные буквы, цифры или спецсимволы',
+        ),
+      ).toBeInTheDocument()
+    })
+  })
 })
