@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, cleanup, act } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { Step1Account } from './Step1Account'
+import { getPasswordBreachCount } from '../../api/pwnedPasswords'
 
 // --- Моки внешних зависимостей ---
 
@@ -41,6 +42,12 @@ vi.mock('@/shared/ui/Toast', () => ({
   useToast: () => ({ showToast: mockShowToast }),
 }))
 
+vi.mock('../../api/pwnedPasswords', () => ({
+  getPasswordBreachCount: vi.fn(),
+}))
+
+const mockGetBreachCount = vi.mocked(getPasswordBreachCount)
+
 // --- Хелперы ---
 
 const renderStep1 = () => render(<Step1Account />)
@@ -57,6 +64,7 @@ const typeValidData = async () => {
 
 beforeEach(() => {
   vi.clearAllMocks()
+  mockGetBreachCount.mockReset().mockResolvedValue(0)
   mockState.step1 = { email: '', password: '' }
 })
 
@@ -154,6 +162,33 @@ describe('Step1Account', () => {
     expect(
       screen.queryByText('Пароль должен содержать не менее 8 символов'),
     ).not.toBeInTheDocument()
+  })
+
+  it('показывает ошибку, если пароль найден в базе утечек', async () => {
+    mockGetBreachCount.mockResolvedValue(1523)
+
+    renderStep1()
+
+    await userEvent.type(getEmail(), 'fresh@example.com')
+    await userEvent.type(getPassword(), 'Qwerty12!')
+    await userEvent.tab()
+
+    expect(
+      await screen.findByText('Этот пароль встречался в утечках, придумайте другой'),
+    ).toBeInTheDocument()
+  })
+
+  it('не блокирует форму при ошибке проверки по базе утечек', async () => {
+    mockGetBreachCount.mockRejectedValue(new Error('network error'))
+
+    renderStep1()
+
+    await userEvent.type(getEmail(), 'fresh@example.com')
+    await userEvent.type(getPassword(), 'Qwerty12!')
+    await userEvent.tab()
+
+    expect(await screen.findByText(/надёжный пароль/i)).toBeInTheDocument()
+    expect(getSubmit()).toBeEnabled()
   })
 
   it('блокирует кнопку «Далее» на пустой форме', () => {
@@ -275,18 +310,20 @@ describe('Step1Account', () => {
       ).toBeInTheDocument()
     })
 
-    it('пропускает пароль, который похож на слабый, но не в списке', async () => {
+    it('не блокирует пароль, похожий на слабый из списка, если он проходит остальные проверки', async () => {
       renderStep1()
 
       await userEvent.type(getEmail(), 'fresh@example.com')
       await userEvent.type(getPassword(), 'qwerty123456')
       await userEvent.tab()
 
+      // список не сработал — пароль не помечен как популярный
       expect(
-        await screen.findByText(
-          'Пароль слишком простой: добавьте заглавные буквы, цифры или спецсимволы',
-        ),
-      ).toBeInTheDocument()
+        screen.queryByText('Этот пароль слишком популярный, придумайте другой'),
+      ).not.toBeInTheDocument()
+      // каскад дошёл до конца: сила в норме, утечек в моке нет — пароль принят
+      expect(await screen.findByText('Надёжный пароль')).toBeInTheDocument()
+      expect(getSubmit()).toBeEnabled()
     })
   })
 })

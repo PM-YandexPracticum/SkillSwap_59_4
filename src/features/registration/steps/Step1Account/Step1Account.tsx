@@ -10,6 +10,7 @@ import { useRegistration } from '../../model/useRegistration'
 import { useToast } from '@/shared/ui/Toast'
 import styles from './Step1Account.module.css'
 import { WEAK_PASSWORDS } from '../../model/weakPasswords'
+import { getPasswordBreachCount } from '../../api/pwnedPasswords'
 
 export type Step1Data = {
   email: string
@@ -132,13 +133,22 @@ export function Step1Account() {
               value: 8,
               message: 'Пароль должен содержать не менее 8 знаков',
             },
-            validate: (value) => {
-              if (WEAK_PASSWORDS.has(value.toLowerCase())) {
+            validate: async (value) => {
+              const normalized = value.trim().toLowerCase()
+              if (WEAK_PASSWORDS.has(normalized)) {
                 return 'Этот пароль слишком популярный, придумайте другой'
               }
               const strength = getPasswordStrength(value)
               if (strength < 3) {
                 return 'Пароль слишком простой: добавьте заглавные буквы, цифры или спецсимволы'
+              }
+              try {
+                const breachCount = await getPasswordBreachCount(value)
+                if (breachCount > 0) {
+                  return 'Этот пароль встречался в утечках, придумайте другой'
+                }
+              } catch {
+                // сеть недоступна: не блокируем форму, безопасный дефолт
               }
               return true
             },
