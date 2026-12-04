@@ -6,6 +6,7 @@ import { PasswordInput } from '@/shared/ui/PasswordInput'
 import { Button } from '@/shared/ui/Button'
 import { getPasswordStrength } from '../../model/passwordStrength'
 import { useRegistration } from '../../model/useRegistration'
+import { useToast } from '@/shared/ui/Toast'
 import styles from './Step1Account.module.css'
 
 export type Step1Data = {
@@ -27,6 +28,7 @@ async function isEmailTaken(email: string): Promise<boolean> {
 export function Step1Account() {
   const navigate = useNavigate()
   const { data, setStep1 } = useRegistration()
+  const { showToast } = useToast()
 
   const {
     register,
@@ -41,6 +43,10 @@ export function Step1Account() {
   const password = watch('password')
   const isStrong = getPasswordStrength(password) >= 3
 
+  const showUnavailable = (provider: string) => {
+    showToast({ type: 'info', message: `Регистрация через ${provider} пока недоступна` })
+  }
+
   const onSubmit = (values: Step1Data) => {
     setStep1(values)
     navigate('/register/step-2')
@@ -48,7 +54,7 @@ export function Step1Account() {
 
   return (
     <div className={styles.card}>
-      <button type="button" className={styles.social}>
+      <button type="button" className={styles.social} onClick={() => showUnavailable('Google')}>
         <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
           <path
             fill="#4285F4"
@@ -70,7 +76,7 @@ export function Step1Account() {
 
         <span>Продолжить с Google</span>
       </button>
-      <button type="button" className={styles.social}>
+      <button type="button" className={styles.social} onClick={() => showUnavailable('Apple')}>
         <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
           <path
             fill="#000000"

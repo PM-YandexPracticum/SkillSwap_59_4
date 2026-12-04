@@ -213,3 +213,29 @@
   transform: scale(1.15);
   transform-origin: center;
 }
+
+.closeButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 147px;
+  height: 48px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.closeButton:hover {
+  background: transparent;
+  opacity: 0.7;
+}
+
+.closeButton:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}

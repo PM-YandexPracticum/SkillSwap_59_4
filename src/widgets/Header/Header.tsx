@@ -12,13 +12,20 @@ import { selectSessionStatus } from '@/features/auth/model/authSlice'
 import { HeaderAuthActions } from './HeaderAuthActions'
 import { HeaderGuestActions } from './HeaderGuestActions'
 
-export function Header() {
-  const navigate = useNavigate()
+interface HeaderProps {
+  variant?: 'full' | 'auth'
+  onClose?: () => void
+  className?: string
+}
+
+export function Header({ variant = 'full', onClose, className }: HeaderProps) {
+  const isAuthMode = variant === 'auth'
   const sessionStatus = useAppSelector(selectSessionStatus)
+  const navigate = useNavigate()
   const { pathname } = useLocation()
   const [searchParams, setSearchParams] = useSearchParams()
 
-  function handleSearchChange(value: string) {
+  const handleSearchChange = (value: string) => {
     const params = new URLSearchParams(pathname === ROUTES.HOME ? searchParams : undefined)
 
     if (value) {
@@ -35,7 +42,11 @@ export function Header() {
   }
 
   return (
-    <header className={styles.header}>
+    <header
+      className={[styles.header, isAuthMode && styles.headerAuth, className]
+        .filter(Boolean)
+        .join(' ')}
+    >
       <div className={styles.left}>
         <Link onClick={() => navigate(ROUTES.HOME)} to="" className={styles.logolink}>
           <div className={styles.logodiv}>
@@ -43,34 +54,58 @@ export function Header() {
             <h1 className={styles.textlogo}>SkillSwap</h1>
           </div>
         </Link>
-        <div className={styles.buttonblock}>
-          <Link to={'#'} className={styles.textlink}>
-            О проекте
-          </Link>
-          <SkillsDropdown />
+
+        {/* Блок с "О проекте" и выпадашкой навыков показываем только в полном режиме */}
+        {!isAuthMode && (
+          <div className={styles.buttonblock}>
+            <Link to={'#'} className={styles.textlink}>
+              О проекте
+            </Link>
+            <SkillsDropdown />
+          </div>
+        )}
+      </div>
+
+      {isAuthMode ? (
+        // РЕЖИМ АВТОРИЗАЦИИ: только крестик справа
+        <div className={styles.right}>
+          <button
+            type="button"
+            className={styles.closeButton}
+            onClick={onClose}
+            aria-label="Закрыть"
+          >
+            Закрыть <span aria-hidden="true">×</span>
+          </button>
         </div>
-      </div>
-      <div className={styles.center}>
-        <div className={styles.search}>
-          <img src={SearchIcon} alt="" className={styles.searchicon} />
-          <input
-            className={styles.searchinput}
-            type="search"
-            placeholder="Искать навык"
-            aria-label="Поиск навыка"
-            value={searchParams.get('search') ?? ''}
-            onChange={(event) => handleSearchChange(event.target.value)}
-          />
-        </div>
-      </div>
-      <div className={styles.themeicon}>
-        <IconButton className={styles.iconmoon} aria-label="Добавить задачу">
-          <img src={Moon} alt="" />
-        </IconButton>
-      </div>
-      <div className={styles.right}>
-        {sessionStatus === 'authenticated' ? <HeaderAuthActions /> : <HeaderGuestActions />}
-      </div>
+      ) : (
+        // ПОЛНЫЙ РЕЖИМ: поиск, тема, кнопки
+        <>
+          <div className={styles.center}>
+            <div className={styles.search}>
+              <img src={SearchIcon} alt="" className={styles.searchicon} />
+              <input
+                className={styles.searchinput}
+                type="search"
+                placeholder="Искать навык"
+                aria-label="Поиск навыка"
+                value={searchParams.get('search') ?? ''}
+                onChange={(e) => handleSearchChange(e.target.value)}
+              />
+            </div>
+          </div>
+
+          <div className={styles.themeicon}>
+            <IconButton className={styles.iconmoon} aria-label="Переключить тему">
+              <img src={Moon} alt="" />
+            </IconButton>
+          </div>
+
+          <div className={styles.right}>
+            {sessionStatus === 'authenticated' ? <HeaderAuthActions /> : <HeaderGuestActions />}
+          </div>
+        </>
+      )}
     </header>
   )
 }

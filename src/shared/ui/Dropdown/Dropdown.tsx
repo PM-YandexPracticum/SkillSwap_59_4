@@ -10,6 +10,9 @@ export interface DropdownProps extends Omit<ButtonHTMLAttributes<HTMLButtonEleme
   children?: ReactNode
   rootClassName?: string
   panelClassName?: string
+  variant?: 'default' | 'field'
+  /** Подпись-заглушка: если label совпадает с ней — показываем её серым */
+  placeholder?: string
 }
 
 export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(function Dropdown(
@@ -20,6 +23,8 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(function Dr
     className,
     rootClassName,
     panelClassName,
+    variant = 'default',
+    placeholder,
     type = 'button',
     disabled = false,
     onClick,
@@ -30,6 +35,9 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(function Dr
   const panelId = useId()
   const rootRef = useRef<HTMLDivElement>(null)
   const [isOpen, setIsOpen] = useState(false)
+  const isField = variant === 'field'
+  const isPlaceholder =
+    isField && placeholder !== undefined && typeof label === 'string' && label === placeholder
 
   useEffect(() => {
     if (!isOpen) return
@@ -74,11 +82,15 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(function Dr
     setIsOpen((previous) => !previous)
   }
 
-  const triggerClassName = [styles.trigger, className].filter(Boolean).join(' ')
+  const triggerClassName = [styles.trigger, isField && styles.triggerField, className]
+    .filter(Boolean)
+    .join(' ')
 
   return (
     <div
-      className={[styles.root, rootClassName].filter(Boolean).join(' ')}
+      className={[styles.root, isField && styles.rootField, rootClassName]
+        .filter(Boolean)
+        .join(' ')}
       ref={rootRef}
       onBlur={(event) => {
         if (
@@ -100,7 +112,7 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(function Dr
         aria-controls={panelId}
         onClick={handleClick}
       >
-        <span>{label}</span>
+        <span className={isPlaceholder ? styles.triggerPlaceholder : undefined}>{label}</span>
 
         <span className={`${styles.arrow} ${isOpen ? styles.arrowOpen : ''}`} aria-hidden="true">
           <img src={arrowIcon} alt="" />
@@ -112,7 +124,7 @@ export const Dropdown = forwardRef<HTMLButtonElement, DropdownProps>(function Dr
         className={[styles.panel, panelClassName].filter(Boolean).join(' ')}
         hidden={!isOpen || disabled}
         role="region"
-        aria-label={panelLabel}
+        aria-label={panelLabel ?? (typeof label === 'string' ? label : undefined)}
         tabIndex={0}
       >
         {children}

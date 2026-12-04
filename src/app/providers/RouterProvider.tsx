@@ -16,6 +16,7 @@ const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
 const RegistrationPage = lazy(() => import('@/pages/RegistrationPage'))
 const Step1Account = lazy(() => import('@/features/registration/steps/Step1Account'))
 const Step2Account = lazy(() => import('@/features/registration/steps/Step2Account'))
+const Step3Account = lazy(() => import('@/features/registration/steps/Step3Account'))
 
 export function AppRouter() {
   return (
@@ -39,6 +40,7 @@ export function AppRouter() {
           <Route path={ROUTES.REGISTER} element={<RegistrationPage />}>
             <Route index element={<Step1Account />} />
             <Route path="step-2" element={<Step2Account />} />
+            <Route path="step-3" element={<Step3Account />} />
           </Route>
         </Routes>
       </Suspense>

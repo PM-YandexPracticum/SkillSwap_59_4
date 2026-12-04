@@ -52,7 +52,7 @@
 
 .submit {
   width: 100%;
-  margin-top: var(--space-md);
+  margin-top: var(--space-sm);
 }
 
 .loginLink {
@@ -70,6 +70,6 @@
 .loginLine {
   margin: 0;
   color: var(--color-text-secondary);
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-base);
   text-align: center;
 }
