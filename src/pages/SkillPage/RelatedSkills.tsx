@@ -1,3 +1,4 @@
+import { useFavorites } from '@/features/favorites/hooks/useFavorites'
 import { useState } from 'react'
 import { selectRelatedSkills } from '@/entities/skill/model/skillsSelectors'
 import { selectUsers } from '@/entities/user/model/usersSelectors'
@@ -18,7 +19,6 @@ const tagColors: Record<string, SkillTagColor> = {
   '5': 'purple',
   '6': 'yellow',
 }
-const noop = () => {}
 
 interface RelatedSkillsProps {
   skillId: string
@@ -27,6 +27,7 @@ interface RelatedSkillsProps {
 }
 
 export function RelatedSkills({ skillId, categories, cities }: RelatedSkillsProps) {
+  const { isFavorite, onFavoriteToggle } = useFavorites()
   const skills = useAppSelector((state) => selectRelatedSkills(state, skillId))
   const users = useAppSelector(selectUsers)
   const [position, setPosition] = useState(0)
@@ -67,8 +68,8 @@ export function RelatedSkills({ skillId, categories, cities }: RelatedSkillsProp
                   return name ? [name] : []
                 })}
                 skillTagColor={tagColors[skill.categoryId] ?? 'pink'}
-                isFavorite={false}
-                onFavoriteToggle={noop}
+                isFavorite={isFavorite(user.id)}
+                onFavoriteToggle={() => onFavoriteToggle(user.id)}
               />
             ))}
           </div>
