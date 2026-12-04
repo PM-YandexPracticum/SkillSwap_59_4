@@ -1,0 +1,87 @@
+.layout {
+  display: grid;
+  grid-template-columns: 324px minmax(0, 1fr);
+  gap: var(--space-md);
+  margin-block: var(--space-lg) 60px;
+}
+
+.menu,
+.panel {
+  background-color: var(--color-bg);
+  border-radius: var(--radius-md);
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: var(--space-2xl);
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  min-height: 48px;
+  padding-inline: var(--space-sm);
+  color: var(--color-text);
+  text-align: left;
+  border-radius: var(--radius-sm);
+}
+
+.menuItem:hover,
+.menuItem[aria-current='page'] {
+  background-color: var(--color-primary-hover);
+  border: 0;
+}
+
+.panel {
+  min-height: 752px;
+  padding: 60px;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: 460px 244px;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  width: 460px;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.passwordNote {
+  align-self: flex-start;
+  color: var(--color-link);
+  cursor: default;
+}
+
+.passwordNote:hover {
+  border: 0;
+}
+
+.save {
+  width: 100%;
+  margin-top: var(--space-xs);
+}
+
+.error {
+  color: var(--color-error);
+}
+
+.placeholder {
+  display: grid;
+  gap: var(--space-xs);
+}
