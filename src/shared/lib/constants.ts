@@ -31,4 +31,5 @@ export const LOCAL_STORAGE_KEYS = {
   REQUESTS: 'skillswap_requests',
   NOTIFICATIONS: 'skillswap_notifications',
   THEME: 'skillswap_theme',
+  SKILLS: 'skillswap_skills',
 } as const
