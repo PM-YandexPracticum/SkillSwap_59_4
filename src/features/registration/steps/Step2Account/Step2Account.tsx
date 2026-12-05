@@ -99,6 +99,10 @@ export function Step2Account() {
     pickerCategoryIds.includes(category.id),
   )
 
+  const selectedSubcategories = categories
+    .flatMap((category) => category.subcategories)
+    .filter((sub) => pickerSubcategoryIds.includes(sub.id))
+
   // без категорий — все подкатегории; с категориями — только их подкатегории
   const subcategoryOptions = categories
     .filter((category) => selectedCategories.length === 0 || selectedCategories.includes(category))
@@ -182,7 +186,7 @@ export function Step2Account() {
             variant="field"
             placeholder="Выберите подкатегорию"
             label={summaryLabel(
-              selectedCategories.map((category) => category.name),
+              selectedSubcategories.map((sub) => sub.name),
               'Выберите подкатегорию',
             )}
           >
