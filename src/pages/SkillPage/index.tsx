@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import { fetchCategories } from '@/api/categories'
 import { fetchCities } from '@/api/cities'
 import {
@@ -11,6 +11,7 @@ import { loadSkills } from '@/entities/skill/model/skillsSlice'
 import { selectUserById, selectUsersStatus } from '@/entities/user/model/usersSelectors'
 import { loadUsers } from '@/entities/user/model/usersSlice'
 import defaultAvatar from '@/shared/assets/icons/user-circle.svg'
+import clockIcon from '@/shared/assets/icons/clock.svg'
 import type { Category, City } from '@/shared/types'
 import { Button } from '@/shared/ui/Button'
 import { ErrorState } from '@/shared/ui/ErrorState'
@@ -20,6 +21,11 @@ import { useAppDispatch, useAppSelector } from '@/store/hooks'
 import { SkillGallery } from './SkillGallery'
 import { RelatedSkills } from './RelatedSkills'
 import styles from './SkillPage.module.css'
+import { selectCurrentUser } from '@/features/auth/model/authSlice'
+import { saveReturnUrl } from '@/features/auth/model/authUtils'
+import { createRequest, hasRequest } from '@/features/exchange/model/exchangeStorage'
+import { ROUTES } from '@/shared/lib/constants'
+import { useToast } from '@/shared/ui/Toast'
 
 const years = new Intl.NumberFormat('ru', { style: 'unit', unit: 'year', unitDisplay: 'long' })
 
@@ -37,10 +43,21 @@ type Dictionaries = { categories: Category[]; cities: City[] }
 export default function SkillPage() {
   const { id = '' } = useParams()
   const dispatch = useAppDispatch()
+  const navigate = useNavigate()
+  const location = useLocation()
+  const { showToast } = useToast()
+  const currentUser = useAppSelector(selectCurrentUser)
+  const currentUserSkills = useAppSelector((state) =>
+    selectSkillsByUserId(state, currentUser?.id ?? ''),
+  )
   const skillStatus = useAppSelector(selectSkillsStatus)
   const userStatus = useAppSelector(selectUsersStatus)
   const skill = useAppSelector((state) => selectSkillById(state, id))
   const authorId = skill?.authorId ?? ''
+  const [requestVersion, setRequestVersion] = useState(0)
+
+  const isExchangeProposed =
+    requestVersion >= 0 && Boolean(currentUser && authorId && hasRequest(currentUser.id, authorId))
   const author = useAppSelector((state) => selectUserById(state, authorId))
   const offered = useAppSelector((state) => selectSkillsByUserId(state, authorId))
   const [dictionaries, setDictionaries] = useState<Dictionaries | 'failed' | null>(null)
@@ -96,7 +113,43 @@ export default function SkillPage() {
     )
   }
   if (!dictionaries) return <Loader className={styles.status} text="Загрузка навыка" />
+  const handleExchange = () => {
+    if (!currentUser) {
+      saveReturnUrl(location.pathname + location.search)
+      navigate(ROUTES.LOGIN)
+      return
+    }
 
+    if (currentUser.id === authorId || isExchangeProposed) return
+
+    const offeredSkill = currentUserSkills[0]
+
+    if (!offeredSkill) {
+      showToast({
+        type: 'info',
+        message: 'Сначала добавьте свой навык',
+      })
+      return
+    }
+
+    try {
+      const request = createRequest(currentUser.id, authorId, offeredSkill.id, skill.id)
+
+      if (!request) return
+
+      setRequestVersion((previous) => previous + 1)
+
+      showToast({
+        type: 'success',
+        message: `Вы предложили обмен: ${skill.title}`,
+      })
+    } catch {
+      showToast({
+        type: 'error',
+        message: 'Не удалось предложить обмен',
+      })
+    }
+  }
   const { categories, cities } = dictionaries
   const category = categories.find((item) => item.id === skill.categoryId)
   const subcategory = category?.subcategories.find((item) => item.id === skill.subcategoryId)
@@ -151,8 +204,20 @@ export default function SkillPage() {
             {[category?.name, subcategory?.name].filter(Boolean).join(' / ')}
           </p>
           <p className={styles.description}>{skill.description}</p>
-          <Button className={styles.exchange} disabled>
-            Предложить обмен
+          <Button
+            className={styles.exchange}
+            variant={isExchangeProposed ? 'outline' : 'primary'}
+            disabled={isExchangeProposed || currentUser?.id === authorId}
+            onClick={handleExchange}
+          >
+            {isExchangeProposed ? (
+              <>
+                <img src={clockIcon} alt="" width={20} height={20} />
+                Обмен предложен
+              </>
+            ) : (
+              'Предложить обмен'
+            )}
           </Button>
         </div>
         {skill.imageUrls.length > 0 && (

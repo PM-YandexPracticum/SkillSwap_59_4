@@ -10,11 +10,12 @@ import { fetchSkills } from '@/api/skills'
 import { fetchUsers } from '@/api/users'
 import skills, { loadSkills } from '@/entities/skill/model/skillsSlice'
 import users, { loadUsers } from '@/entities/user/model/usersSlice'
-import { ROUTES } from '@/shared/lib/constants'
+import { LOCAL_STORAGE_KEYS, ROUTES } from '@/shared/lib/constants'
 import type { Skill, User } from '@/shared/types'
 import SkillPage from './index'
 import authReducer from '@/features/auth/model/authSlice'
 import favoritesReducer from '@/features/favorites/model/favoritesSlice'
+import { ToastProvider } from '@/shared/ui/Toast'
 
 vi.mock('@/api/categories', () => ({ fetchCategories: vi.fn() }))
 vi.mock('@/api/cities', () => ({ fetchCities: vi.fn() }))
@@ -62,11 +63,14 @@ function makeStore() {
 function openSkill(id: string, store = makeStore()) {
   return render(
     <Provider store={store}>
-      <MemoryRouter initialEntries={[`/skill/${id}`]}>
-        <Routes>
-          <Route path={ROUTES.SKILL} element={<SkillPage />} />
-        </Routes>
-      </MemoryRouter>
+      <ToastProvider>
+        <MemoryRouter initialEntries={[`/skill/${id}`]}>
+          <Routes>
+            <Route path={ROUTES.SKILL} element={<SkillPage />} />
+            <Route path={ROUTES.LOGIN} element={<h1>Вход</h1>} />
+          </Routes>
+        </MemoryRouter>
+      </ToastProvider>
     </Provider>,
   )
 }
@@ -109,7 +113,7 @@ it('при прямом открытии загружает навык, авто
     expect(screen.getByText(skill.description)).toBeInTheDocument()
     expect(within(screen.getByRole('complementary')).getByText(skill.title)).toBeInTheDocument()
     expect(screen.getByText('Йога')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Предложить обмен' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Предложить обмен' })).toBeEnabled()
   } finally {
     vi.useRealTimers()
   }
@@ -220,4 +224,131 @@ it('при единственном навыке показывает пусто
   expect(section.getByRole('heading', { name: 'Пока нет похожих предложений' })).toBeVisible()
   expect(section.queryByRole('link', { name: 'Подробнее' })).not.toBeInTheDocument()
   expect(section.queryByRole('button')).not.toBeInTheDocument()
+})
+it('перенаправляет гостя на страницу входа и сохраняет URL', async () => {
+  localStorage.removeItem(LOCAL_STORAGE_KEYS.AUTH_USER)
+  localStorage.removeItem(LOCAL_STORAGE_KEYS.RETURN_URL)
+
+  const user = userEvent.setup()
+  openSkill(skill.id)
+
+  await user.click(await screen.findByRole('button', { name: 'Предложить обмен' }))
+
+  expect(await screen.findByRole('heading', { name: 'Вход' })).toBeInTheDocument()
+
+  expect(localStorage.getItem(LOCAL_STORAGE_KEYS.RETURN_URL)).toBe(`/skill/${skill.id}`)
+})
+it('создаёт предложение обмена со всеми ID и статусом pending', async () => {
+  const currentUser = {
+    ...author,
+    id: 'user-10',
+    name: 'Анна',
+    email: 'anna@example.test',
+  }
+
+  const offeredSkill: Skill = {
+    ...skill,
+    id: 'skill-43',
+    authorId: currentUser.id,
+    title: 'Йога',
+  }
+
+  localStorage.removeItem(LOCAL_STORAGE_KEYS.REQUESTS)
+
+  localStorage.setItem(
+    LOCAL_STORAGE_KEYS.AUTH_USER,
+    JSON.stringify({
+      id: currentUser.id,
+      name: currentUser.name,
+      email: currentUser.email,
+      avatarUrl: currentUser.avatarUrl,
+      token: 'test-token',
+    }),
+  )
+
+  vi.mocked(fetchUsers).mockResolvedValue([author, currentUser])
+  vi.mocked(fetchSkills).mockResolvedValue([skill, offeredSkill])
+
+  const user = userEvent.setup()
+  openSkill(skill.id)
+
+  await user.click(await screen.findByRole('button', { name: 'Предложить обмен' }))
+
+  expect(await screen.findByRole('button', { name: 'Обмен предложен' })).toBeDisabled()
+
+  const requests = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEYS.REQUESTS) ?? '[]')
+
+  expect(requests).toHaveLength(1)
+
+  expect(requests[0]).toMatchObject({
+    id: expect.any(String),
+    fromUserId: currentUser.id,
+    toUserId: author.id,
+    offeredSkillId: offeredSkill.id,
+    requestedSkillId: skill.id,
+    status: 'pending',
+  })
+
+  expect(await screen.findByText(`Вы предложили обмен: ${skill.title}`)).toBeInTheDocument()
+
+  localStorage.removeItem(LOCAL_STORAGE_KEYS.AUTH_USER)
+  localStorage.removeItem(LOCAL_STORAGE_KEYS.REQUESTS)
+})
+it('не создаёт повторное предложение и сохраняет состояние после повторного открытия страницы', async () => {
+  const currentUser = {
+    ...author,
+    id: 'user-10',
+    name: 'Анна',
+    email: 'anna@example.test',
+  }
+
+  const offeredSkill: Skill = {
+    ...skill,
+    id: 'skill-43',
+    authorId: currentUser.id,
+    title: 'Йога',
+  }
+
+  localStorage.removeItem(LOCAL_STORAGE_KEYS.REQUESTS)
+
+  localStorage.setItem(
+    LOCAL_STORAGE_KEYS.AUTH_USER,
+    JSON.stringify({
+      id: currentUser.id,
+      name: currentUser.name,
+      email: currentUser.email,
+      avatarUrl: currentUser.avatarUrl,
+      token: 'test-token',
+    }),
+  )
+
+  vi.mocked(fetchUsers).mockResolvedValue([author, currentUser])
+  vi.mocked(fetchSkills).mockResolvedValue([skill, offeredSkill])
+
+  const user = userEvent.setup()
+  const { unmount } = openSkill(skill.id)
+
+  await user.click(await screen.findByRole('button', { name: 'Предложить обмен' }))
+
+  const button = await screen.findByRole('button', {
+    name: 'Обмен предложен',
+  })
+
+  expect(button).toBeDisabled()
+
+  await user.click(button)
+
+  const requests = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEYS.REQUESTS) ?? '[]')
+
+  expect(requests).toHaveLength(1)
+
+  unmount()
+  openSkill(skill.id)
+
+  expect(await screen.findByRole('button', { name: 'Обмен предложен' })).toBeDisabled()
+
+  expect(JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEYS.REQUESTS) ?? '[]')).toHaveLength(1)
+
+  localStorage.removeItem(LOCAL_STORAGE_KEYS.AUTH_USER)
+  localStorage.removeItem(LOCAL_STORAGE_KEYS.REQUESTS)
 })

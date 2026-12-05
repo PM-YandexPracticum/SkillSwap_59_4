@@ -111,7 +111,8 @@
 
 .details .exchange:disabled {
   color: var(--color-text);
-  background-color: var(--color-primary);
+  background-color: var(--color-bg);
+  border-color: var(--color-primary);
 }
 
 .gallery {
