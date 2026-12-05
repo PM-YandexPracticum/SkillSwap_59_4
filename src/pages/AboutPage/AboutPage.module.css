@@ -1,0 +1,23 @@
+.about {
+  max-width: var(--width-desktop);
+  margin: 0 auto;
+  padding: var(--space-md) var(--space-2xl) var(--space-2xl);
+  background: var(--color-bg-main);
+}
+
+.title {
+  margin-bottom: var(--space-md);
+  font-size: var(--font-size-2xl);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-sm);
+  list-style: none;
+  align-items: start;
+}
+
+.item {
+  display: block;
+}

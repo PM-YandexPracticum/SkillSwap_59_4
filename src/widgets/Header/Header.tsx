@@ -58,7 +58,7 @@ export function Header({ variant = 'full', onClose, className }: HeaderProps) {
         {/* Блок с "О проекте" и выпадашкой навыков показываем только в полном режиме */}
         {!isAuthMode && (
           <div className={styles.buttonblock}>
-            <Link to={'#'} className={styles.textlink}>
+            <Link to={ROUTES.ABOUT} className={styles.textlink}>
               О проекте
             </Link>
             <SkillsDropdown />
