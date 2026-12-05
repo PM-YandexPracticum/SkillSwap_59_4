@@ -1,0 +1,9 @@
+.page {
+  box-sizing: border-box;
+  width: 1136px;
+  max-width: 100%;
+  margin: 16px auto 56px;
+  padding: 60px;
+  background: var(--color-bg);
+  border-radius: var(--radius-sm);
+}
