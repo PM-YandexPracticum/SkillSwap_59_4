@@ -7,6 +7,7 @@ import { Loader } from '@/shared/ui/Loader'
 
 // Lazy-загрузка страниц — каждая страница грузится только при переходе на неё
 const CatalogPage = lazy(() => import('@/pages/CatalogPage'))
+const AllSkillsPage = lazy(() => import('@/pages/AllSkillsPage'))
 const SkillPage = lazy(() => import('@/pages/SkillPage'))
 const ProfilePage = lazy(() => import('@/pages/ProfilePage'))
 const FavoritesPage = lazy(() => import('@/pages/FavoritesPage'))
@@ -25,6 +26,7 @@ export function AppRouter() {
         <Routes>
           <Route element={<AppLayout />}>
             <Route path={ROUTES.HOME} element={<CatalogPage />} />
+            <Route path={ROUTES.ALL_SKILLS} element={<AllSkillsPage />} />
             <Route path={ROUTES.SKILL} element={<SkillPage />} />
             <Route path={ROUTES.FAVORITES} element={<FavoritesPage />} />
 
