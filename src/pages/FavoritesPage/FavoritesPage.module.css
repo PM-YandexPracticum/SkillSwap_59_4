@@ -1,0 +1,38 @@
+.layout {
+  display: grid;
+  grid-template-columns: 324px 1020px;
+  align-items: start;
+  gap: var(--space-md);
+  width: 100%;
+  padding-block: var(--space-lg) var(--space-2xl);
+}
+
+.content {
+  display: flex;
+  grid-column: 2;
+  flex-direction: column;
+  gap: var(--space-md);
+  width: 1020px;
+  min-height: 368px;
+}
+
+.heading {
+  font-size: 32px;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 324px);
+  gap: var(--space-md);
+}
+
+.emptyLayout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  width: 100%;
+  min-height: 368px;
+  padding-block: var(--space-lg) var(--space-2xl);
+}
