@@ -3,12 +3,16 @@ import { useNavigate } from 'react-router-dom'
 import { useRegistration } from '../../model/useRegistration'
 import { fetchCategories } from '@/api/categories'
 import type { Category } from '@/shared/types'
+import type { Step3Data } from '../../model/RegistrationProvider'
 import { Input } from '@/shared/ui/Input'
 import { Select } from '@/shared/ui/Select'
 import { Textarea } from '@/shared/ui/Textarea'
 import { ImageInput } from '@/shared/ui/ImageInput'
 import { Button } from '@/shared/ui/Button'
 import styles from './Step3Account.module.css'
+
+const TITLE_MIN = 2
+const DESCRIPTION_MIN = 10
 
 export function Step3Account() {
   const { data, setStep3 } = useRegistration()
@@ -25,12 +29,25 @@ export function Step3Account() {
 
   const [categories, setCategories] = useState<Category[]>([])
   const [categoriesError, setCategoriesError] = useState(false)
+  const [errors, setErrors] = useState<Record<string, string>>({})
 
   useEffect(() => {
     fetchCategories()
       .then(setCategories)
       .catch(() => setCategoriesError(true))
   }, [])
+
+  const update = (patch: Partial<Step3Data>) => {
+    setStep3(patch)
+    setErrors((prev) => {
+      const keysToClear = Object.keys(patch) as (keyof typeof prev)[]
+      if (!keysToClear.some((key) => prev[key])) return prev
+
+      const next = { ...prev }
+      keysToClear.forEach((key) => delete next[key])
+      return next
+    })
+  }
 
   const subcategoryOptions = categories.flatMap((c) =>
     (c.subcategories ?? []).map((sub) => ({
@@ -42,18 +59,39 @@ export function Step3Account() {
 
   const handleCategoryChange = (categoryId: string) => {
     // при ручной смене категории сбрасываем подкатегорию
-    setStep3({ categoryId, subcategoryId: '' })
+    update({ categoryId, subcategoryId: '' })
   }
 
   const handleSubcategoryChange = (subcategoryId: string) => {
     const parent = categories.find((c) =>
       (c.subcategories ?? []).some((sub) => sub.id === subcategoryId),
     )
-    setStep3({ subcategoryId, categoryId: parent?.id ?? '' })
+    update({ subcategoryId, categoryId: parent?.id ?? '' })
+  }
+
+  const validate = (): boolean => {
+    const next: Record<string, string> = {}
+
+    if (step3.title.trim().length < TITLE_MIN) {
+      next.title = 'Укажите название навыка'
+    }
+    if (!step3.categoryId) {
+      next.categoryId = 'Выберите категорию'
+    }
+    if (!step3.subcategoryId) {
+      next.subcategoryId = 'Выберите подкатегорию'
+    }
+    if (step3.description.trim().length < DESCRIPTION_MIN) {
+      next.description = `Описание должно быть не короче ${DESCRIPTION_MIN} символов`
+    }
+
+    setErrors(next)
+    return Object.keys(next).length === 0
   }
 
   const handleContinue = () => {
-    // валидация появится на шаге 2
+    // шаг 3: при прохождении валидации откроется модалка
+    validate()
   }
 
   return (
@@ -62,7 +100,8 @@ export function Step3Account() {
         label="Название навыка"
         placeholder="Введите название вашего навыка"
         value={step3.title}
-        onChange={(event) => setStep3({ title: event.target.value })}
+        onChange={(event) => update({ title: event.target.value })}
+        error={errors.title}
       />
 
       <Select
@@ -71,6 +110,7 @@ export function Step3Account() {
         options={categories.map((c) => ({ value: c.id, label: c.name }))}
         value={step3.categoryId}
         onChange={handleCategoryChange}
+        error={errors.categoryId}
       />
 
       <Select
@@ -79,16 +119,18 @@ export function Step3Account() {
         options={subcategoryOptions}
         value={step3.subcategoryId}
         onChange={handleSubcategoryChange}
+        error={errors.subcategoryId}
       />
 
       <Textarea
         label="Описание"
         placeholder="Коротко опишите, чему можете научить"
         value={step3.description}
-        onChange={(event) => setStep3({ description: event.target.value })}
+        onChange={(event) => update({ description: event.target.value })}
+        error={errors.description}
       />
 
-      <ImageInput value={step3.images} onChange={(images) => setStep3({ images })} multiple />
+      <ImageInput value={step3.images} onChange={(images) => update({ images })} multiple />
 
       {categoriesError && (
         <p className={styles.error} role="alert">
