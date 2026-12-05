@@ -9,6 +9,7 @@ import { Select } from '@/shared/ui/Select'
 import { Textarea } from '@/shared/ui/Textarea'
 import { ImageInput } from '@/shared/ui/ImageInput'
 import { Button } from '@/shared/ui/Button'
+import { OfferModal } from './OfferModal'
 import styles from './Step3Account.module.css'
 
 const TITLE_MIN = 2
@@ -30,6 +31,7 @@ export function Step3Account() {
   const [categories, setCategories] = useState<Category[]>([])
   const [categoriesError, setCategoriesError] = useState(false)
   const [errors, setErrors] = useState<Record<string, string>>({})
+  const [isModalOpen, setIsModalOpen] = useState(false)
 
   useEffect(() => {
     fetchCategories()
@@ -55,6 +57,11 @@ export function Step3Account() {
       label: sub.name,
       categoryId: c.id,
     })),
+  )
+
+  const selectedCategory = categories.find((c) => c.id === step3.categoryId)
+  const selectedSubcategory = selectedCategory?.subcategories.find(
+    (sub) => sub.id === step3.subcategoryId,
   )
 
   const handleCategoryChange = (categoryId: string) => {
@@ -90,8 +97,14 @@ export function Step3Account() {
   }
 
   const handleContinue = () => {
-    // шаг 3: при прохождении валидации откроется модалка
-    validate()
+    if (validate()) {
+      setIsModalOpen(true)
+    }
+  }
+
+  const handleDone = () => {
+    // шаг 4: сохранение навыка и пользователя
+    console.log('Сохраняем навык и пользователя...')
   }
 
   return (
@@ -144,6 +157,17 @@ export function Step3Account() {
         </Button>
         <Button onClick={handleContinue}>Продолжить</Button>
       </div>
+
+      <OfferModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        categoryName={selectedCategory?.name ?? ''}
+        subcategoryName={selectedSubcategory?.name ?? ''}
+        title={step3.title}
+        description={step3.description}
+        images={step3.images}
+        onDone={handleDone}
+      />
     </div>
   )
 }
