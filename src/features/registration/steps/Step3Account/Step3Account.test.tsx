@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { configureStore } from '@reduxjs/toolkit'
 import { Provider } from 'react-redux'
 import { Step3Account } from './Step3Account'
@@ -27,14 +27,22 @@ vi.mock('@/features/auth/model/authSlice', () => ({
 vi.mock('@/entities/skill/model/skillsSlice', () => ({
   skillCreated: vi.fn((skill: unknown) => ({ type: 'skills/skillCreated', payload: skill })),
 }))
-vi.mock('./OfferModal', () => ({
+vi.mock('../../ui/OfferModal', () => ({
   OfferModal: ({ isOpen, onDone }: { isOpen: boolean; onDone: () => void }) =>
-    isOpen ? <button onClick={onDone}>Подтвердить предложение</button> : null,
+    isOpen ? <button onClick={onDone}>Готово</button> : null,
 }))
-vi.mock('./CreatedModal', () => ({
-  CreatedModal: ({ isOpen }: { isOpen: boolean }) =>
-    isOpen ? <p>Ваше предложение опубликовано</p> : null,
-}))
+
+// Стаб главной страницы: после «Готово» Step3Account переходит на ROUTES.HOME
+// с state.showCreatedModal — там и показывается CreatedModal.
+// Проверяем именно этот контракт, а не сам CreatedModal (он покрыт своим тестом).
+function HomeStub() {
+  const { state } = useLocation()
+  return (state as { showCreatedModal?: boolean } | null)?.showCreatedModal ? (
+    <p>Ваше предложение создано</p>
+  ) : (
+    <p>Главная страница</p>
+  )
+}
 
 const categories: Category[] = [
   {
@@ -77,7 +85,10 @@ const renderStep3 = (step2: Partial<Step2Data> = emptyStep2, step3?: Partial<Ste
       <MemoryRouter initialEntries={['/register/step-3']}>
         <RegistrationProvider>
           <Seed step2={step2} step3={step3} />
-          <Step3Account />
+          <Routes>
+            <Route path="/register/step-3" element={<Step3Account />} />
+            <Route path="/" element={<HomeStub />} />
+          </Routes>
         </RegistrationProvider>
       </MemoryRouter>
     </Provider>,
@@ -105,9 +116,7 @@ describe('Step3Account > валидация', () => {
     expect(screen.getByText('Выберите категорию', { selector: 'p' })).toBeInTheDocument()
     expect(screen.getByText('Выберите подкатегорию', { selector: 'p' })).toBeInTheDocument()
     expect(screen.getByText('Описание должно быть не короче 10 символов')).toBeInTheDocument()
-    expect(
-      screen.queryByRole('button', { name: 'Подтвердить предложение' }),
-    ).not.toBeInTheDocument()
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 
   it('сбрасывает ошибку поля при исправлении значения', async () => {
@@ -136,7 +145,7 @@ describe('Step3Account > завершение регистрации', () => {
 
     await fillValidForm()
     await userEvent.click(screen.getByRole('button', { name: 'Продолжить' }))
-    await userEvent.click(screen.getByRole('button', { name: 'Подтвердить предложение' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Готово' }))
 
     await waitFor(() => expect(mockRegisterAndSignIn).toHaveBeenCalledTimes(1))
     expect(mockRegisterAndSignIn.mock.calls[0][0]).toMatchObject({
@@ -145,7 +154,7 @@ describe('Step3Account > завершение регистрации', () => {
     })
   })
 
-  it('создаёт навык и показывает модалку «Ваше предложение»', async () => {
+  it('создаёт навык, сохраняет его и переводит на главную с модалкой', async () => {
     renderStep3(emptyStep2, {
       categoryId: 'music',
       subcategoryId: 'guitar',
@@ -154,9 +163,10 @@ describe('Step3Account > завершение регистрации', () => {
 
     await fillValidForm()
     await userEvent.click(screen.getByRole('button', { name: 'Продолжить' }))
-    await userEvent.click(screen.getByRole('button', { name: 'Подтвердить предложение' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Готово' }))
 
-    expect(await screen.findByText('Ваше предложение опубликовано')).toBeInTheDocument()
+    // навигация на главную с state.showCreatedModal — модалку рендерит HomeStub
+    expect(await screen.findByText('Ваше предложение создано')).toBeInTheDocument()
 
     await waitFor(() =>
       expect(saveCreatedSkill).toHaveBeenCalledWith(
@@ -189,10 +199,10 @@ describe('Step3Account > завершение регистрации', () => {
     renderStep3(emptyStep2, { categoryId: 'music', subcategoryId: 'guitar' })
     await fillValidForm()
     await userEvent.click(screen.getByRole('button', { name: 'Продолжить' }))
-    await userEvent.click(screen.getByRole('button', { name: 'Подтвердить предложение' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Готово' }))
 
     expect(await screen.findByText('Этот email уже зарегистрирован')).toBeInTheDocument()
-    expect(screen.queryByText('Ваше предложение опубликовано')).not.toBeInTheDocument()
+    expect(screen.queryByText('Ваше предложение создано')).not.toBeInTheDocument()
     expect(saveCreatedSkill).not.toHaveBeenCalled()
   })
 
@@ -204,7 +214,7 @@ describe('Step3Account > завершение регистрации', () => {
     renderStep3(emptyStep2, { categoryId: 'music', subcategoryId: 'guitar' })
     await fillValidForm()
     await userEvent.click(screen.getByRole('button', { name: 'Продолжить' }))
-    await userEvent.click(screen.getByRole('button', { name: 'Подтвердить предложение' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Готово' }))
 
     expect(await screen.findByText('Не удалось сохранить. Попробуйте позже')).toBeInTheDocument()
   })
