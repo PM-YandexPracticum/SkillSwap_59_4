@@ -26,6 +26,7 @@ import { saveReturnUrl } from '@/features/auth/model/authUtils'
 import { createRequest, hasRequest } from '@/features/exchange/model/exchangeStorage'
 import { ROUTES } from '@/shared/lib/constants'
 import { useToast } from '@/shared/ui/Toast'
+import { addNotification } from '@/entities/notification/model/notificationStorage'
 
 const years = new Intl.NumberFormat('ru', { style: 'unit', unit: 'year', unitDisplay: 'long' })
 
@@ -136,6 +137,15 @@ export default function SkillPage() {
       const request = createRequest(currentUser.id, authorId, offeredSkill.id, skill.id)
 
       if (!request) return
+
+      addNotification(currentUser.id, {
+        id: request.id,
+        requestId: request.id,
+        title: `Вы предложили обмен: ${skill.title}`,
+        message: 'Ожидайте ответа пользователя',
+        createdAt: request.createdAt,
+        isRead: false,
+      })
 
       setRequestVersion((previous) => previous + 1)
 

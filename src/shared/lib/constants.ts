@@ -29,5 +29,6 @@ export const LOCAL_STORAGE_KEYS = {
   MOCK_PROFILE_PREFIX: 'skillswap_mock_profile:',
   FAVORITES: 'skillswap_favorites',
   REQUESTS: 'skillswap_requests',
+  NOTIFICATIONS: 'skillswap_notifications',
   THEME: 'skillswap_theme',
 } as const
