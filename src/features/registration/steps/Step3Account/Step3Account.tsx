@@ -64,18 +64,19 @@ export function Step3Account() {
     })
   }
 
-  const subcategoryOptions = categories.flatMap((c) =>
-    (c.subcategories ?? []).map((sub) => ({
-      value: sub.id,
-      label: sub.name,
-      categoryId: c.id,
-    })),
-  )
-
   const selectedCategory = categories.find((c) => c.id === step3.categoryId)
+
   const selectedSubcategory = selectedCategory?.subcategories.find(
     (sub) => sub.id === step3.subcategoryId,
   )
+
+  // подкатегории привязаны к выбранной категории
+  const subcategoryOptions =
+    selectedCategory?.subcategories.map((sub) => ({
+      value: sub.id,
+      label: sub.name,
+      categoryId: selectedCategory.id,
+    })) ?? []
 
   const handleCategoryChange = (categoryId: string) => {
     // при ручной смене категории сбрасываем подкатегорию
@@ -83,10 +84,8 @@ export function Step3Account() {
   }
 
   const handleSubcategoryChange = (subcategoryId: string) => {
-    const parent = categories.find((c) =>
-      (c.subcategories ?? []).some((sub) => sub.id === subcategoryId),
-    )
-    update({ subcategoryId, categoryId: parent?.id ?? '' })
+    if (!selectedCategory) return
+    update({ subcategoryId, categoryId: selectedCategory.id })
   }
 
   const validate = (): boolean => {
@@ -132,7 +131,7 @@ export function Step3Account() {
           gender: data.step2.gender === '' ? 'unspecified' : data.step2.gender,
           cityId: data.step2.cityId,
           description: step3.description.trim(),
-          interestIds: [],
+          interestIds: [...new Set(data.step2.wantedSkills.map((w) => w.subcategoryId))],
         }),
       )
 
