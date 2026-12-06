@@ -8,6 +8,9 @@ export const ROUTES = {
   CREATE: '/create',
   LOGIN: '/login',
   REGISTER: '/register',
+  REGISTRATION_STEP_1: '/register/step-1',
+  REGISTRATION_STEP_2: '/register/step-2',
+  REGISTRATION_STEP_3: '/register/step-3',
 } as const
 
 export const SKILL_CATEGORIES = [

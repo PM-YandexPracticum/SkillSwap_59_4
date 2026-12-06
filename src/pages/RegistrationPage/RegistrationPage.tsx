@@ -3,12 +3,13 @@ import { RegistrationProvider } from '@/features/registration/model/Registration
 import { ROUTES } from '@/shared/lib/constants'
 import lightBulb from '@/shared/assets/icons/light-bulb.svg'
 import userInfo from '@/shared/assets/icons/user-info.svg'
+import schoolBoard from '@/shared/assets/icons/school-board.svg'
 import styles from './RegistrationPage.module.css'
 import { Header } from '@/widgets/Header/Header'
 
 const stepFromPath = (pathname: string) => {
-  if (pathname.includes('/step-2')) return 2
-  if (pathname.includes('/step-3')) return 3
+  const match = pathname.match(/\/step-(\d)(?:\/|$)/)
+  if (match) return Number(match[1])
   return 1
 }
 
@@ -24,9 +25,9 @@ const WELCOME: Record<number, { image: string; title: string; text: string }> = 
     text: 'Это поможет другим людям лучше вас узнать, чтобы выбрать для обмена',
   },
   3: {
-    image: userInfo,
-    title: 'Расскажите немного о себе',
-    text: 'Это поможет другим людям лучше вас узнать, чтобы выбрать для обмена',
+    image: schoolBoard,
+    title: 'Укажите, чем вы готовы поделиться',
+    text: 'Так другие люди смогут увидеть ваши предложения и предложить вам обмен!',
   },
 }
 
@@ -34,7 +35,7 @@ export function RegistrationPage() {
   const navigate = useNavigate()
   const { pathname } = useLocation()
   const step = stepFromPath(pathname)
-  const welcome = WELCOME[step]
+  const welcome = WELCOME[step] ?? WELCOME[1]
 
   return (
     <RegistrationProvider>

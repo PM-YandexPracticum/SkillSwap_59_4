@@ -1,6 +1,6 @@
 import { useFavorites } from '@/features/favorites/hooks/useFavorites'
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { fetchCategories } from '@/api/categories'
 import { fetchCities } from '@/api/cities'
 import { loadUsers } from '@/entities/user/model/usersSlice'
@@ -25,6 +25,7 @@ import { ErrorState } from '@/shared/ui/ErrorState'
 import type { Category, City } from '@/shared/types'
 import { CatalogLoadMore } from './CatalogLoadMore'
 import { matchesFilters, readFilters, writeFilters } from './catalogFilters'
+import { CreatedModal } from '@/features/registration/ui/CreatedModal'
 import styles from './CatalogPage.module.css'
 
 const SECTION_SIZE = 3
@@ -73,6 +74,8 @@ export default function CatalogPage() {
   const dispatch = useAppDispatch()
   const { isFavorite, onFavoriteToggle } = useFavorites()
   const [searchParams, setSearchParams] = useSearchParams()
+  const location = useLocation()
+  const navigate = useNavigate()
   const query = (searchParams.get('search') ?? '').trim().toLowerCase()
 
   const users = useAppSelector(selectUsers)
@@ -90,6 +93,21 @@ export default function CatalogPage() {
   const [dictionaries, setDictionaries] = useState<DictionariesState>({ status: 'loading' })
   const [dictionaryAttempt, setDictionaryAttempt] = useState(0)
   const [extraCount, setExtraCount] = useState(0)
+  const [isCreatedModalOpen, setIsCreatedModalOpen] = useState(
+    Boolean(location.state?.showCreatedModal),
+  )
+
+  const closeCreatedModal = useCallback(() => {
+    setIsCreatedModalOpen(false)
+    navigate(location.pathname, { replace: true, state: null })
+  }, [location.pathname, navigate])
+
+  // Страховка: если модалку закрыли не через «Готово» (например, Escape), state всё равно стираем
+  useEffect(() => {
+    if (!isCreatedModalOpen && location.state?.showCreatedModal) {
+      navigate(location.pathname, { replace: true, state: null })
+    }
+  }, [isCreatedModalOpen, location.pathname, location.state, navigate])
 
   const loadMore = useCallback(() => {
     setExtraCount((count) => count + BATCH_SIZE)
@@ -305,6 +323,8 @@ export default function CatalogPage() {
           <CatalogLoadMore key={`${query}:${extraCount}`} onLoadMore={loadMore} />
         )}
       </div>
+
+      <CreatedModal isOpen={isCreatedModalOpen} onFinish={closeCreatedModal} />
     </div>
   )
 }

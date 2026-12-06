@@ -17,8 +17,7 @@ import { Select } from '@/shared/ui/Select'
 import { Textarea } from '@/shared/ui/Textarea'
 import { ImageInput } from '@/shared/ui/ImageInput'
 import { Button } from '@/shared/ui/Button'
-import { OfferModal } from './OfferModal'
-import { CreatedModal } from './CreatedModal'
+import { OfferModal } from '../../ui/OfferModal'
 import styles from './Step3Account.module.css'
 
 const TITLE_MIN = 2
@@ -29,7 +28,6 @@ export function Step3Account() {
   const navigate = useNavigate()
   const dispatch = useDispatch<AppDispatch>()
 
-  // Безопасное получение данных шага 3
   const step3 = data.step3 ?? {
     title: '',
     categoryId: '',
@@ -42,7 +40,6 @@ export function Step3Account() {
   const [categoriesError, setCategoriesError] = useState(false)
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [isModalOpen, setIsModalOpen] = useState(false)
-  const [isCreatedOpen, setIsCreatedOpen] = useState(false)
   const [isSaving, setIsSaving] = useState(false)
   const [saveError, setSaveError] = useState('')
 
@@ -70,22 +67,29 @@ export function Step3Account() {
     (sub) => sub.id === step3.subcategoryId,
   )
 
-  // подкатегории привязаны к выбранной категории
-  const subcategoryOptions =
-    selectedCategory?.subcategories.map((sub) => ({
-      value: sub.id,
-      label: sub.name,
-      categoryId: selectedCategory.id,
-    })) ?? []
+  const subcategoryOptions = selectedCategory
+    ? selectedCategory.subcategories.map((sub) => ({
+        value: sub.id,
+        label: sub.name,
+        categoryId: selectedCategory.id,
+      }))
+    : categories.flatMap((category) =>
+        category.subcategories.map((sub) => ({
+          value: sub.id,
+          label: sub.name,
+          categoryId: category.id,
+        })),
+      )
 
   const handleCategoryChange = (categoryId: string) => {
-    // при ручной смене категории сбрасываем подкатегорию
     update({ categoryId, subcategoryId: '' })
   }
 
   const handleSubcategoryChange = (subcategoryId: string) => {
-    if (!selectedCategory) return
-    update({ subcategoryId, categoryId: selectedCategory.id })
+    const option = subcategoryOptions.find((opt) => opt.value === subcategoryId)
+    if (!option) return
+
+    update({ subcategoryId, categoryId: option.categoryId })
   }
 
   const validate = (): boolean => {
@@ -151,8 +155,13 @@ export function Step3Account() {
       dispatch(skillCreated(skill))
 
       setIsModalOpen(false)
-      setIsCreatedOpen(true)
+
+      navigate(ROUTES.HOME, {
+        state: { showCreatedModal: true },
+        replace: true,
+      })
     } catch (error) {
+      console.error('handleDone: ошибка:', error)
       setIsModalOpen(false)
       if (error instanceof EmailTakenError) {
         setSaveError(error.message)
@@ -176,7 +185,7 @@ export function Step3Account() {
 
       <Select
         label="Категория навыка"
-        placeholder="Выберите категорию"
+        placeholder="Выберите категорию навыка"
         options={categories.map((c) => ({ value: c.id, label: c.name }))}
         value={step3.categoryId}
         onChange={handleCategoryChange}
@@ -185,23 +194,24 @@ export function Step3Account() {
 
       <Select
         label="Подкатегория навыка"
-        placeholder="Выберите подкатегорию"
+        placeholder="Выберите подкатегорию навыка"
         options={subcategoryOptions}
         value={step3.subcategoryId}
         onChange={handleSubcategoryChange}
         error={errors.subcategoryId}
       />
-
-      <Textarea
-        label="Описание"
-        placeholder="Коротко опишите, чему можете научить"
-        value={step3.description}
-        onChange={(event) => update({ description: event.target.value })}
-        error={errors.description}
-      />
-
-      <ImageInput value={step3.images} onChange={(images) => update({ images })} multiple />
-
+      <div className={styles.description}>
+        <Textarea
+          label="Описание"
+          placeholder="Коротко опишите, чему можете научить"
+          value={step3.description}
+          onChange={(event) => update({ description: event.target.value })}
+          error={errors.description}
+        />
+      </div>
+      <div className={styles.upload}>
+        <ImageInput value={step3.images} onChange={(images) => update({ images })} multiple />
+      </div>
       {categoriesError && (
         <p className={styles.error} role="alert">
           Не удалось загрузить категории. Попробуйте позже.
@@ -215,7 +225,12 @@ export function Step3Account() {
       )}
 
       <div className={styles.actions}>
-        <Button variant="outline" onClick={() => navigate('/register/step-2')}>
+        <Button
+          variant="outline"
+          onClick={() => {
+            navigate(ROUTES.REGISTRATION_STEP_2)
+          }}
+        >
           Назад
         </Button>
         <Button onClick={handleContinue} disabled={isSaving}>
@@ -233,8 +248,6 @@ export function Step3Account() {
         images={step3.images}
         onDone={handleDone}
       />
-
-      <CreatedModal isOpen={isCreatedOpen} onFinish={() => navigate(ROUTES.ALL_SKILLS)} />
     </div>
   )
 }
