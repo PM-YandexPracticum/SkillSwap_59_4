@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom'
 import Logo from '../../shared/assets/logo/logo.svg'
 import styles from './Footer.module.css'
+import { ROUTES } from '../../shared/lib/constants'
 
 const nav_links = [
   [
-    { label: 'О проекте', to: '#' },
+    { label: 'О проекте', to: ROUTES.ABOUT },
     { label: 'Все навыки', to: '#' },
   ],
 
