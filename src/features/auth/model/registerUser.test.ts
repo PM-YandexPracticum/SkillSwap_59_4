@@ -72,9 +72,9 @@ it('сохраняет пользователя с нормализованны�
 it('отклоняет повторную регистрацию с другим регистром email', async () => {
   await registerUser(input)
 
-  await expect(
-    registerUser({ ...input, email: '  ANNA@EXAMPLE.TEST  ' }),
-  ).rejects.toBeInstanceOf(EmailTakenError)
+  await expect(registerUser({ ...input, email: '  ANNA@EXAMPLE.TEST  ' })).rejects.toBeInstanceOf(
+    EmailTakenError,
+  )
 })
 
 it('отклоняет email мокового пользователя', async () => {
@@ -203,4 +203,11 @@ it('обновляет React-подписчика при регистрации,
   })
   expect(result.current).toEqual({ user: null, status: 'guest' })
   expect(getAuthUser()).toBeNull()
+})
+
+it('сохраняет выбранные интересы пользователя', async () => {
+  await registerUser({ ...input, interestIds: ['25', '40'] })
+
+  const stored = JSON.parse(localStorage.getItem(storageKey) ?? 'null')
+  expect(stored.interestIds).toEqual(['25', '40'])
 })
