@@ -1,26 +1,23 @@
 .card {
-  max-width: 500px;
-  margin: 0 auto;
-  padding: 24px;
-  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: 50px 0;
 }
 
-.title {
-  font-size: 20px;
-  font-weight: 600;
-  margin-bottom: 16px;
-  text-align: center;
+.description textarea {
+  min-height: 96px;
+  height: 96px;
 }
 
-.description {
-  color: #666;
-  line-height: 1.5;
-  margin-bottom: 24px;
-  text-align: center;
+.upload.upload button:not([class*='removeButton']) {
+  padding: 20px;
+  min-height: 96px;
 }
 
 .actions {
-  display: flex;
-  gap: 12px;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-2xs);
+  margin-top: var(--space-md);
 }
