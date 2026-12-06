@@ -16,6 +16,7 @@ import SkillPage from './index'
 import authReducer from '@/features/auth/model/authSlice'
 import favoritesReducer from '@/features/favorites/model/favoritesSlice'
 import { ToastProvider } from '@/shared/ui/Toast'
+import { getNotifications } from '@/entities/notification/model/notificationStorage'
 
 vi.mock('@/api/categories', () => ({ fetchCategories: vi.fn() }))
 vi.mock('@/api/cities', () => ({ fetchCities: vi.fn() }))
@@ -77,6 +78,7 @@ function openSkill(id: string, store = makeStore()) {
 
 beforeEach(() => {
   vi.resetAllMocks()
+  localStorage.removeItem(LOCAL_STORAGE_KEYS.NOTIFICATIONS)
   vi.mocked(fetchSkills).mockResolvedValue([skill])
   vi.mocked(fetchUsers).mockResolvedValue([author])
   vi.mocked(fetchCities).mockResolvedValue([{ id: 'city-1', name: 'Казань' }])
@@ -290,7 +292,18 @@ it('создаёт предложение обмена со всеми ID и с�
   })
 
   expect(await screen.findByText(`Вы предложили обмен: ${skill.title}`)).toBeInTheDocument()
+  const notifications = getNotifications(currentUser.id)
 
+  expect(notifications).toHaveLength(1)
+
+  expect(notifications[0]).toMatchObject({
+    requestId: requests[0].id,
+    title: `Вы предложили обмен: ${skill.title}`,
+    message: 'Ожидайте ответа пользователя',
+    isRead: false,
+  })
+
+  expect(getNotifications(author.id)).toHaveLength(0)
   localStorage.removeItem(LOCAL_STORAGE_KEYS.AUTH_USER)
   localStorage.removeItem(LOCAL_STORAGE_KEYS.REQUESTS)
 })
