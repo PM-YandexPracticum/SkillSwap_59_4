@@ -132,6 +132,7 @@ describe('Избранное в каталоге', () => {
         name: 'Убрать из избранного',
       }),
     ).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByLabelText('Лайков: 1')).toHaveTextContent('1')
 
     expect(JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEYS.FAVORITES) ?? '{}')).toEqual({
       'current-user': {
@@ -163,6 +164,37 @@ describe('Избранное в каталоге', () => {
         name: 'Добавить в избранное',
       }),
     ).toHaveAttribute('aria-pressed', 'false')
+    expect(screen.getByLabelText('Лайков: 0')).toHaveTextContent('0')
+  })
+
+  it('toggles likes repeatedly without double counting', async () => {
+    authorize()
+    const user = userEvent.setup()
+
+    renderCatalog()
+
+    await user.click(
+      await screen.findByRole('button', {
+        name: 'Добавить в избранное',
+      }),
+    )
+    await user.click(
+      screen.getByRole('button', {
+        name: 'Убрать из избранного',
+      }),
+    )
+    await user.click(
+      screen.getByRole('button', {
+        name: 'Добавить в избранное',
+      }),
+    )
+
+    expect(screen.getByLabelText('Лайков: 1')).toHaveTextContent('1')
+    expect(JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEYS.FAVORITES) ?? '{}')).toEqual({
+      'current-user': {
+        favoriteUserIds: [author.id],
+      },
+    })
   })
 
   it('восстанавливает активное сердечко после повторного открытия', async () => {
@@ -186,6 +218,7 @@ describe('Избранное в каталоге', () => {
         name: 'Убрать из избранного',
       }),
     ).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByLabelText('Лайков: 1')).toHaveTextContent('1')
   })
 
   it('перенаправляет гостя на вход и сохраняет полный URL', async () => {
