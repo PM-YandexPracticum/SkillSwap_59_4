@@ -55,7 +55,6 @@ export function Header({ variant = 'full', onClose, className }: HeaderProps) {
           </div>
         </Link>
 
-        {/* Блок с "О проекте" и выпадашкой навыков показываем только в полном режиме */}
         {!isAuthMode && (
           <div className={styles.buttonblock}>
             <Link to={ROUTES.ABOUT} className={styles.textlink}>
@@ -67,7 +66,6 @@ export function Header({ variant = 'full', onClose, className }: HeaderProps) {
       </div>
 
       {isAuthMode ? (
-        // РЕЖИМ АВТОРИЗАЦИИ: только крестик справа
         <div className={styles.right}>
           <button
             type="button"
@@ -79,7 +77,6 @@ export function Header({ variant = 'full', onClose, className }: HeaderProps) {
           </button>
         </div>
       ) : (
-        // ПОЛНЫЙ РЕЖИМ: поиск, тема, кнопки
         <>
           <div className={styles.center}>
             <div className={styles.search}>
@@ -95,13 +92,11 @@ export function Header({ variant = 'full', onClose, className }: HeaderProps) {
             </div>
           </div>
 
-          <div className={styles.themeicon}>
+          <div className={styles.right}>
             <IconButton className={styles.iconmoon} aria-label="Переключить тему">
               <img src={Moon} alt="" />
             </IconButton>
-          </div>
 
-          <div className={styles.right}>
             {sessionStatus === 'authenticated' ? <HeaderAuthActions /> : <HeaderGuestActions />}
           </div>
         </>

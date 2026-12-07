@@ -9,14 +9,15 @@ import { IconButton } from '@/shared/ui/IconButton'
 import { useLocation, useNavigate, Link } from 'react-router-dom'
 import { useAppSelector, useAppDispatch } from '@/store/hooks'
 import { ROUTES } from '@/shared/lib/constants'
-import { selectCurrentUser, signOut } from '@/features/auth/model/authSlice'
 import { Dropdown } from '@/shared/ui/Dropdown'
 import type { AuthUser } from '@/shared/types'
+import { selectCurrentUser, signOut } from '@/features/auth/model/authSlice'
 
 export function HeaderAuthActions() {
   const navigate = useNavigate()
   const location = useLocation()
   const user = useAppSelector(selectCurrentUser)
+
   if (!user) return null
 
   const isFavorites = location.pathname === ROUTES.FAVORITES
@@ -24,6 +25,7 @@ export function HeaderAuthActions() {
   return (
     <>
       <NotificationsMenu key={user.id} userId={user.id} />
+
       <IconButton
         className={styles.headerIcon}
         aria-label="избранное"
@@ -31,6 +33,8 @@ export function HeaderAuthActions() {
       >
         <img className={styles.likeIcon} src={isFavorites ? ActiveLike : Like} alt="" />
       </IconButton>
+
+      {/* Меню пользователя */}
       <UserMenu user={user} />
     </>
   )
