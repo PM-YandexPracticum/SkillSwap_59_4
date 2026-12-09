@@ -125,6 +125,11 @@
   flex-shrink: 0;
 }
 
+/* Гость: шаг «луна → кнопки» по макету 32px. */
+.header:has(.guestActions) .right {
+  gap: var(--space-lg);
+}
+
 .header .right .iconmoon,
 .header .right .headerIcon {
   display: flex;
