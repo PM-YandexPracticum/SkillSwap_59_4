@@ -15,13 +15,26 @@ import { Button } from '@/shared/ui/Button'
 import styles from './Step2Account.module.css'
 
 const GENDER_OPTIONS = [
-  { value: '', label: 'Не указан' },
   { value: 'male', label: 'Мужской' },
   { value: 'female', label: 'Женский' },
 ]
 
 const summaryLabel = (names: string[], placeholder: string) =>
   names.length === 0 ? placeholder : names.join(', ')
+
+export const isValidBirthDate = (value: string) => {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value)
+  if (!match) return false
+  const [, yyyy, mm, dd] = match
+  const date = new Date(Number(yyyy), Number(mm) - 1, Number(dd))
+  const isRealDate =
+    date.getDate() === Number(dd) &&
+    date.getMonth() === Number(mm) - 1 &&
+    date.getFullYear() === Number(yyyy)
+  return isRealDate && date.getTime() <= Date.now()
+}
+
+type FieldErrors = Partial<Record<'name' | 'birthDate' | 'city' | 'gender' | 'skills', string>>
 
 export function Step2Account() {
   const { data, setStep2 } = useRegistration()
@@ -30,15 +43,14 @@ export function Step2Account() {
 
   const [cities, setCities] = useState<City[]>([])
   const [categories, setCategories] = useState<Category[]>([])
+  const [errors, setErrors] = useState<FieldErrors>({})
 
-  // начальное состояние — из контекста, чтобы «Назад → Вперёд» не теряло выбор
   const [pickerCategoryIds, setPickerCategoryIds] = useState<string[]>(() =>
     Array.from(new Set(step2.wantedSkills.map((skill) => skill.categoryId))),
   )
   const [pickerSubcategoryIds, setPickerSubcategoryIds] = useState<string[]>(() =>
     step2.wantedSkills.map((skill) => skill.subcategoryId),
   )
-  const [skillsError, setSkillsError] = useState(false)
 
   useEffect(() => {
     fetchCities()
@@ -49,12 +61,22 @@ export function Step2Account() {
       .catch(() => setCategories([]))
   }, [])
 
-  const update = (payload: Partial<typeof step2>) => setStep2(payload)
+  const update = (payload: Partial<typeof step2>) => {
+    setStep2(payload)
+    setErrors((prev) => {
+      const next = { ...prev }
+      if (payload.name !== undefined) delete next.name
+      if (payload.birthDate !== undefined) delete next.birthDate
+      if (payload.cityId !== undefined) delete next.city
+      if (payload.gender !== undefined) delete next.gender
+      if (payload.wantedSkills !== undefined && payload.wantedSkills.length > 0) delete next.skills
+      return next
+    })
+  }
 
   const findCategoryBySubcategory = (subcategoryId: string) =>
     categories.find((category) => category.subcategories.some((sub) => sub.id === subcategoryId))
 
-  // skills записываются в контекст синхронно с чекбоксами — без отдельной кнопки
   const syncSkills = (subcategoryIds: string[]) => {
     const skills = subcategoryIds.flatMap((subcategoryId) => {
       const category = findCategoryBySubcategory(subcategoryId)
@@ -69,7 +91,6 @@ export function Step2Account() {
       : pickerCategoryIds.filter((id) => id !== categoryId)
     setPickerCategoryIds(nextCategoryIds)
 
-    // снятие категории убирает и её подкатегории из выбора
     if (!checked) {
       const owner = categories.find((category) => category.id === categoryId)
       const removedIds = new Set(owner?.subcategories.map((sub) => sub.id) ?? [])
@@ -86,7 +107,6 @@ export function Step2Account() {
     setPickerSubcategoryIds(nextSubcategoryIds)
     syncSkills(nextSubcategoryIds)
 
-    // выбор подкатегории напрямую отмечает её категорию
     if (checked) {
       const owner = findCategoryBySubcategory(subcategoryId)
       if (owner && !pickerCategoryIds.includes(owner.id)) {
@@ -104,11 +124,22 @@ export function Step2Account() {
     .filter((category) => selectedCategories.length === 0 || selectedCategories.includes(category))
     .flatMap((category) => category.subcategories.map((sub) => ({ categoryId: category.id, sub })))
 
+  const selectedSubcategoryNames = subcategoryOptions
+    .filter(({ sub }) => pickerSubcategoryIds.includes(sub.id))
+    .map(({ sub }) => sub.name)
+
   const handleContinue = () => {
-    if (step2.wantedSkills.length === 0) {
-      setSkillsError(true)
-      return
-    }
+    const nextErrors: FieldErrors = {}
+    if (!step2.name.trim()) nextErrors.name = 'Укажите имя'
+    if (!step2.birthDate) nextErrors.birthDate = 'Укажите дату рождения'
+    else if (!isValidBirthDate(step2.birthDate)) nextErrors.birthDate = 'Некорректная дата рождения'
+    if (!step2.gender) nextErrors.gender = 'Укажите пол'
+    if (!step2.cityId) nextErrors.city = 'Выберите город'
+    if (step2.wantedSkills.length === 0) nextErrors.skills = 'Выберите хотя бы один навык'
+
+    setErrors(nextErrors)
+    if (Object.values(nextErrors).some(Boolean)) return
+
     navigate('/register/step-3')
   }
 
@@ -122,35 +153,65 @@ export function Step2Account() {
           className={styles.avatarInput}
         />
       </div>
-      <Input
-        label="Имя"
-        placeholder="Введите ваше имя"
-        value={step2.name}
-        onChange={(event) => update({ name: event.target.value })}
-      />
 
-      <div className={styles.row}>
-        <DatePicker
-          label="Дата рождения"
-          placeholder="дд.мм.гггг"
-          value={step2.birthDate}
-          onChange={(value) => update({ birthDate: value })}
+      <div className={styles.field}>
+        <Input
+          label="Имя"
+          placeholder="Введите ваше имя"
+          value={step2.name}
+          onChange={(event) => update({ name: event.target.value })}
         />
-        <Select
-          label="Пол"
-          options={GENDER_OPTIONS}
-          value={step2.gender}
-          onChange={(value) => update({ gender: value as typeof step2.gender })}
-        />
+        {errors.name && (
+          <p className={styles.error} role="alert">
+            {errors.name}
+          </p>
+        )}
       </div>
 
-      <Combobox
-        label="Город"
-        options={cities.map((city) => ({ value: city.id, label: city.name }))}
-        value={step2.cityId}
-        placeholder="Не указан"
-        onChange={(value) => update({ cityId: value })}
-      />
+      <div className={styles.row}>
+        <div className={styles.field}>
+          <DatePicker
+            label="Дата рождения"
+            placeholder="дд.мм.гггг"
+            value={step2.birthDate}
+            onChange={(value) => update({ birthDate: value })}
+          />
+          {errors.birthDate && (
+            <p className={styles.error} role="alert">
+              {errors.birthDate}
+            </p>
+          )}
+        </div>
+        <div className={styles.field}>
+          <Select
+            label="Пол"
+            options={GENDER_OPTIONS}
+            value={step2.gender}
+            placeholder="Не указан"
+            onChange={(value) => update({ gender: value as typeof step2.gender })}
+          />
+          {errors.gender && (
+            <p className={styles.error} role="alert">
+              {errors.gender}
+            </p>
+          )}
+        </div>
+      </div>
+
+      <div className={styles.field}>
+        <Combobox
+          label="Город"
+          options={cities.map((city) => ({ value: city.id, label: city.name }))}
+          value={step2.cityId}
+          placeholder="Не указан"
+          onChange={(value) => update({ cityId: value })}
+        />
+        {errors.city && (
+          <p className={styles.error} role="alert">
+            {errors.city}
+          </p>
+        )}
+      </div>
 
       <div className={styles.picker}>
         <div className={styles.field}>
@@ -181,10 +242,7 @@ export function Step2Account() {
           <Dropdown
             variant="field"
             placeholder="Выберите подкатегорию"
-            label={summaryLabel(
-              selectedCategories.map((category) => category.name),
-              'Выберите подкатегорию',
-            )}
+            label={summaryLabel(selectedSubcategoryNames, 'Выберите подкатегорию')}
           >
             <div className={styles.checklist} role="group" aria-label="Подкатегории">
               {subcategoryOptions.map(({ sub }) => (
@@ -200,9 +258,9 @@ export function Step2Account() {
         </div>
       </div>
 
-      {skillsError && (
+      {errors.skills && (
         <p className={styles.error} role="alert">
-          Выберите хотя бы один навык
+          {errors.skills}
         </p>
       )}
 
