@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, cleanup, act } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { Step1Account } from './Step1Account'
+import { getPasswordBreachCount } from '../../api/pwnedPasswords'
 
 // --- Моки внешних зависимостей ---
 
@@ -28,18 +29,21 @@ vi.mock('../../model/useRegistration', () => ({
   }),
 }))
 
+const mockFetchUsers = vi.fn()
+
 vi.mock('@/api/users', () => ({
-  fetchUsers: vi.fn(() =>
-    Promise.resolve([
-      { email: 'taken@example.com', password: 'irrelevant' },
-      { email: 'prokhorova.viktoriya2014@yandex.ru', password: 'irrelevant' },
-    ]),
-  ),
+  fetchUsers: (url: string) => mockFetchUsers(url),
 }))
 
 vi.mock('@/shared/ui/Toast', () => ({
   useToast: () => ({ showToast: mockShowToast }),
 }))
+
+vi.mock('../../api/pwnedPasswords', () => ({
+  getPasswordBreachCount: vi.fn(),
+}))
+
+const mockGetBreachCount = vi.mocked(getPasswordBreachCount)
 
 // --- Хелперы ---
 
@@ -57,6 +61,11 @@ const typeValidData = async () => {
 
 beforeEach(() => {
   vi.clearAllMocks()
+  mockGetBreachCount.mockReset().mockResolvedValue(0)
+  mockFetchUsers.mockReset().mockResolvedValue([
+    { email: 'taken@example.com', password: 'irrelevant' },
+    { email: 'prokhorova.viktoriya2014@yandex.ru', password: 'irrelevant' },
+  ])
   mockState.step1 = { email: '', password: '' }
 })
 
@@ -156,6 +165,33 @@ describe('Step1Account', () => {
     ).not.toBeInTheDocument()
   })
 
+  it('показывает ошибку, если пароль найден в базе утечек', async () => {
+    mockGetBreachCount.mockResolvedValue(1523)
+
+    renderStep1()
+
+    await userEvent.type(getEmail(), 'fresh@example.com')
+    await userEvent.type(getPassword(), 'Qwerty12!')
+    await userEvent.tab()
+
+    expect(
+      await screen.findByText('Этот пароль встречался в утечках, придумайте другой'),
+    ).toBeInTheDocument()
+  })
+
+  it('не блокирует форму при ошибке проверки по базе утечек', async () => {
+    mockGetBreachCount.mockRejectedValue(new Error('network error'))
+
+    renderStep1()
+
+    await userEvent.type(getEmail(), 'fresh@example.com')
+    await userEvent.type(getPassword(), 'Qwerty12!')
+    await userEvent.tab()
+
+    expect(await screen.findByText(/надёжный пароль/i)).toBeInTheDocument()
+    expect(getSubmit()).toBeEnabled()
+  })
+
   it('блокирует кнопку «Далее» на пустой форме', () => {
     renderStep1()
 
@@ -214,6 +250,39 @@ describe('Step1Account', () => {
     expect(await screen.findByText('Email уже используется')).toBeInTheDocument()
   })
 
+  it('при сетевой ошибке проверки email показывает сообщение и позволяет отправить форму повторно', async () => {
+    mockFetchUsers.mockRejectedValue(new Error('network error'))
+
+    renderStep1()
+
+    await typeValidData()
+    await userEvent.click(getSubmit())
+
+    expect(
+      await screen.findByText(
+        'Не удалось проверить email. Проверьте соединение и попробуйте ещё раз.',
+      ),
+    ).toBeInTheDocument()
+    expect(mockShowToast).toHaveBeenCalledWith({
+      type: 'error',
+      message: 'Не удалось проверить email. Проверьте соединение и попробуйте ещё раз.',
+    })
+    expect(mockNavigate).not.toHaveBeenCalledWith('/register/step-2')
+
+    // сеть восстановилась — повторная отправка проходит
+    mockFetchUsers.mockResolvedValue([
+      { email: 'taken@example.com', password: 'irrelevant' },
+      { email: 'prokhorova.viktoriya2014@yandex.ru', password: 'irrelevant' },
+    ])
+    await userEvent.click(getSubmit())
+
+    expect(mockSetStep1).toHaveBeenCalledWith({
+      email: 'fresh@example.com',
+      password: 'Qwerty12!',
+    })
+    expect(mockNavigate).toHaveBeenCalledWith('/register/step-2')
+  })
+
   it('переводит на /login по клику «Войти»', async () => {
     renderStep1()
 
@@ -254,5 +323,41 @@ describe('Step1Account', () => {
 
     expect(screen.getByLabelText('Email')).toHaveValue('fresh@example.com')
     expect(screen.getByLabelText('Пароль')).toHaveValue('Qwerty12!')
+  })
+
+  describe('чёрный список паролей', () => {
+    it.each([
+      'qwerty123', // базовый кейс
+      'QWERTY123', // регистр не важен
+      '  qwerty123  ', // внешние пробелы не важны
+      'пароль123', // кириллица
+      'PAROL123', // транслит + регистр
+    ])('блокирует пароль «%s» с сообщением о популярном пароле', async (weak) => {
+      renderStep1()
+
+      await userEvent.type(getEmail(), 'fresh@example.com')
+      await userEvent.type(getPassword(), weak)
+      await userEvent.tab()
+
+      expect(
+        await screen.findByText('Этот пароль слишком популярный, придумайте другой'),
+      ).toBeInTheDocument()
+    })
+
+    it('не блокирует пароль, похожий на слабый из списка, если он проходит остальные проверки', async () => {
+      renderStep1()
+
+      await userEvent.type(getEmail(), 'fresh@example.com')
+      await userEvent.type(getPassword(), 'qwerty123456')
+      await userEvent.tab()
+
+      // список не сработал — пароль не помечен как популярный
+      expect(
+        screen.queryByText('Этот пароль слишком популярный, придумайте другой'),
+      ).not.toBeInTheDocument()
+      // каскад дошёл до конца: сила в норме, утечек в моке нет — пароль принят
+      expect(await screen.findByText('Надёжный пароль')).toBeInTheDocument()
+      expect(getSubmit()).toBeEnabled()
+    })
   })
 })

@@ -1,5 +1,5 @@
 import styles from './Header.module.css'
-import Notification from '@/shared/assets/icons/notification.svg'
+import { NotificationsMenu } from './NotificationsMenu'
 import Like from '@/shared/assets/icons/like.svg'
 import ActiveLike from '@/shared/assets/icons/active-like.svg'
 import UserCircle from '@/shared/assets/icons/user-circle.svg'
@@ -23,9 +23,7 @@ export function HeaderAuthActions() {
 
   return (
     <>
-      <IconButton className={styles.headerIcon} aria-label="уведомления">
-        <img className={styles.notificationIcon} src={Notification} alt="" />
-      </IconButton>
+      <NotificationsMenu key={user.id} userId={user.id} />
       <IconButton
         className={styles.headerIcon}
         aria-label="избранное"

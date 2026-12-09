@@ -119,14 +119,14 @@ export function Step2Account() {
     pickerCategoryIds.includes(category.id),
   )
 
+  const selectedSubcategories = categories
+    .flatMap((category) => category.subcategories)
+    .filter((sub) => pickerSubcategoryIds.includes(sub.id))
+
   // без категорий — все подкатегории; с категориями — только их подкатегории
   const subcategoryOptions = categories
     .filter((category) => selectedCategories.length === 0 || selectedCategories.includes(category))
     .flatMap((category) => category.subcategories.map((sub) => ({ categoryId: category.id, sub })))
-
-  const selectedSubcategoryNames = subcategoryOptions
-    .filter(({ sub }) => pickerSubcategoryIds.includes(sub.id))
-    .map(({ sub }) => sub.name)
 
   const handleContinue = () => {
     const nextErrors: FieldErrors = {}
@@ -242,7 +242,10 @@ export function Step2Account() {
           <Dropdown
             variant="field"
             placeholder="Выберите подкатегорию"
-            label={summaryLabel(selectedSubcategoryNames, 'Выберите подкатегорию')}
+            label={summaryLabel(
+              selectedSubcategories.map((sub) => sub.name),
+              'Выберите подкатегорию',
+            )}
           >
             <div className={styles.checklist} role="group" aria-label="Подкатегории">
               {subcategoryOptions.map(({ sub }) => (

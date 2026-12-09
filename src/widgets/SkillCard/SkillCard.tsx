@@ -68,6 +68,7 @@ export function SkillCard({
   const visibleInterests = interests.slice(0, 2)
   const additionalInterests = interests.length - visibleInterests.length
   const age = getAge(user.birthDate)
+  const displayedLikesCount = skill.likesCount + Number(isFavorite)
   const skillTagColorClass = {
     pink: styles.skillTagPink,
     yellow: styles.skillTagYellow,
@@ -105,8 +106,8 @@ export function SkillCard({
           >
             <img src={isFavorite ? activeLikeIcon : likeIcon} alt="" />
           </IconButton>
-          <span className={styles.likes} aria-label={`Лайков: ${skill.likesCount}`}>
-            {formatLikesCount(skill.likesCount)}
+          <span className={styles.likes} aria-label={`Лайков: ${displayedLikesCount}`}>
+            {formatLikesCount(displayedLikesCount)}
           </span>
         </div>
       </div>

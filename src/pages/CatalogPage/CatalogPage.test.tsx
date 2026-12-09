@@ -2,7 +2,7 @@ import { configureStore } from '@reduxjs/toolkit'
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { Provider } from 'react-redux'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter, useLocation } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { fetchUsers } from '@/api/users'
 import { fetchSkills } from '@/api/skills'
@@ -14,6 +14,7 @@ import authReducer from '@/features/auth/model/authSlice'
 import type { Skill, User } from '@/shared/types'
 import { Header } from '@/widgets/Header'
 import CatalogPage from './index'
+import favoritesReducer from '@/features/favorites/model/favoritesSlice'
 
 vi.mock('@/api/users', () => ({ fetchUsers: vi.fn() }))
 vi.mock('@/api/skills', () => ({ fetchSkills: vi.fn() }))
@@ -54,15 +55,23 @@ function createTestStore() {
       users: usersReducer,
       skills: skillsReducer,
       auth: authReducer,
+      favorites: favoritesReducer,
     },
   })
 }
 
-function renderCatalog(store = createTestStore()) {
+function LocationDisplay() {
+  const { search } = useLocation()
+
+  return <div data-testid="location-search">{search}</div>
+}
+
+function renderCatalog(store = createTestStore(), initialEntry = '/') {
   return render(
     <Provider store={store}>
-      <MemoryRouter>
+      <MemoryRouter initialEntries={[initialEntry]}>
         <CatalogPage />
+        <LocationDisplay />
       </MemoryRouter>
     </Provider>,
   )
@@ -338,6 +347,54 @@ describe('Подгрузка карточек каталога', () => {
     expect(vi.getTimerCount()).toBe(0)
   })
 
+  it('не сбрасывает пагинацию при переключении избранного', async () => {
+    cleanup()
+
+    localStorage.setItem(
+      'skillswap_auth_user',
+      JSON.stringify({
+        id: 'current-user',
+        name: 'Пользователь',
+        email: 'user@example.test',
+        avatarUrl: null,
+        token: 'test-token',
+      }),
+    )
+
+    try {
+      await act(async () => {
+        renderCatalog()
+      })
+
+      expect(cards()).toHaveLength(6)
+
+      signal(true)
+      advance(1000)
+
+      expect(cards()).toHaveLength(12)
+
+      const button = within(cards()[11]).getByRole('button', {
+        name: 'Добавить в избранное',
+      })
+
+      fireEvent.click(button)
+
+      expect(cards()).toHaveLength(12)
+      expect(button).toHaveAttribute('aria-pressed', 'true')
+
+      fireEvent.click(button)
+
+      expect(cards()).toHaveLength(12)
+      expect(button).toHaveAttribute('aria-pressed', 'false')
+
+      expect(fetchUsers).toHaveBeenCalledTimes(2)
+      expect(fetchSkills).toHaveBeenCalledTimes(2)
+    } finally {
+      cleanup()
+      localStorage.removeItem('skillswap_auth_user')
+      localStorage.removeItem('skillswap_favorites')
+    }
+  })
   it('отсчитывает секунду от последнего сигнала и добавляет одну порцию', () => {
     signal(true)
     advance(600)
@@ -434,6 +491,113 @@ describe('Поиск навыков в каталоге', () => {
     expect(screen.getAllByRole('article')).toHaveLength(8)
 
     fireEvent.change(input, { target: { value: '' } })
+    expect(screen.getAllByRole('article')).toHaveLength(6)
+  })
+})
+describe('Фильтрация каталога', () => {
+  it('восстанавливает фильтры из URL', async () => {
+    renderCatalog(createTestStore(), '/?mode=wantToLearn&subcategory=sub-1&city=city-1')
+
+    const panel = await screen.findByRole('complementary', {
+      name: /Фильтры/,
+    })
+
+    expect(
+      within(panel).getByRole('radio', {
+        name: 'Хочу научиться',
+      }),
+    ).toBeChecked()
+
+    expect(
+      within(panel).getByRole('checkbox', {
+        name: 'Москва',
+      }),
+    ).toBeChecked()
+
+    expect(
+      within(panel).getByRole('heading', {
+        name: 'Фильтры (3)',
+      }),
+    ).toBeInTheDocument()
+  })
+  it('комбинирует фильтры пола, города и подкатегории', async () => {
+    vi.mocked(fetchUsers).mockResolvedValue([
+      { ...users[0], gender: 'female' },
+      { ...users[1], gender: 'male' },
+      { ...users[2], gender: 'female', cityId: 'city-2' },
+      { ...users[3], gender: 'female' },
+    ])
+
+    vi.mocked(fetchSkills).mockResolvedValue([
+      skills[0],
+      skills[1],
+      skills[2],
+      { ...skills[3], subcategoryId: 'sub-2' },
+    ])
+
+    renderCatalog(
+      createTestStore(),
+      '/?mode=wantToLearn&gender=female&city=city-1&subcategory=sub-1',
+    )
+
+    expect(await screen.findByText('Навык 0')).toBeInTheDocument()
+    expect(screen.queryByText('Навык 1')).not.toBeInTheDocument()
+    expect(screen.queryByText('Навык 2')).not.toBeInTheDocument()
+    expect(screen.queryByText('Навык 3')).not.toBeInTheDocument()
+  })
+  it('сбрасывает фильтры и очищает URL', async () => {
+    const user = userEvent.setup()
+
+    renderCatalog(
+      createTestStore(),
+      '/?mode=wantToLearn&gender=female&city=city-1&subcategory=sub-1',
+    )
+
+    await user.click(await screen.findByRole('button', { name: /сбросить/i }))
+
+    expect(screen.getByTestId('location-search')).toBeEmptyDOMElement()
+
+    expect(screen.getByRole('heading', { name: 'Фильтры' })).toBeInTheDocument()
+
+    expect(screen.getByRole('radio', { name: 'Всё' })).toBeChecked()
+
+    expect(await screen.findByText('Навык 7')).toBeInTheDocument()
+  })
+  it('удаляет отдельный фильтр через чипс', async () => {
+    const user = userEvent.setup()
+
+    renderCatalog(createTestStore(), '/?gender=female&city=city-1')
+
+    await user.click(
+      await screen.findByRole('button', {
+        name: 'Удалить Женский',
+      }),
+    )
+
+    expect(screen.getByTestId('location-search')).toHaveTextContent('?city=city-1')
+
+    expect(screen.queryByRole('button', { name: 'Удалить Женский' })).not.toBeInTheDocument()
+
+    expect(screen.getByRole('heading', { name: 'Фильтры (1)' })).toBeInTheDocument()
+
+    expect(screen.getByRole('checkbox', { name: 'Москва' })).toBeChecked()
+  })
+  it('сбрасывает подгрузку при изменении фильтров', async () => {
+    vi.useFakeTimers()
+
+    await act(async () => {
+      renderCatalog()
+    })
+
+    expect(screen.getAllByRole('article')).toHaveLength(6)
+
+    act(() => setMarkerVisible?.(true))
+    act(() => vi.advanceTimersByTime(1000))
+
+    expect(screen.getAllByRole('article')).toHaveLength(8)
+
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Москва' }))
+
     expect(screen.getAllByRole('article')).toHaveLength(6)
   })
 })

@@ -140,6 +140,29 @@ describe('Header', () => {
     expect(params.has('search')).toBe(false)
     expect(params.get('city')).toBe('13')
   })
+  it('при клике на сердечко переходит на страницу избранного', () => {
+    const store = configureStore({
+      reducer: { auth: authReducer },
+      preloadedState: {
+        auth: { currentUser: testUser },
+      },
+    })
+
+    render(
+      <Provider store={store}>
+        <MemoryRouter initialEntries={[ROUTES.HOME]}>
+          <Routes>
+            <Route path={ROUTES.HOME} element={<Header />} />
+            <Route path={ROUTES.FAVORITES} element={<h1>Избранное</h1>} />
+          </Routes>
+        </MemoryRouter>
+      </Provider>,
+    )
+
+    fireEvent.click(screen.getByRole('button', { name: 'избранное' }))
+
+    expect(screen.getByRole('heading', { name: 'Избранное' })).toBeInTheDocument()
+  })
 })
 
 afterEach(() => {

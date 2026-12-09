@@ -1,11 +1,12 @@
 import { Provider } from 'react-redux'
 import { configureStore } from '@reduxjs/toolkit'
 import authReducer from '@/features/auth/model/authSlice'
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter, useLocation } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { fetchCategories } from '@/api/categories'
+import { ROUTES } from '@/shared/lib/constants'
 import type { Category } from '@/shared/types'
 import categories from '../../../public/db/categories.json'
 import { SkillsDropdown } from './SkillsDropdown'
@@ -15,19 +16,35 @@ vi.mock('@/api/categories', () => ({ fetchCategories: vi.fn() }))
 
 const makeStore = () => configureStore({ reducer: { auth: authReducer } })
 
+function LocationDisplay() {
+  const { pathname, search } = useLocation()
+  return <div data-testid="location">{pathname + search}</div>
+}
+
 const renderHeader = () =>
   render(
     <Provider store={makeStore()}>
       <MemoryRouter>
         <Header />
+        <LocationDisplay />
       </MemoryRouter>
     </Provider>,
   )
 
+const renderDropdown = () =>
+  render(
+    <MemoryRouter>
+      <SkillsDropdown />
+      <LocationDisplay />
+    </MemoryRouter>,
+  )
+
+const getTrigger = () => screen.getByRole('button', { name: 'Все навыки' })
+
 async function openDropdown() {
   const user = userEvent.setup()
-  render(<SkillsDropdown />)
-  await user.click(screen.getByRole('button', { name: 'Все навыки' }))
+  renderDropdown()
+  await user.hover(getTrigger())
   return user
 }
 
@@ -39,10 +56,10 @@ describe('SkillsDropdown', () => {
 
   it('загружает справочник только после открытия', async () => {
     const user = userEvent.setup()
-    render(<SkillsDropdown />)
+    renderDropdown()
     expect(fetchCategories).not.toHaveBeenCalled()
 
-    await user.click(screen.getByRole('button', { name: 'Все навыки' }))
+    await user.hover(getTrigger())
 
     expect(await screen.findByRole('heading', { name: categories[0].name })).toBeVisible()
     expect(fetchCategories).toHaveBeenCalledOnce()
@@ -60,6 +77,7 @@ describe('SkillsDropdown', () => {
           .map((item) => item.textContent),
       ).toEqual(category.subcategories.map((subcategory) => subcategory.name))
     }
+
     const panel = screen.getByRole('region', { name: 'Все навыки' })
     expect(within(panel).getAllByRole('heading')).toHaveLength(categories.length)
     expect(within(panel).getAllByRole('listitem')).toHaveLength(42)
@@ -84,11 +102,14 @@ describe('SkillsDropdown', () => {
   it('не загружает справочник повторно при закрытии и открытии', async () => {
     const user = await openDropdown()
     await screen.findByRole('heading', { name: categories[0].name })
-    const trigger = screen.getByRole('button', { name: 'Все навыки' })
 
-    await user.click(trigger)
-    expect(screen.queryByRole('list', { name: categories[0].name })).not.toBeInTheDocument()
-    await user.click(trigger)
+    await user.unhover(getTrigger())
+
+    await waitFor(() => {
+      expect(getTrigger()).toHaveAttribute('aria-expanded', 'false')
+    })
+
+    await user.hover(getTrigger())
 
     expect(screen.getByRole('list', { name: categories[0].name })).toBeVisible()
     expect(fetchCategories).toHaveBeenCalledOnce()
@@ -101,11 +122,18 @@ describe('SkillsDropdown', () => {
         resolveRequest = resolve
       }),
     )
+
     const user = await openDropdown()
     expect(screen.getByRole('status')).toHaveAccessibleName('Загрузка категорий навыков')
-    const trigger = screen.getByRole('button', { name: 'Все навыки' })
-    await user.click(trigger)
-    await user.click(trigger)
+
+    await user.unhover(getTrigger())
+
+    await waitFor(() => {
+      expect(getTrigger()).toHaveAttribute('aria-expanded', 'false')
+    })
+
+    await user.hover(getTrigger())
+
     expect(fetchCategories).toHaveBeenCalledOnce()
 
     resolveRequest(categories)
@@ -139,11 +167,14 @@ describe('SkillsDropdown', () => {
     await user.tab()
     await user.tab()
     await user.tab()
-    const trigger = screen.getByRole('button', { name: 'Все навыки' })
+
+    const trigger = getTrigger()
     expect(trigger).toHaveFocus()
-    await user.keyboard('{Enter}')
+
+    await user.keyboard('{ArrowDown}')
     await screen.findByRole('heading', { name: categories[0].name })
     await user.tab()
+
     expect(screen.getByRole('region', { name: 'Все навыки' })).toHaveFocus()
 
     await user.keyboard('{Escape}')
@@ -156,15 +187,84 @@ describe('SkillsDropdown', () => {
     const user = userEvent.setup()
     renderHeader()
 
-    await user.click(screen.getByRole('button', { name: 'Все навыки' }))
+    await user.hover(getTrigger())
     await screen.findByRole('heading', { name: categories[0].name })
-    await user.tab()
+
+    const panel = screen.getByRole('region', { name: 'Все навыки' })
+    const links = within(panel).getAllByRole('link')
+
+    links[links.length - 1].focus()
     await user.tab()
 
     expect(screen.getByRole('searchbox', { name: 'Поиск навыка' })).toHaveFocus()
-    expect(screen.getByRole('button', { name: 'Все навыки' })).toHaveAttribute(
-      'aria-expanded',
-      'false',
+    expect(getTrigger()).toHaveAttribute('aria-expanded', 'false')
+  })
+
+  it('остаётся открытым при переходе курсора в список', async () => {
+    const user = await openDropdown()
+    await screen.findByRole('heading', { name: categories[0].name })
+
+    const panel = screen.getByRole('region', { name: 'Все навыки' })
+
+    await user.hover(panel)
+
+    expect(panel).toBeVisible()
+    expect(getTrigger()).toHaveAttribute('aria-expanded', 'true')
+
+    await user.unhover(panel)
+
+    await waitFor(() => {
+      expect(getTrigger()).toHaveAttribute('aria-expanded', 'false')
+    })
+  })
+
+  it('закрывается при клике вне блока', async () => {
+    const user = userEvent.setup()
+    renderHeader()
+
+    await user.hover(getTrigger())
+    await screen.findByRole('heading', { name: categories[0].name })
+
+    await user.click(screen.getByRole('searchbox', { name: 'Поиск навыка' }))
+
+    expect(getTrigger()).toHaveAttribute('aria-expanded', 'false')
+  })
+
+  it('переходит на страницу всех навыков при нажатии', async () => {
+    const user = userEvent.setup()
+    renderHeader()
+
+    await user.click(getTrigger())
+
+    expect(screen.getByTestId('location').textContent).toBe(ROUTES.ALL_SKILLS)
+    expect(getTrigger()).toHaveAttribute('aria-expanded', 'false')
+  })
+
+  it('передаёт выбранную подкатегорию в URL каталога', async () => {
+    const user = await openDropdown()
+    const subcategory = categories[0].subcategories[0]
+
+    await user.click(await screen.findByRole('link', { name: subcategory.name }))
+
+    expect(screen.getByTestId('location').textContent).toBe(
+      `${ROUTES.HOME}?subcategory=${subcategory.id}`,
     )
+    expect(getTrigger()).toHaveAttribute('aria-expanded', 'false')
+  })
+
+  it('передаёт все подкатегории выбранной категории в URL каталога', async () => {
+    const user = await openDropdown()
+    const category = categories[0]
+
+    await user.click(await screen.findByRole('link', { name: category.name }))
+
+    const location = screen.getByTestId('location').textContent ?? ''
+    const [pathname, search] = location.split('?')
+
+    expect(pathname).toBe(ROUTES.HOME)
+    expect(new URLSearchParams(search).getAll('subcategory')).toEqual(
+      category.subcategories.map((subcategory) => subcategory.id),
+    )
+    expect(getTrigger()).toHaveAttribute('aria-expanded', 'false')
   })
 })

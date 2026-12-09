@@ -33,4 +33,26 @@ describe('getPasswordStrength', () => {
   it('засчитывает кириллицу как буквы', () => {
     expect(getPasswordStrength('Пароль123')).toBe(4)
   })
+
+  it('вычисляет надёжность один раз для одного значения и возвращает тот же результат повторно', () => {
+    const value = 'CacheTest9!x'
+
+    const first = getPasswordStrength(value)
+    const second = getPasswordStrength(value)
+
+    expect(second).toBe(first)
+    expect(second).toBe(4)
+  })
+
+  it('разные значения не смешивают кэш', () => {
+    const weak = 'cacheweak01x'
+    const strong = 'CacheStrong01X!'
+
+    const weakScore = getPasswordStrength(weak)
+    const strongScore = getPasswordStrength(strong)
+
+    expect(weakScore).toBe(3)
+    expect(strongScore).toBe(4)
+    expect(weakScore).not.toBe(strongScore)
+  })
 })

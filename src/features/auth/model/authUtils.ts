@@ -1,5 +1,5 @@
 import type { AuthUser, User } from '@/shared/types'
-import { fetchUsers } from '@/api/users'
+import { fetchProfileUsers, normalizeEmail } from './profileData'
 import { generateId } from '@/shared/lib/helpers'
 import { LOCAL_STORAGE_KEYS } from '@/shared/lib/constants'
 
@@ -78,10 +78,7 @@ export function takeReturnUrl(): string | null {
   return getAppPath(path)
 }
 
-export type RegistrationInput = Omit<
-  User,
-  'id' | 'createdAt' | 'favoriteUserIds' | 'likesCount'
->
+export type RegistrationInput = Omit<User, 'id' | 'createdAt' | 'favoriteUserIds' | 'likesCount'>
 
 export class EmailTakenError extends Error {
   constructor() {
@@ -90,19 +87,11 @@ export class EmailTakenError extends Error {
   }
 }
 
-function normalizeEmail(email: string): string {
-  return email.trim().toLowerCase()
-}
-
 async function getPasswordVerifier(password: string, userId: string): Promise<string> {
   const encoder = new TextEncoder()
-  const key = await crypto.subtle.importKey(
-    'raw',
-    encoder.encode(password),
-    'PBKDF2',
-    false,
-    ['deriveBits'],
-  )
+  const key = await crypto.subtle.importKey('raw', encoder.encode(password), 'PBKDF2', false, [
+    'deriveBits',
+  ])
 
   const bits = await crypto.subtle.deriveBits(
     {
@@ -115,9 +104,9 @@ async function getPasswordVerifier(password: string, userId: string): Promise<st
     256,
   )
 
-  const hex = Array.from(new Uint8Array(bits), (byte) =>
-    byte.toString(16).padStart(2, '0'),
-  ).join('')
+  const hex = Array.from(new Uint8Array(bits), (byte) => byte.toString(16).padStart(2, '0')).join(
+    '',
+  )
 
   return `v1:${hex}`
 }
@@ -131,7 +120,7 @@ export async function registerUser(input: RegistrationInput): Promise<Omit<AuthU
   const id = generateId()
   const storageKey = LOCAL_STORAGE_KEYS.REGISTERED_USER_PREFIX + email
   const [mockUsers, passwordVerifier] = await Promise.all([
-    fetchUsers(),
+    fetchProfileUsers(),
     getPasswordVerifier(input.password, id),
   ])
 
@@ -176,7 +165,7 @@ export async function loginUser(rawEmail: string, password: string): Promise<Aut
   const raw = localStorage.getItem(storageKey)
 
   if (raw === null) {
-    const users = await fetchUsers()
+    const users = await fetchProfileUsers()
     const user = users.find((item) => normalizeEmail(item.email) === email)
 
     if (!user || user.password !== password) throw new InvalidCredentialsError()
@@ -200,8 +189,13 @@ export async function loginUser(rawEmail: string, password: string): Promise<Aut
     throw new InvalidCredentialsError()
   }
 
-  const { id, name, email: storedEmail, avatarUrl, password: verifier } =
-    record as Record<string, unknown>
+  const {
+    id,
+    name,
+    email: storedEmail,
+    avatarUrl,
+    password: verifier,
+  } = record as Record<string, unknown>
 
   if (
     typeof id !== 'string' ||

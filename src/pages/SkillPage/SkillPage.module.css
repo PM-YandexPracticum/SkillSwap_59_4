@@ -2,6 +2,7 @@
   display: grid;
   grid-template-columns: 324px minmax(0, 1fr);
   gap: var(--space-md);
+  row-gap: 60px;
   margin-inline: calc(-1 * var(--space-xl));
   padding: var(--space-lg) var(--space-xl) var(--space-2xl);
 }
@@ -110,7 +111,8 @@
 
 .details .exchange:disabled {
   color: var(--color-text);
-  background-color: var(--color-primary);
+  background-color: var(--color-bg);
+  border-color: var(--color-primary);
 }
 
 .gallery {
@@ -175,6 +177,8 @@
 .thumbnail {
   flex-shrink: 0;
   border-radius: var(--radius-sm);
+  position: relative;
+  overflow: hidden;
 }
 
 .thumbnail:hover {
@@ -189,4 +193,63 @@
 
 .status {
   min-height: 444px;
+}
+
+.photoCounter {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--color-text);
+  background-color: color-mix(in srgb, var(--color-bg) 65%, transparent);
+  pointer-events: none;
+}
+
+.related {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.related > h2 {
+  margin-bottom: var(--space-lg);
+  font-size: var(--font-size-2xl);
+  line-height: 28px;
+}
+
+.rail {
+  position: relative;
+}
+
+.relatedCards {
+  display: grid;
+  grid-template-columns: repeat(4, 324px);
+  gap: var(--space-md);
+}
+
+.rail .railButton {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 50%;
+  width: var(--space-lg);
+  height: var(--space-lg);
+  background-color: var(--colar-bg-button-swype);
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+
+.railButton img {
+  width: 12px;
+  height: 12px;
+}
+
+.railButton:disabled {
+  visibility: hidden;
+}
+
+.backButton {
+  inset-inline-start: calc(-1 * var(--space-xs));
+}
+
+.forwardButton {
+  inset-inline-end: calc(-1 * var(--space-xs));
 }

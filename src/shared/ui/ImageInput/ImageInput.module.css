@@ -25,7 +25,7 @@
   justify-content: center;
   width: 100%;
   min-height: 120px;
-  padding: 24px;
+  padding: var(--space-sm);
   color: var(--color-text-secondary);
   font-weight: var(--font-weight-regular);
   text-align: center;
@@ -195,7 +195,7 @@
   color: var(--color-link);
 }
 
-.dropzone.dropzone:hover:not(:disabled).dropezoneAction{
+.dropzone.dropzone:hover:not(:disabled).dropezoneAction {
   color: red;
 }
 

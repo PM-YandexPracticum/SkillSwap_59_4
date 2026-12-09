@@ -26,6 +26,22 @@ const INITIAL_STEP2: Step2Data = {
   wantedSkills: [],
 }
 
+export type Step3Data = {
+  title: string
+  categoryId: string
+  subcategoryId: string
+  description: string
+  images: string[]
+}
+
+const INITIAL_STEP3: Step3Data = {
+  title: '',
+  categoryId: '',
+  subcategoryId: '',
+  description: '',
+  images: [],
+}
+
 const INITIAL_DATA: RegistrationData = {
   step2: INITIAL_STEP2,
 }
@@ -33,12 +49,14 @@ const INITIAL_DATA: RegistrationData = {
 type RegistrationData = {
   step1?: Step1Data
   step2: Step2Data
+  step3?: Step3Data
 }
 
 type RegistrationContextValue = {
   data: RegistrationData
   setStep1: (data: Step1Data) => void
   setStep2: (data: Partial<Step2Data>) => void
+  setStep3: (data: Partial<Step3Data>) => void
 }
 
 export const RegistrationContext = createContext<RegistrationContextValue | null>(null)
@@ -51,6 +69,11 @@ export function RegistrationProvider({ children }: { children: ReactNode }) {
       data,
       setStep1: (step1) => setData((prev) => ({ ...prev, step1 })),
       setStep2: (step2) => setData((prev) => ({ ...prev, step2: { ...prev.step2, ...step2 } })),
+      setStep3: (step3) =>
+        setData((prev) => ({
+          ...prev,
+          step3: { ...INITIAL_STEP3, ...prev.step3, ...step3 },
+        })),
     }),
     [data],
   )

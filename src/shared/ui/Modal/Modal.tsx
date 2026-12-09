@@ -9,12 +9,13 @@ export interface ModalProps {
   variant?: 'compact' | 'wide'
   icon?: ReactNode
   isOpen: boolean
-  title: string
+  title?: string
   subtitle?: string
   children: ReactNode
   footer?: ReactNode
   onClose: () => void
   closeOnOverlayClick?: boolean
+  showCloseButton?: boolean
   className?: string
 }
 
@@ -28,6 +29,7 @@ export function Modal({
   footer,
   onClose,
   closeOnOverlayClick = true,
+  showCloseButton = true,
   className,
 }: ModalProps) {
   const modalRef = useRef<HTMLDivElement>(null)
@@ -136,18 +138,21 @@ export function Modal({
         ref={modalRef}
         role="dialog"
         aria-modal="true"
-        aria-labelledby={titleId}
+        aria-labelledby={title ? titleId : undefined}
         tabIndex={-1}
       >
         {icon && <div className={styles.icon}>{icon}</div>}
-        <header className={styles.header}>
-          <h2 id={titleId}>{title}</h2>
-          {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
-
-          <IconButton aria-label="Закрыть" onClick={onClose} className={styles.closeButton}>
-            <img src={crossIcon} alt="" />
-          </IconButton>
-        </header>
+        {(title || subtitle) && (
+          <header className={styles.header}>
+            <h2 id={titleId}>{title}</h2>
+            {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
+            {showCloseButton && (
+              <IconButton aria-label="Закрыть" onClick={onClose} className={styles.closeButton}>
+                <img src={crossIcon} alt="" />
+              </IconButton>
+            )}
+          </header>
+        )}
 
         <div className={styles.content}>{children}</div>
 

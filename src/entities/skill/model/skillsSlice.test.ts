@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { fetchSkills } from '@/api/skills'
 import usersReducer from '@/entities/user/model/usersSlice'
 import authReducer from '@/features/auth/model/authSlice'
+import favoritesReducer from '@/features/favorites/model/favoritesSlice'
 import { store } from '@/store'
 import type { Skill } from './types'
 import skillsReducer, { loadSkills } from './skillsSlice'
@@ -34,6 +35,7 @@ const createTestStore = () =>
       users: usersReducer,
       skills: skillsReducer,
       auth: authReducer,
+      favorites: favoritesReducer,
     },
   })
 
