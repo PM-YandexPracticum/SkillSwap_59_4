@@ -2,19 +2,21 @@
   position: relative;
   display: flex;
   justify-content: space-between;
-  padding: 36px 36px 20px;
+  gap: var(--space-lg);
+  padding: var(--space-xl) var(--space-xl) var(--space-sm);
   width: 100%;
   height: 104px;
   color: var(--color-text);
   background-color: var(--color-bg-main);
   font-family: var(--font-sans);
+  box-sizing: border-box;
 }
 
 .left {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 32px;
+  gap: var(--space-lg);
   flex-shrink: 0;
 }
 
@@ -22,14 +24,13 @@
   display: flex;
   align-items: center;
   gap: var(--space-2xs);
-  grid-column: 1 / -1;
-  justify-self: start;
 }
 
 .textlogo {
   font-size: var(--font-size-2xl);
   font-weight: var(--font-weight-semibold);
   line-height: 1.333;
+  margin: 0;
 }
 
 .buttonblock {
@@ -37,32 +38,61 @@
   align-items: center;
   gap: var(--space-md);
   font-size: var(--font-size-base);
+  line-height: 1.4;
 }
 
 .textlink {
   white-space: nowrap;
+  text-decoration: none;
+  color: inherit;
 }
 
 .textlink:hover {
   color: var(--color-text-secondary);
 }
 
+.buttonblock button {
+  gap: var(--space-xs);
+  min-height: auto;
+  padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: normal;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.buttonblock button:hover {
+  color: var(--color-text-secondary);
+}
+
+.buttonblock .arrow {
+  margin-top: 0;
+}
+
 .center {
   flex: 1;
   display: flex;
-  justify-content: center;
-  padding-left: 32px;
+  justify-content: flex-end;
   min-width: 0;
 }
 
 .search {
   position: relative;
   width: 100%;
+  max-width: 648px;
+}
+
+.header:has(.guestActions) .search {
+  max-width: 527px;
 }
 
 .searchicon {
   position: absolute;
-  left: 16px;
+  left: var(--space-xs);
   top: 50%;
   transform: translateY(-50%);
   z-index: 2;
@@ -73,58 +103,86 @@
 
 .searchinput {
   width: 100%;
-  max-width: 537px;
   height: 48px;
-  padding: 10px 16px 10px 44px; /* 44px — отступ под иконку */
+  padding: 10px var(--space-xs) 10px 44px;
   border: none;
-  border-radius: 12px;
-  background-color: #fff;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg);
   font: inherit;
   color: var(--color-text-secondary);
   outline: none;
-}
-
-.searchinput:hover {
-  background-color: #fff;
-  border: none;
+  box-sizing: border-box;
 }
 
 .searchinput::placeholder {
   color: var(--color-text-secondary);
 }
 
-.themeicon {
-  display: flex;
-}
-
 .right {
   display: flex;
   align-items: center;
+  gap: var(--space-sm);
+  flex-shrink: 0;
+}
+
+/* Гость: шаг «луна → кнопки» по макету 32px. */
+.header:has(.guestActions) .right {
+  gap: var(--space-lg);
+}
+
+.header .right .iconmoon,
+.header .right .headerIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-md);
+  height: var(--space-md);
+  padding: 0;
+  margin: 0;
+  border: none;
+  box-sizing: border-box;
+  background: none;
+}
+
+.header .right button img {
+  width: var(--space-md);
+  height: var(--space-md);
+  display: block;
+  object-fit: contain;
+}
+
+.header .right button .avatar,
+.header .right button .defaultAvatar {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-lg);
+  object-fit: cover;
 }
 
 .guestActions {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-left: 32px;
 }
 
-.headerIcon {
-  margin-left: 20px;
-}
-
-.login {
-  background-color: #fff !important;
+.header .guestActions .login {
+  background-color: var(--color-bg) !important;
   border: 1px solid var(--color-border) !important;
 }
 
-.login:hover {
+.header .guestActions .login:hover {
   background: var(--color-primary-hover) !important;
 }
 
+.notificationIcon,
+.notificationIcon img,
+.notificationIcon svg {
+  width: var(--space-md);
+  height: var(--space-md);
+}
+
 .userMenu {
-  position: relative;
-  margin-left: 24px;
+  margin-left: 0;
 }
 
 .userMenu [class*='panel'] {
@@ -134,22 +192,10 @@
   z-index: 10;
 }
 
-.userMenuList {
-  display: flex;
-  flex-direction: column;
-  padding: 32px 28px;
-  gap: 24px;
-  min-width: 260px;
-}
-
-.userMenu [class*='arrow'] {
-  display: none;
-}
-
 .userTrigger {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2xs);
   white-space: nowrap;
 }
 
@@ -164,7 +210,21 @@
 .defaultAvatar {
   width: 48px;
   height: 48px;
-  border-radius: 50%;
+  border-radius: var(--radius-lg);
+  object-fit: cover;
+  overflow: hidden;
+}
+
+.userMenuList {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-lg) 28px;
+  gap: var(--space-md);
+  min-width: 260px;
+}
+
+.userMenu [class*='arrow'] {
+  display: none;
 }
 
 .userMenuItem {
@@ -178,11 +238,10 @@
   color: inherit;
   cursor: pointer;
   padding: 0;
+  text-decoration: none;
 }
 
 .userMenuItem:hover {
-  outline: none;
-  border: none;
   color: var(--color-text-secondary);
 }
 
@@ -206,12 +265,6 @@
   width: 20px;
   height: 20px;
   flex-shrink: 0;
-}
-
-.notificationIcon,
-.likeIcon {
-  transform: scale(1.15);
-  transform-origin: center;
 }
 
 .closeButton {

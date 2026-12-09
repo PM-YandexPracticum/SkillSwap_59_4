@@ -1,5 +1,4 @@
 import styles from './Header.module.css'
-
 import { Button } from '@/shared/ui/Button'
 import { useNavigate } from 'react-router-dom'
 import { ROUTES } from '@/shared/lib/constants'
