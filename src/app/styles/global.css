@@ -57,18 +57,13 @@
   --backdrop-filter: blur(4px); /* Размытие фона за модалкой */
 }
 
-button:focus-visible,
 input:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 3px #abd27a;
-}
-
-button:hover {
-  border: 3px solid #69735d;
+  box-shadow: 0 0 0 2px #abd27a;
 }
 
 input:hover {
-  border: 3px solid #abd27a;
+  box-shadow: 0 0 0 2px #abd27a;
 }
 
 /* ─── Reset ──────────────────────────────────────────────── */

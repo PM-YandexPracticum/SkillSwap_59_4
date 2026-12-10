@@ -14,10 +14,6 @@
   cursor: pointer;
 }
 
-.button:hover {
-  border: 1px solid transparent;
-}
-
 .primary {
   background: var(--color-primary);
 }
@@ -57,8 +53,8 @@
 }
 
 .button:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 3px var(--color-primary);
+  outline: 2px solid #abd27a;
+  outline-offset: 3px;
 }
 
 .button:disabled {

@@ -26,6 +26,12 @@
   gap: var(--space-2xs);
 }
 
+.logolink:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
 .textlogo {
   font-size: var(--font-size-2xl);
   font-weight: var(--font-weight-semibold);
@@ -49,6 +55,12 @@
 
 .textlink:hover {
   color: var(--color-text-secondary);
+}
+
+.textlink:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
 }
 
 .buttonblock button {
@@ -223,6 +235,12 @@
   min-width: 260px;
 }
 
+.paneluser:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
 .userMenu [class*='arrow'] {
   display: none;
 }
@@ -261,6 +279,12 @@
   gap: 8px;
 }
 
+.logoutButton:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
 .logoutIcon {
   width: 20px;
   height: 20px;
@@ -286,9 +310,11 @@
 .closeButton:hover {
   background: transparent;
   opacity: 0.7;
+  border: 2px solid #69735d;
 }
 
 .closeButton:focus-visible {
+  border-radius: var(--radius-sm);
   outline: 2px solid var(--color-primary);
   outline-offset: 4px;
 }
