@@ -6,7 +6,7 @@ import { ROUTES } from '../../shared/lib/constants'
 const nav_links = [
   [
     { label: 'О проекте', to: ROUTES.ABOUT },
-    { label: 'Все навыки', to: '#' },
+    { label: 'Все навыки', to: ROUTES.ALL_SKILLS },
   ],
 
   [
