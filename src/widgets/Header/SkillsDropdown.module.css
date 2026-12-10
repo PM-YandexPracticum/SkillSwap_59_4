@@ -14,7 +14,7 @@
   overscroll-behavior: contain;
   color: var(--color-text);
   background: var(--color-bg);
-  border: none;
+  border: 1px solid var(--color-border-input);
   transform: translateX(-50%);
 }
 
@@ -22,3 +22,4 @@
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
+

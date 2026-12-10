@@ -36,6 +36,11 @@
   border: 0;
 }
 
+.menuItem:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
 .panel {
   min-height: 752px;
   padding: 60px;

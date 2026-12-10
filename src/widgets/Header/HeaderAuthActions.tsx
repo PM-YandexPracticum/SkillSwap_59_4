@@ -52,6 +52,7 @@ function UserMenu({ user }: { user: AuthUser }) {
   return (
     <div className={styles.userMenu}>
       <Dropdown
+        panelClassName={styles.paneluser}
         label={
           <div className={styles.userTrigger}>
             <span className={styles.userName}>{user.name}</span>
